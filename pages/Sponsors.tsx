@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { MotionConfig } from "framer-motion";
 import { Mail } from "lucide-react";
 import { SPONSORS, type Sponsor } from "@/lib/sponsors";
-import { MagneticLetters, useMagneticField } from "./Magnetic";
+import { MagneticLetters, useMagneticField } from "../components/Magnetic";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -24,7 +24,7 @@ const SPONSOR_TILE_CLASSES =
   "border border-black/10 bg-white shadow-sm transition-colors duration-300 hover:border-[var(--color-primary)]";
 
 const CONTACT_BUTTON_CLASSES =
-  "mt-8 inline-flex items-center gap-3 rounded-xl px-6 py-2 text-sm font-semibold";
+  "inline-flex items-center justify-center gap-3 rounded-xl px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold transition hover:opacity-90";
 
 function XIcon() {
   return (
@@ -96,7 +96,7 @@ export default function Sponsors() {
         id="sponsors"
         className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-4"
       >
-        <div className="mx-auto max-w-2xl text-center">
+        {/* <div className="mx-auto max-w-2xl text-center">
           <h2 className="mt-2 text-4xl font-semibold tracking-tight sm:text-6xl">
             <MagneticLetters text="Sponsors" />
           </h2>
@@ -112,10 +112,10 @@ export default function Sponsors() {
               />
             </span>
           </p>
-        </div>
+        </div> */}
 
         {/* The sponsors wall: every sponsor from lib/sponsors.ts, then a tile to join them. */}
-        <div className="mt-8 text-center">
+        {/* <div className="mt-8 text-center">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-4">
             {SPONSORS.map((sponsor) => (
               <SponsorTile key={sponsor.url} sponsor={sponsor} />
@@ -131,21 +131,21 @@ export default function Sponsors() {
               {hasSponsors ? "+" : "Your logo here"}
             </a>
           </div>
-        </div>
+        </div> */}
 
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mt-12 text-4xl font-semibold tracking-tight sm:text-6xl">
+          <h2 className="mt-8 sm:mt-12 text-3xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
             <MagneticLetters text="Any Questions?" />
           </h2>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
             {/* One link per button. The X icon is inside it, not a second link. */}
             <a
               href={X_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic="block"
-              className={`${CONTACT_BUTTON_CLASSES} bg-[var(--foreground)] text-white`}
+              className={`${CONTACT_BUTTON_CLASSES} bg-[var(--foreground)] text-white shadow-sm`}
             >
               <XIcon />
               <MagneticLetters text="Twitter / X" />
@@ -154,7 +154,7 @@ export default function Sponsors() {
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               data-magnetic="block"
-              className={`${CONTACT_BUTTON_CLASSES} border border-black/20`}
+              className={`${CONTACT_BUTTON_CLASSES} border border-black/20 bg-white/80 shadow-sm`}
             >
               <Mail
                 className="w-5 aspect-square"

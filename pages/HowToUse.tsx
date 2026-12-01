@@ -8,7 +8,7 @@ import CurvedArrow from "@/public/svg/CurvedArrow";
 import MotionRays from "@/public/svg/MotionRays";
 import SmoothUnderline from "@/public/svg/SmoothUnderline";
 import Sparkle from "@/public/svg/sparkle";
-import { MagneticLetters, useMagneticField } from "./Magnetic";
+import { MagneticLetters, useMagneticField } from "../components/Magnetic";
 
 /* -------------------------------------------------------------------------- */
 /*  The three steps (change colours and words here)                            */
@@ -137,7 +137,7 @@ function ExploreIllustration({ accent }: { accent: string }) {
   const top = `calc(${row} * (${cellHeight} + ${GRID_GAP}px))`;
 
   return (
-    <div className="relative rounded-3xl border border-white/80 bg-white/80 p-4 shadow-xl shadow-black/5 backdrop-blur">
+    <div className="relative rounded-3xl border border-white/80 bg-white/80 p-4 shadow-lg md:shadow-xl shadow-black/5 backdrop-blur">
       <WindowDots />
       <div className="relative mt-4 h-[132px]">
         <div
@@ -190,7 +190,7 @@ function PreviewIllustration({ accent }: { accent: string }) {
   const loop = { duration: 5, repeat: Infinity, ease: "linear" } as const;
 
   return (
-    <div className="relative rounded-3xl border border-white/80 bg-white/85 p-4 shadow-xl shadow-black/5 backdrop-blur">
+    <div className="relative rounded-3xl border border-white/80 bg-white/85 p-4 shadow-lg md:shadow-2xl shadow-black/5 backdrop-blur">
       <div className="grid h-[104px] place-items-center rounded-2xl bg-gradient-to-b from-white to-[#faf6ff]">
         <motion.div
           className="size-14 rounded-2xl bg-gradient-to-br from-[#F5A67A] to-[#F5A67A] shadow-lg shadow-[#E8534A]/30"
@@ -259,7 +259,7 @@ function CodeIllustration({ accent }: { accent: string }) {
   }, [prefersReducedMotion]);
 
   return (
-    <div className="relative rounded-3xl bg-[#1f1a1c] p-4 shadow-2xl shadow-black/25">
+    <div className="relative rounded-3xl bg-[#1f1a1c] p-4 shadow-lg md:shadow-2xl shadow-black/25">
       <div className="flex items-center justify-between">
         <WindowDots />
         <motion.span
@@ -296,28 +296,13 @@ function CodeIllustration({ accent }: { accent: string }) {
 
 export default function HowToUse() {
   const illustrations = [
-    <IllustrationCard
-      key="explore"
-      accent={STEP_ACCENTS[0]}
-      blobVariant={0}
-      // tilt="[transform:perspective(900px)_rotateX(8deg)_rotateY(-10deg)_rotateZ(-3deg)] hover:[transform:perspective(900px)_rotateX(0)_rotateY(0)_rotateZ(0)]"
-    >
+    <IllustrationCard key="explore" accent={STEP_ACCENTS[0]} blobVariant={0}>
       <ExploreIllustration accent={STEP_ACCENTS[0]} />
     </IllustrationCard>,
-    <IllustrationCard
-      key="preview"
-      accent={STEP_ACCENTS[1]}
-      blobVariant={1}
-      // tilt="[transform:perspective(900px)_rotateX(6deg)_rotateY(0deg)_rotateZ(2deg)] hover:[transform:perspective(900px)_rotateX(0)_rotateY(0)_rotateZ(0)]"
-    >
+    <IllustrationCard key="preview" accent={STEP_ACCENTS[1]} blobVariant={1}>
       <PreviewIllustration accent={STEP_ACCENTS[1]} />
     </IllustrationCard>,
-    <IllustrationCard
-      key="code"
-      accent={STEP_ACCENTS[2]}
-      blobVariant={2}
-      // tilt="[transform:perspective(900px)_rotateX(8deg)_rotateY(10deg)_rotateZ(3deg)] hover:[transform:perspective(900px)_rotateX(0)_rotateY(0)_rotateZ(0)]"
-    >
+    <IllustrationCard key="code" accent={STEP_ACCENTS[2]} blobVariant={2}>
       <CodeIllustration accent={STEP_ACCENTS[2]} />
     </IllustrationCard>,
   ];
@@ -329,11 +314,11 @@ export default function HowToUse() {
       <section
         ref={HowToUseRef}
         id="how-it-works"
-        className="relative mx-auto w-full max-w-6xl scroll-mt-24 overflow-x-clip px-4 pt-10 pb-24"
+        className="relative mx-auto w-full max-w-6xl scroll-mt-24 overflow-x-clip px-4 pt-10 pb-20 sm:pb-24"
       >
         {/* Heading */}
         <div className="relative mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-4xl font-semibold tracking-tight  sm:text-6xl sm:leading-[1.05]">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl md:text-6xl sm:leading-[1.05]">
             <MagneticLetters text="Simple steps." />
             <br />
             <MagneticLetters text="Endless" />
@@ -349,18 +334,18 @@ export default function HowToUse() {
               <SmoothUnderline
                 className="absolute -bottom-2 left-0 h-3 w-full"
                 color="#E8534A"
-              data-magnetic="block"
+                data-magnetic="block"
               />
             </span>
           </h2>
 
-          <p className="mt-4 text-lg ">
+          <p className="mt-4 text-base sm:text-lg">
             <MagneticLetters text="Discover, preview and use animations in just a few clicks." />
           </p>
         </div>
 
         {/* Steps */}
-        <ol className="relative flex items-center justify-around">
+        <ol className="relative flex flex-wrap items-center lg:items-start justify-around gap-6 lg:gap-6">
           {STEPS.map((step, index) => (
             <motion.li
               key={step.title}
@@ -372,25 +357,23 @@ export default function HowToUse() {
                 delay: index * 0.12,
                 ease: "easeOut",
               }}
-              className="relative"
+              className="relative w-full max-w-[340px] flex flex-col items-center lg:items-start"
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-1 md:gap-3 w-full">
                 <span
-                  className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-sm font-bold text-white shadow-md"
-              data-magnetic="block"
+                  className="mt-0.5 grid size-5 md:size-6 shrink-0 place-items-center rounded-full text-xs md:text-sm font-bold text-white shadow-sm md:shadow-md"
+                  data-magnetic="block"
                   style={{
                     background: `linear-gradient(135deg, var(--color-secondary) 10%, var(--color-secondary))`,
-                    // background: `linear-gradient(135deg, ${STEP_ACCENTS[index]}, ${STEP_ACCENTS[index]}b3)`,
-                    // boxShadow: `0 6px 14px -4px ${STEP_ACCENTS[index]}88`,
                   }}
                 >
                   <MagneticLetters text={(index + 1).toString()} />
                 </span>
                 <div>
-                  <h3 className="text-xl font-semibold ">
+                  <h3 className="font-md md:text-xl font-semibold ">
                     <MagneticLetters text={step.title} />
                   </h3>
-                  <p className="mt-1 max-w-[230px] text-sm leading-relaxed ">
+                  <p className="mt-1 max-w-[230px] text-sm leading-none md:leading-relaxed ">
                     <MagneticLetters text={step.text} />
                   </p>
                 </div>
