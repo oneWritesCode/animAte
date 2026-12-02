@@ -1,0 +1,10 @@
+import type { ComponentAnimationMeta } from "@/lib/types";
+
+export default {
+  id: "tw-mono-pendulum-loader",
+  name: "Mono Pendulum Loader",
+  category: "loaders",
+  tag: "New",
+  tags: ["pendulum", "swing", "time", "mono", "loader", "css"],
+  dependencies: [],
+} satisfies ComponentAnimationMeta;

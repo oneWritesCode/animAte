@@ -1,0 +1,10 @@
+import type { ComponentAnimationMeta } from "@/lib/types";
+
+export default {
+  id: "tw-mono-pulse-grow-loader",
+  name: "Mono Pulse Grow Loader",
+  category: "loaders",
+  tag: "New",
+  tags: ["pulse", "grow", "disc", "mono", "loader", "css"],
+  dependencies: [],
+} satisfies ComponentAnimationMeta;
