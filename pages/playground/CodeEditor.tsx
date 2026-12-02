@@ -73,12 +73,28 @@ const materialDarkerOverrides = EditorView.theme(
   { dark: true },
 );
 
+const materialLightOverrides = EditorView.theme(
+  {
+    "&": { backgroundColor: "#FAF7F5", color: "#2D1810" },
+    ".cm-gutters": {
+      backgroundColor: "#FAF7F5",
+      color: "#8C7E7A",
+      border: "none",
+    },
+    ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "#F3ECE8" },
+    ".cm-selectionBackground, &.cm-focused .cm-selectionBackground": {
+      backgroundColor: "#E2D9D4 !important",
+    },
+    ".cm-cursor": { borderLeftColor: "#E8534A" },
+  },
+  { dark: false },
+);
 
-// function themeExtensions(theme: "light" | "dark"): Extension {
-//   return theme === "dark"
-//     ? [materialDark, materialDarkerOverrides]
-//     : materialLight;
-// }
+function themeExtensions(theme: "light" | "dark"): Extension {
+  return theme === "dark"
+    ? [materialDarkerOverrides, materialDark]
+    : [materialLightOverrides, materialLight];
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Behaviour                                                                  */
@@ -117,15 +133,15 @@ export default function CodeEditor({
   fileName,
   initialCode,
   onChange,
-//   theme = "light",
+  theme = "dark",
 }: CodeEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
   // A compartment lets us swap the theme later without rebuilding the editor (cursor and undo stay).
-//   const themeCompartment = useRef(new Compartment());
+  const themeCompartment = useRef(new Compartment());
   // Always holds the latest theme, so the editor below starts with the right one.
-//   const themeRef = useRef(theme);
+  const themeRef = useRef(theme);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -141,9 +157,7 @@ export default function CodeEditor({
         doc: initialCode,
         extensions: [
           ...editingFeatures(fileName.endsWith(".css")),
-          materialDarkerOverrides,
-          materialDark,
-        //   themeCompartment.current.of(themeExtensions(themeRef.current)),
+          themeCompartment.current.of(themeExtensions(themeRef.current)),
           baseLook,
           // Tell the page about every edit.
           EditorView.updateListener.of((update) => {
@@ -164,12 +178,12 @@ export default function CodeEditor({
   }, [fileName]);
 
   // Light <-> dark: swap only the theme part of the editor.
-//   useEffect(() => {
-//     themeRef.current = theme;
-//     viewRef.current?.dispatch({
-//       effects: themeCompartment.current.reconfigure(themeExtensions(theme)),
-//     });
-//   }, [theme]);
+  useEffect(() => {
+    themeRef.current = theme;
+    viewRef.current?.dispatch({
+      effects: themeCompartment.current.reconfigure(themeExtensions(theme)),
+    });
+  }, [theme]);
 
   return (
     <div

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const GOATCOUNTER_CODE = "animate"; // your site code
+const GOATCOUNTER_CODE = "animate";
 
 // (Use "%2F" instead to count only the home page.)
 const COUNTER_URL = `https://${GOATCOUNTER_CODE}.goatcounter.com/counter/TOTAL.json`;
@@ -31,7 +31,7 @@ export default function VisitorCount() {
     };
   }, []);
 
-  if (visitors === null) return null;
+  if (visitors === null) return <>0 visitors</>;
 
   return <>{visitors} visitors</>;
 }

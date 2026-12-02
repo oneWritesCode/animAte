@@ -1,7 +1,13 @@
 "use client";
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import Link from "next/link";
+import { File, Moon, Sun } from "lucide-react";
 import CodeEditor from "./CodeEditor";
 import PreviewFrame from "./PreviewFrame";
 import type { PlaygroundFile } from "@/lib/playground/protocol";
@@ -23,7 +29,8 @@ interface Box {
   height: number;
 }
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
 
 /** One handle per corner; the classes put it on that corner with the matching resize cursor. */
 const CORNER_HANDLES: { corner: Corner; className: string }[] = [
@@ -42,7 +49,12 @@ function useFloatingWindow() {
   /** The window's current box in screen pixels (read from the DOM, so it works before any state). */
   function readBox(): Box {
     const rect = windowRef.current!.getBoundingClientRect();
-    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    return {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
   }
 
   /**
@@ -64,7 +76,9 @@ function useFloatingWindow() {
     setBox(start);
 
     function onMove(moveEvent: PointerEvent) {
-      setBox(update(start, moveEvent.clientX - originX, moveEvent.clientY - originY));
+      setBox(
+        update(start, moveEvent.clientX - originX, moveEvent.clientY - originY),
+      );
     }
     function onEnd() {
       setIsInteracting(false);
@@ -78,7 +92,12 @@ function useFloatingWindow() {
   }
 
   /** Keeps the window fully on screen. */
-  function keepOnScreen(left: number, top: number, width: number, height: number): Box {
+  function keepOnScreen(
+    left: number,
+    top: number,
+    width: number,
+    height: number,
+  ): Box {
     return {
       width,
       height,
@@ -102,8 +121,16 @@ function useFloatingWindow() {
       const growsUp = corner === "nw" || corner === "ne";
 
       // Dragging a left/top corner outwards means moving the pointer in the negative direction.
-      const width = clamp(start.width + (growsLeft ? -dx : dx), MIN_SIZE, maxWidth);
-      const height = clamp(start.height + (growsUp ? -dy : dy), MIN_SIZE, maxHeight);
+      const width = clamp(
+        start.width + (growsLeft ? -dx : dx),
+        MIN_SIZE,
+        maxWidth,
+      );
+      const height = clamp(
+        start.height + (growsUp ? -dy : dy),
+        MIN_SIZE,
+        maxHeight,
+      );
 
       // The edge opposite the corner stays where it was, so left/top move when growing left/up.
       const left = growsLeft ? start.left + (start.width - width) : start.left;
@@ -131,12 +158,33 @@ export default function Playground({
   initialFiles,
   entry = "index.tsx",
 }: PlaygroundProps) {
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [files, setFiles] = useState(initialFiles);
   const [activeFileName, setActiveFileName] = useState(entry);
   const [restartKey, setRestartKey] = useState(0);
   // Bumped on reset so the editor reloads the original text.
   const [editorVersion, setEditorVersion] = useState(0);
-  const { windowRef, box, isInteracting, startDrag, startResize } = useFloatingWindow();
+  const { windowRef, box, isInteracting, startDrag, startResize } =
+    useFloatingWindow();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("animate_playground_theme");
+    if (saved === "light" || saved === "dark") {
+      setTheme(saved);
+    }
+  }, []);
+
+  function toggleTheme() {
+    setTheme((current) => {
+      const next = current === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("animate_playground_theme", next);
+      } catch {
+        // ignore localStorage errors in sandboxed environments
+      }
+      return next;
+    });
+  }
 
   const activeFile =
     files.find((file) => file.name === activeFileName) ?? files[0];
@@ -156,38 +204,119 @@ export default function Playground({
   }
 
   return (
-    <div className="flex h-screen flex-col bg-[#1C1411] text-white">
-      <header className="flex items-center justify-between px-4 py-2.5">
+    <div
+      className={`flex h-screen flex-col transition-colors ${
+        theme === "dark" ? "bg-[#F8F4F2] text-" : "bg-[#ede9e9] text-[#2D1810]"
+      }`}
+    >
+      <header
+        className={`flex items-center justify-between px-4 pt-2.5 transition-colors`}
+      >
         <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="text-sm text-white/60 transition hover:text-white"
+          <button
+            onClick={() => window.history.back()}
+            className="text-sm transition hover:scale-105 cursor-pointer"
+            aria-label="Go back"
           >
-            {"<-"}
-          </Link>
+            {"<- "}
+          </button>
           <span className="text-sm font-medium">{title}</span>
         </div>
-        <div className="flex gap-2 text-sm">
+        <div className="flex items-center gap-2 text-sm">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Toggle theme (currently ${theme} mode)`}
+            title={`Toggle theme (currently ${theme} mode)`}
+            className={`flex items-center gap-2 rounded-xl border px-4 py-1.5 font-medium transition cursor-pointer select-none ${
+              theme === "dark"
+                ? "border-white/15 bg-white/5 hover:bg-white/10"
+                : "border-black/15 bg-black/5 hover:bg-black/10"
+            }`}
+          >
+            {theme === "dark" ? (
+              <>
+                <Moon className="h-4 w-4 text-blue-400" />
+                <span>Dark</span>
+              </>
+            ) : (
+              <>
+                <Sun className="h-4 w-4 text-amber-500" />
+                <span>Light</span>
+              </>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setRestartKey((key) => key + 1)}
-            className="rounded-md border border-white/15 px-3 py-1 transition hover:bg-black/10"
+            className={`rounded-xl border px-4 py-1.5 transition cursor-pointer ${
+              theme === "dark"
+                ? "border-white/15 hover:bg-white/10"
+                : "border-black/15 text-[#2D1810] hover:bg-black/5"
+            }`}
           >
             Restart
           </button>
           <button
             type="button"
             onClick={resetCode}
-              className="rounded-md border border-white/15 px-3 py-1 transition hover:bg-black/10"
-            >
+            className={`rounded-xl border px-4 py-1.5 transition cursor-pointer ${
+              theme === "dark"
+                ? "border-white/15 hover:bg-white/10"
+                : "border-black/15 text-[#2D1810] hover:bg-black/5"
+            }`}
+          >
             Reset code
           </button>
         </div>
       </header>
 
       {/* The editor takes the whole width; the preview floats above it. */}
-      <main className="flex min-h-0 flex-1 flex-col">
-        <div className="flex gap-1 px-2 pt-2" role="tablist">
+      <main
+        className={`flex min-h-0 flex-1 flex-col p-2
+          `}
+      >
+        {/* ${ theme === "dark" ? "bg-[#ede9e9]" : "bg-[#ede9e9]"} */}
+        {/* code editor--------------- */}
+        {/*    <div
+          className={` rounded-[1rem] overflow-hidden pl-2 pt-2 ${
+            theme === "dark"
+              ? "bg-[#1C1411] text-white"
+              : "bg-[#FAF7F5] text-[#2D1810]"
+          }`}
+        >
+          <div className="flex gap-1" role="tablist">
+            {files.map((file) => (
+              <button
+                key={file.name}
+                type="button"
+                role="tab"
+                aria-selected={file.name === activeFile.name}
+                onClick={() => setActiveFileName(file.name)}
+                className={`rounded-t-[0.75rem] px-3 py-1.5 text-xs transition cursor-pointer flex gap-2 items-center justify-center ${
+                  file.name === activeFile.name && theme === "dark"
+                    ? "border border-white/20"
+                    : "border border-black/10"
+                }`}
+              >
+                <File className="w-3 " />
+                {file.name}
+              </button>
+            ))}
+          </div>
+          <div
+            className={`min-h-0 w-full flex-1 rounded-b-2xl rounded-tr-2xl overflow-hidden `}
+              >
+            <CodeEditor
+              key={`${activeFile.name}-${editorVersion}`}
+              fileName={activeFile.name}
+              initialCode={activeFile.code}
+              onChange={updateActiveFile}
+              theme={theme}
+            />
+          </div>
+        </div> */}
+        <div className="flex gap-1" role="tablist">
           {files.map((file) => (
             <button
               key={file.name}
@@ -195,22 +324,28 @@ export default function Playground({
               role="tab"
               aria-selected={file.name === activeFile.name}
               onClick={() => setActiveFileName(file.name)}
-              className={`rounded-t-md px-3 py-1.5 font-mono text-xs transition ${
-                file.name === activeFile.name
-                  ? "border border-white/10 bg-[--background] text-white"
-                  : "text-white/50 hover:text-white"
+              className={`rounded-t-xl px-3 py-1.5 text-xs transition cursor-pointer flex gap-2 items-center justify-center ${
+                file.name === activeFile.name && theme === "dark"
+                  ? "border border-white/10 bg-[#1C1411] text-white"
+                  : "border border-black/10 bg-[#FAF7F5] text-[#2D1810]"
               }`}
             >
+              <File className="w-3 " />
               {file.name}
             </button>
           ))}
         </div>
-        <div className="min-h-0 w-full flex-1">
+        <div
+          className={`min-h-0 w-full flex-1 rounded-b-2xl rounded-tr-2xl overflow-hidden pl-2 ${
+            theme === "dark" ? "bg-[#1C1411]" : "bg-[#FAF7F5]"
+          }`}
+        >
           <CodeEditor
             key={`${activeFile.name}-${editorVersion}`}
             fileName={activeFile.name}
             initialCode={activeFile.code}
             onChange={updateActiveFile}
+            theme={theme}
           />
         </div>
       </main>
@@ -218,26 +353,45 @@ export default function Playground({
       <section
         ref={windowRef}
         // Before the first drag, the classes place it at the top right. After that, `style` takes over.
-        className={`fixed z-20 flex min-h-[50px] min-w-[50px] max-h-[90vh] max-w-[80vw] flex-col rounded-[1.2rem] bg-[#EDE9E9] p-0.5 shadow-xl ${
-          box ? "" : "right-10 top-10"
-        }`}
+        className={`fixed z-20 flex min-h-[50px] min-w-[50px] max-h-[90vh] max-w-[80vw] flex-col rounded-[1.2rem] p-0.5 shadow-xl transition-colors ${
+          // theme === "dark"
+          //   ? "border border-white/10 bg-[#251D19] shadow-black/50" :
+          "border border-black/10 bg-[#EDE9E9]"
+        } ${box ? "" : "right-10 top-10"}`}
         style={
           box
-            ? { left: box.left, top: box.top, width: box.width, height: box.height }
+            ? {
+                left: box.left,
+                top: box.top,
+                width: box.width,
+                height: box.height,
+              }
             : { width: INITIAL_SIZE, height: INITIAL_SIZE }
         }
       >
         {/* Title bar = drag handle */}
         <div
           onPointerDown={startDrag}
-          className="flex shrink-0 cursor-grab touch-none select-none items-center overflow-hidden  active:cursor-grabbing"
+          className="flex shrink-0 cursor-grab touch-none select-none items-center overflow-hidden active:cursor-grabbing"
         >
-          <span className="whitespace-nowrap rounded-t-[1.1rem] border border-black/10 bg-background text-black font-semibold p-2 text-sm">
+          <span
+            className={`whitespace-nowrap rounded-t-[1.1rem] border font-semibold p-2 text-sm transition-colors ${
+              // theme === "dark"
+              //   ? "border-white/10 bg-[#1C1411]" :
+              "border-black/10 bg-background text-black"
+            }`}
+          >
             Animation
           </span>
         </div>
 
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-b-[1.1rem] border border-black/10 bg-[var(--background)]">
+        <div
+          className={`relative min-h-0 flex-1 overflow-hidden rounded-b-[1.1rem] border transition-colors ${
+            // theme === "dark"
+            // ? "border-white/10 bg-[#0f0a0a]" :
+            "border-black/10 bg-white"
+          }`}
+        >
           <PreviewFrame files={files} entry={entry} restartKey={restartKey} />
           {/* While dragging/resizing, the iframe would swallow pointer events: cover it. */}
           {isInteracting && <div className="absolute inset-0" />}

@@ -6,9 +6,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import logo from "../public/images/logo.png";
 
 // Tweak these
-const MIN_VISIBLE_MS = 1000; // never flash: even a fast load shows the loader this long
+const MIN_VISIBLE_MS = 900; // never flash: even a fast load shows the loader this long
 const MAX_WAIT_MS = 6000; // never trap people: hide anyway after this long
-const FINISH_MS = 500; // the bar snaps to 100% for this long, then the curtain lifts
+const IDLE_TIMEOUT_MS = 1500; // wait at most this long for the browser to go quiet
+const FINISH_MS = 350; // the bar snaps to 100% for this long, then the curtain lifts
 const BRAND = "animAte";
 
 // Runs even if JavaScript never loads, so the loader can't cover the page forever.
@@ -28,15 +29,31 @@ export default function PageLoader() {
     const startedAt = performance.now();
     const timers: number[] = [];
 
+    // Don't lift the curtain while the browser is still busy building the page (hydrating, laying out
+    // all the letters): the lift would stutter and the words would pop in late behind it.
+    // Waits for a quiet moment, but never longer than IDLE_TIMEOUT_MS.
+    const whenBrowserIsIdle = (callback: () => void) => {
+      if (typeof window.requestIdleCallback === "function") {
+        const handle = window.requestIdleCallback(callback, { timeout: IDLE_TIMEOUT_MS });
+        timers.push(-handle); // negative = idle handle, cancelled below
+      } else {
+        timers.push(window.setTimeout(callback, 120));
+      }
+    };
+
     const finish = () => {
-      const remaining = Math.max(
-        0,
-        MIN_VISIBLE_MS - (performance.now() - startedAt),
-      );
+      const remaining = Math.max(0, MIN_VISIBLE_MS - (performance.now() - startedAt));
       timers.push(
         window.setTimeout(() => {
-          setPhase("finishing");
-          timers.push(window.setTimeout(() => setPhase("done"), FINISH_MS));
+          whenBrowserIsIdle(() => {
+            // Two frames so the first paint of the real page is already on screen behind the curtain.
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                setPhase("finishing");
+                timers.push(window.setTimeout(() => setPhase("done"), FINISH_MS));
+              }),
+            );
+          });
         }, remaining),
       );
     };
@@ -48,7 +65,10 @@ export default function PageLoader() {
 
     return () => {
       window.removeEventListener("load", finish);
-      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.forEach((timer) => {
+        if (timer < 0) window.cancelIdleCallback?.(-timer);
+        else window.clearTimeout(timer);
+      });
     };
   }, []);
 
@@ -70,8 +90,7 @@ export default function PageLoader() {
           role="status"
           aria-live="polite"
           aria-label="Loading animAte"
-          className="page-loader-root fixed inset-0 z-[100] flex flex-col items-center justify-center gap-2 bg-[var(--background)]"
-          // The whole screen lifts away like a curtain.
+          className="page-loader-root fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-[var(--background)]"
           exit={{ y: "-100%" }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -92,21 +111,13 @@ export default function PageLoader() {
           </motion.div> */}
 
           {/* The name: every letter hops in a wave */}
-          <div
-            aria-hidden="true"
-            className="relative flex text-3xl font-bold uppercase tracking-tight bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text text-transparent"
-          >
+          <div aria-hidden="true" className="relative flex text-3xl font-bold uppercase tracking-tight">
             {BRAND.split("").map((letter, index) => (
               <motion.span
                 key={index}
-                // className=""
+                className="bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text text-transparent"
                 animate={prefersReducedMotion ? undefined : { y: [0, -10, 0] }}
-                transition={{
-                  duration: 0.9,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: index * 0.09,
-                }}
+                transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: index * 0.09 }}
               >
                 {letter}
               </motion.span>
@@ -114,10 +125,7 @@ export default function PageLoader() {
           </div>
 
           {/* Progress: eases toward 90% while loading, snaps to 100% when the page is ready */}
-          <div
-            aria-hidden="true"
-            className="relative h-1 w-48 overflow-hidden rounded-full bg-black/10"
-          >
+          <div aria-hidden="true" className="relative h-1 w-48 overflow-hidden rounded-full bg-black/10">
             <motion.div
               className="h-full origin-left rounded-full bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8]"
               initial={{ scaleX: 0 }}

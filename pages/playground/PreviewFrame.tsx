@@ -24,16 +24,27 @@ interface PreviewFrameProps {
   entry: string;
   /** Bump to throw the iframe away and start from a fresh page (the "Restart" button). */
   restartKey: number;
+  // theme?: "light" | "Dark";
 }
 
 // The preview page: an empty #root and the runtime bundle. Everything else arrives by postMessage.
-const FRAME_DOCUMENT = `<!doctype html>
+function getFrameDocument() {
+  // const isDark = theme === "dark";
+  return `<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
     <style>
       html, body { margin: 0; height: 100%; }
-      body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+      #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, sans-serif;
+        background: #fff;
+        color: #2D1810;
+      }
     </style>
   </head>
   <body>
@@ -52,8 +63,14 @@ const FRAME_DOCUMENT = `<!doctype html>
     <script src="${PLAYGROUND_RUNTIME_URL}"></script>
   </body>
 </html>`;
+}
 
-export default function PreviewFrame({ files, entry, restartKey }: PreviewFrameProps) {
+export default function PreviewFrame({
+  files,
+  entry,
+  restartKey,
+  // theme = "dark",
+}: PreviewFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const latestRun = useRef<RunMessage>({ source: PLAYGROUND_MESSAGE_SOURCE, type: "run", files, entry });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -96,12 +113,12 @@ export default function PreviewFrame({ files, entry, restartKey }: PreviewFrameP
     <div className="relative h-full w-full ">
       <StatusBar status={status} />
       <iframe
-        key={restartKey}
+        key={`${restartKey}-lightalways`}
         onLoad={() => setErrorMessage(null)}
         ref={frameRef}
         title="Animation preview"
         sandbox="allow-scripts"
-        srcDoc={FRAME_DOCUMENT}
+        srcDoc={getFrameDocument()}
         className="h-full w-full border-0"
       />
       {errorMessage && (

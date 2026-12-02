@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { categories } from "@/lib/animations/css/animations";
 import { allAnimations } from "@/lib/animations";
 import type { AnimationCategory, CssAnimationItem } from "@/lib/types";
-import { AnimationCard } from "./AnimationCard";
-import { CodeModal } from "./CodeModal";
-import { SearchIcon } from "./icons";
+import { AnimationCard } from "../components/AnimationCard";
+import { CodeModal } from "../components/CodeModal";
+import { SearchIcon } from "../components/icons";
 import Link from "next/link";
 
 const STORAGE_KEY = "ilove-animations-favourites";
@@ -83,8 +83,18 @@ export function Library() {
 .anim-preview-loop[class^="anim-"] {
   animation-iteration-count: infinite;
 }`}</style>
+      <div className="flex gap-2 mt-4 ml-4">
+        <button
+          onClick={() => window.history.back()}
+          className="text-sm transition hover:scale-105 cursor-pointer"
+          aria-label="Go back"
+        >
+          {"<- "}
+        </button>
+        <p className="text-sm font-medium">Back</p>
+      </div>
 
-      <div className="relative flex item-center justify-between z-10 mb-t mt-8 ml-2">
+      <div className="relative flex item-center justify-between z-10 mb-t mt-6 ml-2">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight leading-[0.8]">
             Animation Library
@@ -115,7 +125,6 @@ export function Library() {
                 />
               </svg>
               <span>contribute</span>
-
             </Link>
           </div>
         </div>

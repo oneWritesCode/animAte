@@ -44,7 +44,7 @@ export default function App() {
           width: 72,
           height: 72,
           borderRadius: 18,
-          background: "linear-gradient(135deg, #F5A67A, #E8534A)",
+          background: "linear-gradient(135deg, #F5A67A, #F5A67A)",
         }}
       />
     </div>
