@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
-import { MagneticLetters, useMagneticField } from "../components/Magnetic";
+import { MagneticLetters, useMagneticField } from "./Magnetic";
 import { FEATURES, STATS } from "./about-library/content";
 import { LibraryStage } from "./about-library/LibraryStage";
 

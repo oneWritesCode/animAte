@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import Playground from "@/pages/playground/Playground";
+import Playground from "@/components/playground/Playground";
 import { componentAnimations } from "@/lib/animations/registry.generated";
 import type { AnimationCode } from "@/lib/types";
 

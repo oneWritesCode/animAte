@@ -1,11 +1,11 @@
-import AboutLibrary from "@/pages/AboutLibrary";
-import AboutPlayground from "@/pages/AboutPlayground";
-import Footer from "@/pages/Footer";
-import { Hero } from "@/pages/Hero";
-import HowToContribute from "@/pages/HowToContribute";
-import HowToUse from "@/pages/HowToUse";
+import AboutLibrary from "@/components/AboutLibrary";
+import AboutPlayground from "@/components/AboutPlayground";
+import Footer from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import HowToContribute from "@/components/HowToContribute";
+import HowToUse from "@/components/HowToUse";
 import { Navbar } from "@/components/Navbar";
-import Sponsors from "@/pages/Sponsors";
+import Sponsors from "@/components/Sponsors";
 
 export default function Page() {
   return (

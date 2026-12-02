@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/Navbar";
-import { Library } from "@/pages/Library";
+import { Library } from "@/components/Library";
 
 export default function page() {
   return (

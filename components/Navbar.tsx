@@ -62,7 +62,7 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 export function Navbar({ className = "" }: { className?: string }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const { scrollY } = useScroll();
   const [isSolid, setIsSolid] = useState(false);
   const [isHidden, setIsHidden] = useState(false);

@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { categories } from "@/lib/animations/css/animations";
 import { allAnimations } from "@/lib/animations";
 import type { AnimationCategory, CssAnimationItem } from "@/lib/types";
-import { AnimationCard } from "../components/AnimationCard";
-import { CodeModal } from "../components/CodeModal";
-import { SearchIcon } from "../components/icons";
+import { AnimationCard } from "./AnimationCard";
+import { CodeModal } from "./CodeModal";
+import { SearchIcon } from "./icons";
 import Link from "next/link";
 
 const STORAGE_KEY = "ilove-animations-favourites";

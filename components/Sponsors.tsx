@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { MotionConfig } from "framer-motion";
 import { Mail } from "lucide-react";
 import { SPONSORS, type Sponsor } from "@/lib/sponsors";
-import { MagneticLetters, useMagneticField } from "../components/Magnetic";
+import { MagneticLetters, useMagneticField } from "./Magnetic";
 import Image from "next/image";
 import Link from "next/link";
 

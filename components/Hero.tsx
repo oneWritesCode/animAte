@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { FloatingBlobs } from "../components/FloatingBlobs";
-import { MagneticLetters, MagneticWords, useMagneticField } from "../components/Magnetic";
+import { FloatingBlobs } from "./FloatingBlobs";
+import { MagneticLetters, MagneticWords, useMagneticField } from "./Magnetic";
 import SmoothUnderline from "@/public/svg/SmoothUnderline";
 import MotionRays from "@/public/svg/MotionRays";
 

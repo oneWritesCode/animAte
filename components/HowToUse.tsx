@@ -8,7 +8,7 @@ import CurvedArrow from "@/public/svg/CurvedArrow";
 import MotionRays from "@/public/svg/MotionRays";
 import SmoothUnderline from "@/public/svg/SmoothUnderline";
 import Sparkle from "@/public/svg/sparkle";
-import { MagneticLetters, useMagneticField } from "../components/Magnetic";
+import { MagneticLetters, useMagneticField } from "./Magnetic";
 
 /* -------------------------------------------------------------------------- */
 /*  The three steps (change colours and words here)                            */

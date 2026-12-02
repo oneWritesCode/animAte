@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
-import { MagneticLetters, useMagneticField } from "../components/Magnetic";
+import { MagneticLetters, useMagneticField } from "./Magnetic";
 import { useRef } from "react";
 import { Moirai_One } from "next/font/google";
 
