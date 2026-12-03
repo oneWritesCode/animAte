@@ -7,8 +7,6 @@ import { MagneticLetters, useMagneticField } from "./Magnetic";
 import { FEATURES, STATS } from "./about-library/content";
 import { LibraryStage } from "./about-library/LibraryStage";
 
-// Below `lg` the layout is one centred column. From `lg` it is two columns with the text on the right.
-
 export default function AboutLibrary() {
   const sectionRef = useRef<HTMLElement>(null);
   useMagneticField(sectionRef);

@@ -1,32 +1,17 @@
-/**
- * FloatingBlobs — warm-themed animated gradient blobs that float around
- * the border edges of whatever container they're placed in.
- *
- * Usage:  wrap your section in `relative overflow-hidden` and drop
- *         <FloatingBlobs /> as the first child (z-0, behind content).
- *
- * Every size and offset shrinks with the screen, so phones get small, soft blobs
- * instead of 400px discs that swallow the whole section.
- */
-
 // Tweak these
-const DESKTOP_WIDTH = 1280; // the screen width where blobs reach their full size
-const MIN_SCALE = 0.45; // smallest a blob gets (0.45 = 45% of its desktop size)
-const MAX_BLUR = 69; // px of blur on desktop
-const MIN_BLUR = 34; // px of blur on phones (also cheaper to draw)
+const DESKTOP_WIDTH = 1280;
+const MIN_SCALE = 0.45;
+const MAX_BLUR = 69;
+const MIN_BLUR = 34;
 
-/** A length that is `px` on desktop and shrinks with the screen down to MIN_SCALE of that. */
 const fluid = (px: number) =>
   `clamp(${Math.round(px * MIN_SCALE)}px, ${((px / DESKTOP_WIDTH) * 100).toFixed(2)}vw, ${px}px)`;
 
-/** Blur softens with the screen too: MAX_BLUR on desktop, MIN_BLUR on phones. */
 const BLUR = `clamp(${MIN_BLUR}px, ${((MAX_BLUR / DESKTOP_WIDTH) * 100).toFixed(2)}vw, ${MAX_BLUR}px)`;
 
 type Blob = {
-  /** Which float animation it uses (blob-1 … blob-4 in globals.css). */
   animation: 1 | 2 | 3 | 4;
   size: number; // desktop diameter in px
-  /** Offsets in desktop px (negative = pokes out of the container) or percentages. */
   top?: number | string;
   bottom?: number | string;
   left?: number | string;

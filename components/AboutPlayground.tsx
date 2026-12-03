@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { MagneticLetters, useMagneticField } from "./Magnetic";
 import { useRef } from "react";
-import { Moirai_One } from "next/font/google";
 
 const FEATURES = [
   {
@@ -27,11 +26,9 @@ const FEATURES = [
 
 const STACK = ["React", "GSAP", "Framer Motion", "Tailwind"];
 
-/** A pretend editor + floating preview, so the section shows the product instead of describing it. */
 function PlaygroundMock() {
   return (
     <div className="relative">
-      {/* <div className="absolute -inset-6 -z-10 rounded-[40px] bg-gradient-to-br from-[var(--color-primary)]/20 to-transparent blur-2xl" /> */}
 
       <div className="overflow-hidden rounded-3xl border border-black/10 bg-[#1c1411] -2xl">
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">

@@ -5,14 +5,12 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import logo from "../public/images/logo.png";
 
-// Tweak these
-const MIN_VISIBLE_MS = 900; // never flash: even a fast load shows the loader this long
-const MAX_WAIT_MS = 6000; // never trap people: hide anyway after this long
-const IDLE_TIMEOUT_MS = 1500; // wait at most this long for the browser to go quiet
-const FINISH_MS = 350; // the bar snaps to 100% for this long, then the curtain lifts
+const MIN_VISIBLE_MS = 900;
+const MAX_WAIT_MS = 6000;
+const IDLE_TIMEOUT_MS = 1500;
+const FINISH_MS = 350;
 const BRAND = "animAte";
 
-// Runs even if JavaScript never loads, so the loader can't cover the page forever.
 const FAILSAFE_CSS = `
   @keyframes page-loader-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
   .page-loader-root { animation: page-loader-failsafe 0.01s linear ${MAX_WAIT_MS + 2000}ms forwards; }
@@ -24,18 +22,14 @@ export default function PageLoader() {
   const [phase, setPhase] = useState<Phase>("loading");
   const prefersReducedMotion = useReducedMotion();
 
-  // Wait for the page (images, fonts, scripts) to finish loading, but at least MIN_VISIBLE_MS.
   useEffect(() => {
     const startedAt = performance.now();
     const timers: number[] = [];
 
-    // Don't lift the curtain while the browser is still busy building the page (hydrating, laying out
-    // all the letters): the lift would stutter and the words would pop in late behind it.
-    // Waits for a quiet moment, but never longer than IDLE_TIMEOUT_MS.
     const whenBrowserIsIdle = (callback: () => void) => {
       if (typeof window.requestIdleCallback === "function") {
         const handle = window.requestIdleCallback(callback, { timeout: IDLE_TIMEOUT_MS });
-        timers.push(-handle); // negative = idle handle, cancelled below
+        timers.push(-handle);
       } else {
         timers.push(window.setTimeout(callback, 120));
       }
@@ -46,7 +40,6 @@ export default function PageLoader() {
       timers.push(
         window.setTimeout(() => {
           whenBrowserIsIdle(() => {
-            // Two frames so the first paint of the real page is already on screen behind the curtain.
             requestAnimationFrame(() =>
               requestAnimationFrame(() => {
                 setPhase("finishing");
@@ -72,7 +65,6 @@ export default function PageLoader() {
     };
   }, []);
 
-  // The page behind must not scroll while the loader is up.
   useEffect(() => {
     if (phase === "done") return;
     const previousOverflow = document.body.style.overflow;
@@ -96,21 +88,11 @@ export default function PageLoader() {
         >
           <style>{FAILSAFE_CSS}</style>
 
-          {/* Soft glow behind the logo */}
           <div
             aria-hidden="true"
             className="absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(238,76,168,0.18),transparent_70%)] blur-2xl"
           />
 
-          {/* <motion.div
-            className="relative"
-            animate={prefersReducedMotion ? undefined : { scale: [1, 1.12, 1], rotate: [0, 8, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Image src={logo} alt="" priority className="h-14 w-14" />
-          </motion.div> */}
-
-          {/* The name: every letter hops in a wave */}
           <div aria-hidden="true" className="relative flex text-3xl font-bold uppercase tracking-tight">
             {BRAND.split("").map((letter, index) => (
               <motion.span
@@ -124,7 +106,6 @@ export default function PageLoader() {
             ))}
           </div>
 
-          {/* Progress: eases toward 90% while loading, snaps to 100% when the page is ready */}
           <div aria-hidden="true" className="relative h-1 w-48 overflow-hidden rounded-full bg-black/10">
             <motion.div
               className="h-full origin-left rounded-full bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8]"

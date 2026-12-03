@@ -3,12 +3,8 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { FloatingBlobs } from "./FloatingBlobs";
-import { MagneticLetters, MagneticWords, useMagneticField } from "./Magnetic";
+import { MagneticLetters, useMagneticField } from "./Magnetic";
 import SmoothUnderline from "@/public/svg/SmoothUnderline";
-import MotionRays from "@/public/svg/MotionRays";
-
-// One gradient, painted across all the letters of the second line.
-// const HEADING_GRADIENT = "linear-gradient(90deg, #8B7CF6, #E8534A, #F5A67A)";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -42,7 +38,6 @@ export function Hero() {
                 text="Animation Snippets"
                 gradient="linear-gradient(90deg, #F5A67A, #ee4ca8)"
               />
-              {/* <SmoothUnderline />{" "} */}
               <SmoothUnderline
                 data-magnetic="block"
                 className="h-3 w-full"
@@ -72,10 +67,6 @@ export function Hero() {
               <span className="font-mono text-xs">{"</>"}</span>
               <MagneticLetters text="Browse Animations" />
             
-            {/* <MotionRays
-              className="absolute -right-4 -top-4 w-6 -scale-x-100 rotate-90"
-              color="#8B7CF6"
-            /> */}
             </Link>
           </div>
         </div>

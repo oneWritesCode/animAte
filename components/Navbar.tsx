@@ -14,11 +14,10 @@ import {
 import logo from "../public/images/logo.png";
 import VisitorCount from "./VisitorsCount";
 
-// Tweak these
-const SOLID_AFTER_PX = 12; // the bar gets its frosted background after this much scrolling
-const HIDE_AFTER_PX = 120; // scrolling down past this hides the bar; scrolling up brings it back
+const SOLID_AFTER_PX = 12;
+const HIDE_AFTER_PX = 120;
 const GITHUB_URL = "https://github.com/onewritescode/animate";
-const EASE = [0.22, 1, 0.36, 1] as const; // smooth "ease out expo"-style curve
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const LINKS = [
   { label: "playground", href: "/playground", external: false },

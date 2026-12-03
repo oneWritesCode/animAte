@@ -1,13 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
-import Blob from "@/public/svg/Blob";
-import CurvedArrow from "@/public/svg/CurvedArrow";
-import MotionRays from "@/public/svg/MotionRays";
 import SmoothUnderline from "@/public/svg/SmoothUnderline";
-import Sparkle from "@/public/svg/sparkle";
 import { MagneticLetters, useMagneticField } from "./Magnetic";
 
 /* -------------------------------------------------------------------------- */
@@ -68,8 +63,6 @@ function CursorIcon() {
 
 /** Wraps an illustration: tilted in 3D, straightens on hover, with a floating blob behind it. */
 function IllustrationCard({
-  accent,
-  blobVariant,
   tilt,
   children,
 }: {
@@ -80,18 +73,6 @@ function IllustrationCard({
 }) {
   return (
     <div className="relative mx-auto mt-4 w-full max-w-[320px]">
-      {/* <motion.div
-        aria-hidden="true"
-        className="absolute -inset-x-6 -inset-y-8 -z-10 backdrop-blur-2xl"
-        animate={{ rotate: [0, 8, 0], scale: [1, 1.06, 1] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <Blob
-          variant={blobVariant}
-          color={`${accent}2e`}
-          className="size-full"
-        />
-      </motion.div> */}
       <div className={`transition-transform duration-500 ease-out ${tilt}`}>
         {children}
       </div>
@@ -176,10 +157,6 @@ function ExploreIllustration({ accent }: { accent: string }) {
           </span>
         </div>
       </div>
-      {/* <MotionRays
-        className="absolute -right-5 -top-6 w-9 -rotate-6"
-        color={accent}
-      /> */}
     </div>
   );
 }
@@ -236,7 +213,6 @@ function PreviewIllustration({ accent }: { accent: string }) {
           <path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8" />
         </svg>
       </div>
-      {/* <Sparkle className="absolute -right-3 -top-4 w-6" color={accent} /> */}
     </div>
   );
 }
@@ -282,10 +258,6 @@ function CodeIllustration({ accent }: { accent: string }) {
         {"\n  Hello World!\n"}
         <span className="text-[#f07178]">{"</div>"}</span>
       </pre>
-      {/* <MotionRays
-        className="absolute -right-5 -top-4 w-9 -scale-x-100 rotate-90"
-        color={accent}
-      /> */}
     </div>
   );
 }
@@ -382,16 +354,6 @@ export default function HowToUse() {
               {illustrations[index]}
             </motion.li>
           ))}
-
-          {/* Arrows between the columns (desktop only) */}
-          {/* <CurvedArrow
-            className="pointer-events-none absolute left-[30%] top-[62%] hidden w-16 opacity-60 md:block"
-            color={STEP_ACCENTS[0]}
-          /> */}
-          {/* <CurvedArrow
-            className="pointer-events-none absolute left-[63%] top-[62%] hidden w-16 opacity-60 md:block"
-            color={STEP_ACCENTS[1]}
-          /> */}
         </ol>
       </section>
     </MotionConfig>

@@ -276,46 +276,6 @@ export default function Playground({
         className={`flex min-h-0 flex-1 flex-col p-2
           `}
       >
-        {/* ${ theme === "dark" ? "bg-[#ede9e9]" : "bg-[#ede9e9]"} */}
-        {/* code editor--------------- */}
-        {/*    <div
-          className={` rounded-[1rem] overflow-hidden pl-2 pt-2 ${
-            theme === "dark"
-              ? "bg-[#1C1411] text-white"
-              : "bg-[#FAF7F5] text-[#2D1810]"
-          }`}
-        >
-          <div className="flex gap-1" role="tablist">
-            {files.map((file) => (
-              <button
-                key={file.name}
-                type="button"
-                role="tab"
-                aria-selected={file.name === activeFile.name}
-                onClick={() => setActiveFileName(file.name)}
-                className={`rounded-t-[0.75rem] px-3 py-1.5 text-xs transition cursor-pointer flex gap-2 items-center justify-center ${
-                  file.name === activeFile.name && theme === "dark"
-                    ? "border border-white/20"
-                    : "border border-black/10"
-                }`}
-              >
-                <File className="w-3 " />
-                {file.name}
-              </button>
-            ))}
-          </div>
-          <div
-            className={`min-h-0 w-full flex-1 rounded-b-2xl rounded-tr-2xl overflow-hidden `}
-              >
-            <CodeEditor
-              key={`${activeFile.name}-${editorVersion}`}
-              fileName={activeFile.name}
-              initialCode={activeFile.code}
-              onChange={updateActiveFile}
-              theme={theme}
-            />
-          </div>
-        </div> */}
         <div className="flex gap-1" role="tablist">
           {files.map((file) => (
             <button

@@ -159,13 +159,13 @@ export function CodeModal({
       window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopied(false), 1400);
     } catch {
-      setCopied(false); // clipboard blocked (e.g. insecure context): nothing to confirm
+      setCopied(false);
     }
   }
 
   function toggleLoop() {
     setIsLooping((current) => !current);
-    setReplayKey((key) => key + 1); // restart so the change is visible at once
+    setReplayKey((key) => key + 1);
   }
 
   return (
@@ -180,7 +180,6 @@ export function CodeModal({
         className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl shadow-zinc-900/20 sm:rounded-[28px]"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Header: swatch, name, close */}
         <div className="flex items-center justify-between gap-4 px-6 py-5">
           <div className="flex items-center gap-4">
             <Image

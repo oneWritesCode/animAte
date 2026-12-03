@@ -1,6 +1,12 @@
 export function StarIcon({ filled }: { filled?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="M12 3.2 14.6 8.7l6 .5-4.6 4 1.4 5.8L12 16.7 6.6 19l1.4-5.8-4.6-4 6-.5L12 3.2Z" />
     </svg>
   );
@@ -16,7 +22,13 @@ export function SparkleIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export function CopyIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <rect x="8" y="8" width="12" height="12" rx="2" />
       <path d="M4 16V6a2 2 0 0 1 2-2h10" />
     </svg>
@@ -25,7 +37,13 @@ export function CopyIcon() {
 
 export function CodeIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />
     </svg>
   );
@@ -33,7 +51,13 @@ export function CodeIcon() {
 
 export function SearchIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>
@@ -42,7 +66,13 @@ export function SearchIcon() {
 
 export function HeartIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="M19.5 12.6 12 20l-7.5-7.4a4.5 4.5 0 0 1 6.4-6.3L12 7.2l1.1-.9a4.5 4.5 0 0 1 6.4 6.3Z" />
     </svg>
   );
@@ -50,7 +80,13 @@ export function HeartIcon({ className = "h-5 w-5" }: { className?: string }) {
 
 export function CloseIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="M6 6l12 12M18 6 6 18" />
     </svg>
   );
@@ -58,7 +94,13 @@ export function CloseIcon() {
 
 export function PlayIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="M7 6.5v11l10-5.5L7 6.5Z" />
     </svg>
   );
@@ -66,7 +108,13 @@ export function PlayIcon() {
 
 export function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="m5 12 5 5 9-10" />
     </svg>
   );
@@ -74,14 +122,24 @@ export function CheckIcon() {
 
 export function EyeIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
   );
 }
 
-export function PatternCraftIcon({ className = "h-6 w-6" }: { className?: string }) {
+export function PatternCraftIcon({
+  className = "h-6 w-6",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -98,11 +156,46 @@ export function PatternCraftIcon({ className = "h-6 w-6" }: { className?: string
       <line x1="4.5" y1="8" x2="5.5" y2="17.5" />
       <line x1="11.5" y1="12" x2="16.5" y2="6.5" />
       <line x1="11.5" y1="12" x2="19" y2="16.5" />
-      <circle cx="4.5" cy="8" r="2.2" fill="white" stroke="#E8534A" strokeWidth="2.2" />
-      <circle cx="5.5" cy="17.5" r="2.2" fill="white" stroke="#E8534A" strokeWidth="2.2" />
-      <circle cx="11.5" cy="12" r="2.2" fill="white" stroke="#E8534A" strokeWidth="2.2" />
-      <circle cx="16.5" cy="6.5" r="2.2" fill="white" stroke="#E8534A" strokeWidth="2.2" />
-      <circle cx="19" cy="16.5" r="2.2" fill="white" stroke="#E8534A" strokeWidth="2.2" />
+      <circle
+        cx="4.5"
+        cy="8"
+        r="2.2"
+        fill="white"
+        stroke="#E8534A"
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="5.5"
+        cy="17.5"
+        r="2.2"
+        fill="white"
+        stroke="#E8534A"
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="11.5"
+        cy="12"
+        r="2.2"
+        fill="white"
+        stroke="#E8534A"
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="16.5"
+        cy="6.5"
+        r="2.2"
+        fill="white"
+        stroke="#E8534A"
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="19"
+        cy="16.5"
+        r="2.2"
+        fill="white"
+        stroke="#E8534A"
+        strokeWidth="2.2"
+      />
     </svg>
   );
 }
@@ -140,4 +233,3 @@ export function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
     </svg>
   );
 }
-

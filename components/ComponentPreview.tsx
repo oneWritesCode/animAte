@@ -36,11 +36,6 @@ function getLazyComponent(id: string): ComponentType | null {
 /*  Only run previews that are on (or near) the screen                         */
 /* -------------------------------------------------------------------------- */
 
-/**
- * With 1000+ cards, dozens of infinite GSAP / framer-motion loops would run at
- * once. Mounting only the cards near the viewport (and unmounting them when they
- * leave) keeps the page smooth and cleans up each animation's timers.
- */
 function useIsNearViewport<T extends Element>(rootMargin = "150px") {
   const elementRef = useRef<T>(null);
   const [isNear, setIsNear] = useState(false);
@@ -85,10 +80,6 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { hasError
 /*  ComponentPreview                                                           */
 /* -------------------------------------------------------------------------- */
 
-/**
- * `replayKey` comes from the card's Replay button: changing it remounts the
- * snippet, which replays its mount animation (same idea as AnimationPreview).
- */
 export function ComponentPreview({
   item,
   replayKey = 0,

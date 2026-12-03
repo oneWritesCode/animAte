@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 
-const GOATCOUNTER_CODE = "animate"; // your site code
+const GOATCOUNTER_CODE = "animate";
 
 // (Use "%2F" instead to count only the home page.)
 const COUNTER_URL = `https://${GOATCOUNTER_CODE}.goatcounter.com/counter/TOTAL.json`;
@@ -20,12 +20,10 @@ export default function VisitorCount() {
   const [target, setTarget] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // The number lives in a motion value, so each step updates the text directly without re-rendering React.
   const count = useMotionValue(0);
   const text = useTransform(count, (value) => Math.round(value).toLocaleString());
 
   useEffect(() => {
-    // Ignore the answer if the navbar unmounts before it arrives.
     let isCancelled = false;
 
     fetch(COUNTER_URL)
@@ -37,7 +35,6 @@ export default function VisitorCount() {
         if (!isCancelled && data.count) setTarget(toNumber(data.count));
       })
       .catch(() => {
-        // No count yet: keep showing 0 instead of a wrong number.
       });
 
     return () => {
@@ -61,7 +58,6 @@ export default function VisitorCount() {
 
   return (
     <>
-      {/* tabular-nums keeps every digit the same width, so the text doesn't wobble while counting */}
       <motion.span className="tabular-nums">{text}</motion.span> visitors
     </>
   );

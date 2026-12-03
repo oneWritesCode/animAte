@@ -62,12 +62,6 @@ export function Library() {
     });
   }, [query, tab, favourites]);
 
-  function toggleFavourite(id: string) {
-    setFavourites((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-    );
-  }
-
   function copied(message = "Copied to clipboard") {
     setToast(message);
     window.setTimeout(() => setToast(null), 1600);
@@ -170,8 +164,6 @@ export function Library() {
             <AnimationCard
               key={item.id}
               item={item}
-              // favourite={favourites.includes(item.id)}
-              // onToggleFavourite={() => toggleFavourite(item.id)}
               onOpen={() => item.source === "css" && setActive(item)}
               onCopied={copied}
             />

@@ -5,28 +5,21 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { AnimationItem } from "@/lib/types";
 import { ComponentPreview } from "./ComponentPreview";
-import { CodeIcon, CopyIcon, PlayIcon, SparkleIcon, StarIcon } from "./icons";
+import { CodeIcon, CopyIcon, PlayIcon } from "./icons";
 import { AnimationPreview } from "./Preview";
 
 export function AnimationCard({
   item,
-  // favourite,
-  // onToggleFavourite,
   onOpen,
   onCopied,
 }: {
   item: AnimationItem;
-  // favourite: boolean;
-  // onToggleFavourite: () => void;
   onOpen: () => void;
   onCopied: (message?: string) => void;
 }) {
   const [replayKey, setReplayKey] = useState(0);
   const darkPreview = item.id === "neon-text";
 
-  // CSS animations are short, so they copy straight from the card or open the modal.
-  // JSX animations (gsap / framer-motion) can be long: send the user to the playground
-  // so they read and tweak the implementation instead of copying code blindly.
   const playgroundHref = `/playground/${item.id}`;
 
   async function copyCss() {
@@ -39,7 +32,6 @@ export function AnimationCard({
   return (
     <article
       className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[28px] border border-zinc-100 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-      // onClick={open}
     >
       <div className={`absolute inset-0 ${darkPreview ? "bg-zinc-950" : "bg-white"}`}>
         <div className="flex h-full items-center justify-center">
@@ -50,13 +42,6 @@ export function AnimationCard({
           )}
         </div>
       </div>
-
-      {/* {item.tag ? (
-        <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-[var(--color-primary)] shadow-sm backdrop-blur">
-          <SparkleIcon className="h-3 w-3" />
-          {item.tag}
-        </span>
-      ) : null} */}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-3 opacity-0 transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 max-sm:pointer-events-auto max-sm:opacity-100">
         <div className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white p-1 nset-shadow-[1px_1px_0px_0px_rgba(0,0,0,0.6)] shadow-sm backdrop-blur">
