@@ -126,12 +126,12 @@ export function Navbar({ className = "" }: { className?: string }) {
           {/* Brand */}
           <Link
             href="/"
-            className="relative flex shrink-0 items-center gap-1.5 transition-opacity hover:opacity-90"
+            className="relative flex shrink-0 items-center transition-opacity hover:opacity-90"
             aria-label="animAte home"
           >
-            <Image src={logo} alt="" priority className="aspect-square h-6 w-6" />
-            <span className="bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text font-sans text-lg font-bold uppercase tracking-tight text-transparent sm:text-xl">
-              animAte
+            <Image src={logo} alt="" priority className="aspect-square h-5 w-6" />
+            <span className="bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text font-sans text-lg font-bold uppercase tracking-tight text-transparent sm:text-xl -translate-x-1">
+              nimAte
             </span>
           </Link>
 
