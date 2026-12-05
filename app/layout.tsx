@@ -5,6 +5,7 @@ import Script from "next/script";
 import PageLoader from "@/components/PageLoader";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Analytics } from "@vercel/analytics/next";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,10 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src="https://cloud.umami.is/script.js"
           data-website-id="7f303534-c2ab-4ecb-92cf-c40db49304ba"
         ></script>
-        
+
         <Analytics />
         <PageLoader />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </ThemeProvider>
       </body>
     </html>
   );
