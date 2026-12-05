@@ -4,6 +4,7 @@ export default {
   id: "fm-password-reveal",
   name: "Password Reveal",
   category: "hover",
-  tag: "New",
+  date: 1796379120000,
+  tags: ["framer-motion", "password", "reveal", "input", "hover"],
   dependencies: ["framer-motion"],
 } satisfies ComponentAnimationMeta;

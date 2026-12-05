@@ -4,7 +4,7 @@ export default {
   id: "tw-color-dots-wave-loader",
   name: "Color Dots Wave Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "wave", "bounce", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -5,9 +5,9 @@ export const textDefs: Def[] = [
   {
     id: "gradient-flow",
     name: "Gradient Flow",
-    category: "text",
-    tag: "new",
+    date: 1796379120000,
     tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
+    category: "text",
     infinite: true,
     duration: "3s",
     easing: "linear",
@@ -18,6 +18,8 @@ export const textDefs: Def[] = [
   {
     id: "wave-text",
     name: "Wave Text",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "1.4s",
@@ -28,6 +30,8 @@ export const textDefs: Def[] = [
   {
     id: "glitch",
     name: "Glitch",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "1s",
@@ -38,6 +42,8 @@ export const textDefs: Def[] = [
   {
     id: "tracking-in",
     name: "Tracking In",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     duration: "0.9s",
     previewText: "Space",
@@ -47,6 +53,8 @@ export const textDefs: Def[] = [
   {
     id: "flicker",
     name: "Flicker",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "2s",
@@ -57,6 +65,8 @@ export const textDefs: Def[] = [
   {
     id: "neon-text",
     name: "Neon Text",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "1.6s",
@@ -67,6 +77,8 @@ export const textDefs: Def[] = [
   {
     id: "typewriter",
     name: "Typewriter",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "3s",
@@ -77,6 +89,8 @@ export const textDefs: Def[] = [
   {
     id: "rainbow",
     name: "Rainbow",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "4s",
@@ -88,6 +102,8 @@ export const textDefs: Def[] = [
   {
     id: "blur-text",
     name: "Blur Reveal",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     duration: "1s",
     previewText: "Focus",
@@ -97,6 +113,8 @@ export const textDefs: Def[] = [
   {
     id: "outline-fill",
     name: "Outline Fill",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "2s",
@@ -107,6 +125,8 @@ export const textDefs: Def[] = [
   {
     id: "bounce-letters",
     name: "Bounce Word",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "1s",
@@ -117,6 +137,8 @@ export const textDefs: Def[] = [
   {
     id: "marquee",
     name: "Marquee",
+    date: 1796379120000,
+    tags: ["css", "text", "gradient", "infinite", "color", "heading", "new"],
     category: "text",
     infinite: true,
     duration: "6s",

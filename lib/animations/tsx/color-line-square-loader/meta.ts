@@ -4,7 +4,7 @@ export default {
   id: "tw-color-line-square-loader",
   name: "Color Line Square Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["line", "square", "morph", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

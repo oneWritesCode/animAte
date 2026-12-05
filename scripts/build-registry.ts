@@ -200,9 +200,15 @@ function validateMeta(
   meta: Partial<ComponentAnimationMeta> | undefined,
 ) {
   if (!meta) return reportError(folderName, "meta.ts needs a default export");
-  for (const field of ["id", "name", "category", "dependencies"] as const) {
+  for (const field of ["id", "name", "category", "date", "dependencies"] as const) {
     if (meta[field] === undefined)
       reportError(folderName, `meta.${field} is required`);
+  }
+  if (meta.date !== undefined && typeof meta.date !== "number") {
+    reportError(folderName, "meta.date must be a Date.now() timestamp");
+  }
+  if (!Array.isArray(meta.tags) || meta.tags.length === 0) {
+    reportError(folderName, "meta.tags must list at least one searchable tag");
   }
   if (meta.id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.id)) {
     reportError(folderName, `meta.id "${meta.id}" must be kebab-case`);
@@ -282,7 +288,8 @@ async function main() {
       id: meta.id,
       name: meta.name,
       category: meta.category,
-      tag: meta.tag,
+      date: meta.date,
+      tags: meta.tags,
       kind: meta.kind ?? "custom",
       dependencies: meta.dependencies,
       previewText: meta.previewText,

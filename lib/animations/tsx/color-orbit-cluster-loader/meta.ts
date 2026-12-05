@@ -4,7 +4,7 @@ export default {
   id: "tw-color-orbit-cluster-loader",
   name: "Color Orbit Cluster Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["orbit", "particles", "swirl", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

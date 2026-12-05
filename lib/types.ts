@@ -41,10 +41,13 @@ interface AnimationItemBase {
   id: string;
   name: string;
   category: AnimationCategory;
-  /** Your cards show a "New" badge when this is set. */
-  tag?: string;
+  /**
+   * When the animation was added, as `Date.now()`.
+   * Cards show a "New" badge while this is within the last month.
+   */
+  date: number;
   /** Multiple searchable tags, e.g. ["css", "loader", "spinner"] */
-  tags?: string[];
+  tags: string[];
   kind: PreviewKind;
   /** npm packages the snippet needs. Empty for plain CSS. */
   dependencies: string[];
@@ -81,9 +84,10 @@ export interface ComponentAnimationMeta {
   id: string; // kebab-case, globally unique, e.g. "fm-staggered-fade-up"
   name: string;
   category: AnimationCategory;
-  tag?: string; // set it only if the card should show the "New" badge
+  /** When the animation was added, as `Date.now()`. */
+  date: number;
   /** Multiple searchable tags, e.g. ["fm", "framer-motion", "entrance"] */
-  tags?: string[];
+  tags: string[];
   kind?: PreviewKind; // defaults to "custom"
   dependencies: string[]; // every npm package the snippet imports (react is implied)
   previewText?: string;

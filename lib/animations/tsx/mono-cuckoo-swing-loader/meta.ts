@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-cuckoo-swing-loader",
   name: "Mono Cuckoo Swing Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["clock", "cuckoo", "pendulum", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

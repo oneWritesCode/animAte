@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-ring-draw-loader",
   name: "Mono Ring Draw Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "draw", "stroke", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

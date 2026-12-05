@@ -4,7 +4,7 @@ export default {
   id: "tw-color-square-hop-loader",
   name: "Color Square Hop Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["square", "hop", "tumble", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-ring-inverse-loader",
   name: "Mono Ring Inverse Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "spinner", "inverse", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

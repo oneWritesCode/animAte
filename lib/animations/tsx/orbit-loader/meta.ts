@@ -4,6 +4,7 @@ export default {
   id: "gsap-orbit-loader",
   name: "Orbit Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
+  tags: ["gsap", "orbit", "spinner", "loader"],
   dependencies: ["gsap"],
 } satisfies ComponentAnimationMeta;

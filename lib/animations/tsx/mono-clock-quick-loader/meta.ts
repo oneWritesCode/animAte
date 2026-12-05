@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-clock-quick-loader",
   name: "Mono Clock Quick Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["clock", "time", "hands", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

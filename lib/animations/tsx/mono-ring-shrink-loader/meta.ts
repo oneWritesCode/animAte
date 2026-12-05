@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-ring-shrink-loader",
   name: "Mono Ring Shrink Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "shrink", "arc", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

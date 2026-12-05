@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-dots-climb-loader",
   name: "Mono Dots Climb Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "climb", "hop", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

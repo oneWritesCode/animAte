@@ -23,8 +23,8 @@ export default function AboutLibrary() {
             initial={{ opacity: 0, scale: 0.92 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="w-full lg:scale-110"
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="w-full lg:scale-110 hidden sm:block"
           >
             <LibraryStage />
           </motion.div>
@@ -33,7 +33,7 @@ export default function AboutLibrary() {
             initial={{ opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 1, ease: "easeOut" }}
             className="text-center lg:text-right"
           >
             <p className="text-sm font-bold uppercase tracking-tighter sm:text-base lg:text-lg leading-none">

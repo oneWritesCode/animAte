@@ -4,7 +4,7 @@ export default {
   id: "tw-color-ellipse-bounce-loader",
   name: "Color Ellipse Bounce Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ellipse", "bounce", "squash", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

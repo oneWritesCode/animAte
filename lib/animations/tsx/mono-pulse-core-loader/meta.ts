@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-pulse-core-loader",
   name: "Mono Pulse Core Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["pulse", "dot", "halo", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

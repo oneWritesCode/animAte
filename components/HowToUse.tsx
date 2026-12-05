@@ -290,7 +290,7 @@ export default function HowToUse() {
       >
         {/* Heading */}
         <div className="relative mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl md:text-6xl sm:leading-[1.05]">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-5xl md:text-6xl leading-none sm:leading-[1.05]">
             <MagneticLetters text="Simple steps." />
             <br />
             <MagneticLetters text="Endless" />
@@ -311,7 +311,7 @@ export default function HowToUse() {
             </span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg">
+          <p className="text-sm mt-4 sm:text-base md:text-lg">
             <MagneticLetters text="Discover, preview and use animations in just a few clicks." />
           </p>
         </div>
@@ -325,7 +325,7 @@ export default function HowToUse() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{
-                duration: 0.55,
+                duration: 1,
                 delay: index * 0.12,
                 ease: "easeOut",
               }}
@@ -345,7 +345,7 @@ export default function HowToUse() {
                   <h3 className="font-md md:text-xl font-semibold ">
                     <MagneticLetters text={step.title} />
                   </h3>
-                  <p className="mt-1 max-w-[230px] text-sm leading-none md:leading-relaxed ">
+                  <p className="mt-1 max-w-[230px] text-sm leading-[1.2] md:leading-relaxed ">
                     <MagneticLetters text={step.text} />
                   </p>
                 </div>

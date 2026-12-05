@@ -4,6 +4,7 @@ export default {
   id: "fm-tilt-glare-card",
   name: "Tilt Glare Card",
   category: "hover",
-  tag: "New",
+  date: 1796379120000,
+  tags: ["framer-motion", "tilt", "glare", "card", "hover"],
   dependencies: ["framer-motion"],
 } satisfies ComponentAnimationMeta;

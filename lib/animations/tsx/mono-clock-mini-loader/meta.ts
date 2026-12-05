@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-clock-mini-loader",
   name: "Mono Clock Mini Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["clock", "time", "small", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

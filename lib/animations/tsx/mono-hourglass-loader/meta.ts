@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-hourglass-loader",
   name: "Mono Hourglass Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["hourglass", "timer", "flip", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

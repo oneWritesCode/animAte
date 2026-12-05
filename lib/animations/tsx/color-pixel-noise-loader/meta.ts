@@ -4,7 +4,7 @@ export default {
   id: "tw-color-pixel-noise-loader",
   name: "Color Pixel Noise Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["pixel", "noise", "flicker", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

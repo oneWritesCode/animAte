@@ -4,7 +4,7 @@ export default {
   id: "tw-color-dot-implode-loader",
   name: "Color Dot Implode Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "ring", "collapse", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

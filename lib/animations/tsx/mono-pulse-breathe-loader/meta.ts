@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-pulse-breathe-loader",
   name: "Mono Pulse Breathe Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["pulse", "ring", "breathe", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

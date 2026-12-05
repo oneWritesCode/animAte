@@ -58,7 +58,7 @@ export default function Footer() {
 
   return (
     <footer className="relative isolate mt-16 sm:mt-24 min-h-[540px] sm:min-h-[620px] overflow-hidden bg-gradient-to-b from-[var(--background)] via-[var(--color-secondary)]/10 to-[var(--color-secondary)] text-[#20212a]">
-      <div className="relative mb-8 z-10 mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 sm:gap-10 px-6 sm:px-8 lg:px-12 pb-44 sm:pb-56 lg:pb-64 pt-16 sm:pt-24 lg:pt-28 md:grid-cols-4 lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]">
+      <div className="relative mb-8 z-10 mx-auto grid w-full max-w-7xl grid-cols-2 gap-4 sm:gap-10 px-2 sm:px-4 lg:px-12 pb-20 sm:pb-56 lg:pb-64 pt-16 sm:pt-24 lg:pt-28 md:grid-cols-4 lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]">
         {/* Brand / short message */}
         <div className="col-span-2 md:col-span-4 lg:col-span-1 flex flex-col items-center sm:items-start text-center sm:text-left mb-4 lg:mb-0">
           <Link

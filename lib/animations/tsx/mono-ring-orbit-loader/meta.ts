@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-ring-orbit-loader",
   name: "Mono Ring Orbit Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "spinner", "arc", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

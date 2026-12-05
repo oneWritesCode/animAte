@@ -4,6 +4,7 @@ export default {
   id: "gsap-scramble-text",
   name: "Scramble Text",
   category: "text",
-  tag: "New",
+  date: 1796379120000,
+  tags: ["gsap", "text", "scramble", "decode"],
   dependencies: ["gsap"],
 } satisfies ComponentAnimationMeta;

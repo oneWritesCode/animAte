@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { AnimationItem } from "@/lib/types";
 import { ComponentPreview } from "./ComponentPreview";
-import { CodeIcon, CopyIcon, PlayIcon } from "./icons";
+import { CodeIcon, CopyIcon, PlayIcon, SparkleIcon } from "./icons";
 import { AnimationPreview } from "./Preview";
+
+/** A month. Anything newer than this still shows the New badge. */
+const NEW_BADGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+function isNewAnimation(date: number, now: number) {
+  return now - date <= NEW_BADGE_MS;
+}
 
 export function AnimationCard({
   item,
@@ -18,7 +24,14 @@ export function AnimationCard({
   onCopied: (message?: string) => void;
 }) {
   const [replayKey, setReplayKey] = useState(0);
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNow(Date.now());
+  }, []);
+
   const darkPreview = item.id === "neon-text";
+  const showNew = now !== null && isNewAnimation(item.date, now);
 
   const playgroundHref = `/playground/${item.id}`;
 
@@ -28,12 +41,17 @@ export function AnimationCard({
     onCopied("CSS copied to clipboard");
   }
 
-
   return (
-    <article
-      className="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-[28px] border border-zinc-100 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-    >
-      <div className={`absolute inset-0 ${darkPreview ? "bg-zinc-950" : "bg-white"}`}>
+    <article className="group relative flex flex-col overflow-hidden rounded-[28px] border border-zinc-100 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <div
+        className={`relative aspect-[4/3]`}
+      >
+        {showNew ? (
+          <span className="absolute top-3 left-3 z-10 flex items-center gap-0.5 rounded-full border border-zinc-200 bg-white px-2 py-1 text-[10px] font-semibold tracking-wide uppercase">
+            <SparkleIcon className="size-3"/>
+            New
+          </span>
+        ) : null}
         <div className="flex h-full items-center justify-center">
           {item.source === "css" ? (
             <AnimationPreview item={item} replayKey={replayKey} />
@@ -43,8 +61,24 @@ export function AnimationCard({
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-3 opacity-0 transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 max-sm:pointer-events-auto max-sm:opacity-100">
-        <div className="flex items-center gap-1 rounded-full border border-zinc-200 bg-white p-1 nset-shadow-[1px_1px_0px_0px_rgba(0,0,0,0.6)] shadow-sm backdrop-blur">
+      <div className="flex flex-1 flex-col gap-3 p-3">
+        <div>
+          <h2 className="text-lg font-semibold tracking-tight text-zinc-950">
+            {item.name}
+          </h2>
+          <ul className="mt-2 flex flex-wrap gap-1">
+            {item.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center justify-center gap-1 rounded-full border border-zinc-200 bg-white p-1 shadow-sm">
           {item.source === "css" ? (
             <>
               <button

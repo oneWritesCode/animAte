@@ -4,7 +4,7 @@ export default {
   id: "tw-color-slide-bars-loader",
   name: "Color Slide Bars Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["bars", "slide", "dot", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

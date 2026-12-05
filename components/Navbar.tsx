@@ -7,12 +7,14 @@ import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   MotionConfig,
+  easeInOut,
   motion,
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
 import logo from "../public/images/logo.png";
 import VisitorCount from "./VisitorsCount";
+import { GitHubIcon } from "./icons";
 
 const SOLID_AFTER_PX = 12;
 const HIDE_AFTER_PX = 120;
@@ -28,20 +30,6 @@ const LINKS = [
 const LINK_CLASSES =
   "relative block px-1 py-1 capitalize transition-colors duration-300 hover:text-black";
 
-function GitHubIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path
-        d="M18.7503 39.5832C8.33366 42.7082 8.33366 34.3748 4.16699 33.3332M33.3337 45.8332V37.7707C33.4118 36.7773 33.2776 35.7786 32.9399 34.8411C32.6023 33.9035 32.0689 33.0486 31.3753 32.3332C37.917 31.604 44.792 29.1248 44.792 17.7498C44.7915 14.8411 43.6726 12.044 41.667 9.93733C42.6167 7.39255 42.5495 4.57972 41.4795 2.08316C41.4795 2.08316 39.0212 1.354 33.3337 5.1665C28.5587 3.87237 23.5253 3.87237 18.7503 5.1665C13.0628 1.354 10.6045 2.08316 10.6045 2.08316C9.53444 4.57972 9.46729 7.39255 10.417 9.93733C8.39642 12.0596 7.27641 14.882 7.29199 17.8123C7.29199 29.104 14.167 31.5832 20.7087 32.3957C20.0232 33.1039 19.4946 33.9486 19.1572 34.8747C18.8198 35.8007 18.6812 36.7875 18.7503 37.7707V45.8332"
-        stroke="currentColor"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /** The hamburger: two bars that cross into an X. Only transforms animate. */
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -49,18 +37,18 @@ function MenuIcon({ open }: { open: boolean }) {
       <motion.span
         className="absolute left-0 top-[3px] h-[2px] w-full rounded-full bg-current"
         animate={open ? { y: 4, rotate: 45 } : { y: 0, rotate: 0 }}
-        transition={{ duration: 0.3, ease: EASE }}
+        transition={{ duration: 1.2, ease: EASE }}
       />
       <motion.span
         className="absolute left-0 top-[11px] h-[2px] w-full rounded-full bg-current"
         animate={open ? { y: -4, rotate: -45 } : { y: 0, rotate: 0 }}
-        transition={{ duration: 0.3, ease: EASE }}
+        transition={{ duration: 1.2, ease: EASE }}
       />
     </span>
   );
 }
 
-export function Navbar({ className = "" }: { className?: string }) {
+export function Navbar() {
   const pathname = usePathname() ?? "";
   const { scrollY } = useScroll();
   const [isSolid, setIsSolid] = useState(false);
@@ -105,10 +93,10 @@ export function Navbar({ className = "" }: { className?: string }) {
     <MotionConfig reducedMotion="user">
       <motion.header
         ref={headerRef}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-2 sm:px-6 sm:pt-3"
+        className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-1 sm:px-6 sm:pt-3"
         initial={false}
         animate={{ y: hidden ? "-120%" : "0%" }}
-        transition={{ duration: 0.45, ease: EASE }}
+        transition={{ duration: 0.8, ease: easeInOut }}
       >
         <nav
           aria-label="Main"
@@ -117,7 +105,7 @@ export function Navbar({ className = "" }: { className?: string }) {
           {/* Frosted background. Only opacity and scale animate, which the GPU handles for free. */}
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-2xl border border-black/10 bg-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-sm"
+            className="pointer-events-none absolute inset-0 rounded-2xl border border-black/10 bg-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xs"
             initial={false}
             animate={{ opacity: isSolid || menuOpen ? 1 : 0, scale: isSolid || menuOpen ? 1 : 0.97 }}
             transition={{ duration: 0.35, ease: EASE }}
@@ -166,7 +154,7 @@ export function Navbar({ className = "" }: { className?: string }) {
               <VisitorCount />
             </div>
 
-            <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }} className="rounded-xl border border-gray-200 bg-white p-2 shadow-md">
+            <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.94 }} className="size-9 flex items-center justify-center rounded-xl border border-gray-200 bg-white p-2 shadow-md">
               <Link
                 href={GITHUB_URL}
                 target="_blank"
@@ -174,7 +162,7 @@ export function Navbar({ className = "" }: { className?: string }) {
                 className="block aspect-square w-4"
                 aria-label="GitHub"
               >
-                <GitHubIcon className={className} />
+                <GitHubIcon className="w-5 h-5" />
               </Link>
             </motion.div>
 
@@ -217,7 +205,7 @@ export function Navbar({ className = "" }: { className?: string }) {
                         {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         aria-current={isActive(link.href) ? "page" : undefined}
                         onClick={() => setMenuOpen(false)}
-                        className={`block rounded-xl px-3 py-3 text-base capitalize transition-colors active:bg-black/5 ${
+                        className={`block rounded-xl px-3 py-1 text-base capitalize transition-colors active:bg-black/5 ${
                           isActive(link.href) ? "bg-black/5 font-medium text-black" : "text-zinc-700"
                         }`}
                       >

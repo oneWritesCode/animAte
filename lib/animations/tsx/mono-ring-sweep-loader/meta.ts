@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-ring-sweep-loader",
   name: "Mono Ring Sweep Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "spinner", "reverse", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

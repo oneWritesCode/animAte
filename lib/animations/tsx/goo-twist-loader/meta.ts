@@ -4,7 +4,7 @@ export default {
   id: "fm-goo-twist-loader",
   name: "Goo Twist Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["framer-motion", "goo", "gooey", "loader", "svg-filter", "circles"],
   dependencies: ["framer-motion"],
 } satisfies ComponentAnimationMeta;

@@ -13,9 +13,10 @@ export type Def = {
   id: string;
   name: string;
   category: AnimationCategory;
-  tag?: string;
+  /** When the animation was added, as `Date.now()`. */
+  date: number;
   /** Multiple searchable tags, e.g. ["css", "loader", "spinner", "infinite"] */
-  tags?: string[];
+  tags: string[];
   kind?: CssPreviewKind;
   keyframes?: string;
   duration?: string;
@@ -76,7 +77,7 @@ export function build(def: Def): CssAnimationItem {
     id: def.id,
     name: def.name,
     category: def.category,
-    tag: def.tag,
+    date: def.date,
     tags: def.tags,
     kind,
     dependencies: [],

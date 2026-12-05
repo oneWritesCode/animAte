@@ -4,7 +4,7 @@ export default {
   id: "tw-color-tower-pulse-loader",
   name: "Color Tower Pulse Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["tower", "pulse", "shapes", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -4,7 +4,7 @@ export default {
   id: "tw-color-dot-swing-loader",
   name: "Color Dot Swing Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "swing", "pair", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -22,16 +22,16 @@ export function Hero() {
           <Link
             href="#library"
             data-magnetic="block"
-            className="mb-6 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs sm:text-sm shadow-md"
+            className="mb-4 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 sm:py-1.5 text-xs sm:text-sm shadow-md"
           >
             <span className="inline-flex items-center gap-1 font-medium ">
-              <span className="h-1 w-1.5 rounded-full bg-emerald-500" />
+              <span className="h-1 w-1 mt-0.5 sm:mt-0 sm:w-1.5 sm:h-1.5 animate-pulse rounded-full bg-emerald-500" />
               <MagneticLetters text="100+ Beautiful animations" />
             </span>
           </Link>
 
           {/* Typed in Title Case by hand: CSS `capitalize` would capitalise every separate letter. */}
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl md:text-6xl sm:leading-[1.05]">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-5xl md:text-6xl leading-none sm:leading-[1.05]">
             <MagneticLetters text="Make Your Components Lively By Using" />
             <span className="mt-1 block">
               <MagneticLetters
@@ -46,15 +46,15 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mt-4 sm:mt-6 max-w-xl text-sm leading-relaxed sm:text-base md:text-lg sm:leading-7">
+          <p className="mt-4 sm:mt-6 max-w-xl text-sm leading-[1.2] sm:text-base md:text-lg sm:leading-7">
             <MagneticLetters text="A goated library of ready-to-use animations. Preview them live, peek at the code, and copy it into your project in one click." />
           </p>
 
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <Link
               href="/playground"
               data-magnetic="block"
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-xl sm:rounded-xl bg-zinc-950 px-3 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-md transition hover:opacity-90"
             >
               <MagneticLetters text="Visit Playground" />
             </Link>
@@ -62,7 +62,7 @@ export function Hero() {
             <Link
               href="/library"
               data-magnetic="block"
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold txt-[#8B7CF6] shadow-md transition hover:bg-zinc-50"
+              className="inline-flex items-center gap-2 rounded-xl sm:rounded-xl bg-white border-2 border-zinc-200 px-3 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm  font-semibold txt-[#8B7CF6] shadow-md transition hover:bg-zinc-50"
             >
               <span className="font-mono text-xs">{"</>"}</span>
               <MagneticLetters text="Browse Animations" />

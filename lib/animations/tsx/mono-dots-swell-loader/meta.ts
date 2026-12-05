@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-dots-swell-loader",
   name: "Mono Dots Swell Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "scale", "wave", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -4,7 +4,7 @@ export default {
   id: "tw-color-ring-fold-loader",
   name: "Color Ring Fold Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["ring", "arc", "fold", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

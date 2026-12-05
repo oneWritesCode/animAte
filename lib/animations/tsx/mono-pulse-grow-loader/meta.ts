@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-pulse-grow-loader",
   name: "Mono Pulse Grow Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["pulse", "grow", "disc", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

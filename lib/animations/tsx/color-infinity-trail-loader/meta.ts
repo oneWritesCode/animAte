@@ -4,7 +4,7 @@ export default {
   id: "tw-color-infinity-trail-loader",
   name: "Color Infinity Trail Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["infinity", "loop", "path", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

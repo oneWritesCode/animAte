@@ -4,6 +4,7 @@ export default {
   id: "gsap-submit-confetti",
   name: "Submit Confetti",
   category: "attention",
-  tag: "New",
+  date: 1796379120000,
+  tags: ["gsap", "confetti", "submit", "button", "attention"],
   dependencies: ["gsap"],
 } satisfies ComponentAnimationMeta;

@@ -4,7 +4,7 @@ export default {
   id: "tw-color-capsule-wave-loader",
   name: "Color Capsule Wave Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["capsule", "wave", "morph", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

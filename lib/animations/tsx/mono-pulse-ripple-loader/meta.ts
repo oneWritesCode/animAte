@@ -4,7 +4,7 @@ export default {
   id: "tw-mono-pulse-ripple-loader",
   name: "Mono Pulse Ripple Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["pulse", "ripple", "ring", "mono", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

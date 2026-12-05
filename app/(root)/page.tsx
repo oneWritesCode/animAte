@@ -2,7 +2,6 @@ import AboutLibrary from "@/components/AboutLibrary";
 import AboutPlayground from "@/components/AboutPlayground";
 import Footer from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import HowToContribute from "@/components/HowToContribute";
 import HowToUse from "@/components/HowToUse";
 import { Navbar } from "@/components/Navbar";
 import Sponsors from "@/components/Sponsors";

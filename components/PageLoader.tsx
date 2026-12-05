@@ -93,11 +93,10 @@ export default function PageLoader() {
             className="absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(238,76,168,0.18),transparent_70%)] blur-2xl"
           />
 
-          <div aria-hidden="true" className="relative flex text-3xl font-bold uppercase tracking-tight">
+          <div aria-hidden="true" className="relative flex text-3xl font-bold uppercase tracking-tight bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text text-transparent">
             {BRAND.split("").map((letter, index) => (
               <motion.span
                 key={index}
-                className="bg-gradient-to-r from-[#F5A67A] to-[#ee4ca8] bg-clip-text text-transparent"
                 animate={prefersReducedMotion ? undefined : { y: [0, -10, 0] }}
                 transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut", delay: index * 0.09 }}
               >

@@ -4,7 +4,7 @@ export default {
   id: "tw-color-dots-breathe-loader",
   name: "Color Dots Breathe Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "scale", "pulse", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

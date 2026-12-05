@@ -4,7 +4,7 @@ export default {
   id: "tw-color-dot-trail-loader",
   name: "Color Dot Trail Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["dots", "trail", "drift", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

@@ -5,8 +5,9 @@ export const attentionDefs: Def[] = [
   {
     id: "pulse",
     name: "Pulse",
-    category: "attention",
+    date: 1796379120000,
     tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
+    category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.08); }`,
     duration: "1.2s",
@@ -15,6 +16,8 @@ export const attentionDefs: Def[] = [
   {
     id: "heartbeat",
     name: "Heartbeat",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1); }\n  14% { transform: scale(1.18); }\n  28% { transform: scale(1); }\n  42% { transform: scale(1.18); }`,
@@ -24,6 +27,8 @@ export const attentionDefs: Def[] = [
   {
     id: "shake",
     name: "Shake",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateX(0); }\n  20% { transform: translateX(-8px); }\n  40% { transform: translateX(8px); }\n  60% { transform: translateX(-6px); }\n  80% { transform: translateX(6px); }`,
@@ -33,6 +38,8 @@ export const attentionDefs: Def[] = [
   {
     id: "shake-vertical",
     name: "Shake Vertical",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateY(0); }\n  25% { transform: translateY(-8px); }\n  75% { transform: translateY(8px); }`,
@@ -42,6 +49,8 @@ export const attentionDefs: Def[] = [
   {
     id: "wiggle",
     name: "Wiggle",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: rotate(0); }\n  25% { transform: rotate(8deg); }\n  75% { transform: rotate(-8deg); }`,
@@ -51,6 +60,8 @@ export const attentionDefs: Def[] = [
   {
     id: "tada",
     name: "Tada",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1) rotate(0); }\n  10%, 20% { transform: scale(0.9) rotate(-3deg); }\n  30%, 50%, 70% { transform: scale(1.12) rotate(3deg); }\n  40%, 60% { transform: scale(1.12) rotate(-3deg); }`,
@@ -60,6 +71,8 @@ export const attentionDefs: Def[] = [
   {
     id: "jello",
     name: "Jello",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: skewX(0); }\n  30% { transform: skewX(-12deg); }\n  40% { transform: skewX(9deg); }\n  50% { transform: skewX(-6deg); }\n  65% { transform: skewX(3deg); }`,
@@ -69,6 +82,8 @@ export const attentionDefs: Def[] = [
   {
     id: "rubber-band",
     name: "Rubber Band",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1); }\n  30% { transform: scaleX(1.25) scaleY(0.75); }\n  40% { transform: scaleX(0.75) scaleY(1.25); }\n  60% { transform: scaleX(1.15) scaleY(0.85); }`,
@@ -78,6 +93,8 @@ export const attentionDefs: Def[] = [
   {
     id: "swing",
     name: "Swing",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  20% { transform: rotate(15deg); }\n  40% { transform: rotate(-10deg); }\n  60% { transform: rotate(5deg); }\n  80% { transform: rotate(-5deg); }\n  100% { transform: rotate(0); }`,
@@ -87,6 +104,8 @@ export const attentionDefs: Def[] = [
   {
     id: "wobble",
     name: "Wobble",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateX(0) rotate(0); }\n  15% { transform: translateX(-18px) rotate(-5deg); }\n  30% { transform: translateX(14px) rotate(3deg); }\n  45% { transform: translateX(-10px) rotate(-3deg); }\n  60% { transform: translateX(6px) rotate(2deg); }`,
@@ -96,6 +115,8 @@ export const attentionDefs: Def[] = [
   {
     id: "flash",
     name: "Flash",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 50%, 100% { opacity: 1; }\n  25%, 75% { opacity: 0.15; }`,
@@ -105,6 +126,8 @@ export const attentionDefs: Def[] = [
   {
     id: "bounce",
     name: "Bounce",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateY(0); }\n  40% { transform: translateY(-22px); }\n  60% { transform: translateY(-8px); }`,
@@ -114,6 +137,8 @@ export const attentionDefs: Def[] = [
   {
     id: "ping-ring",
     name: "Ping Ring",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0% { box-shadow: 0 0 0 0 rgba(232, 83, 74, 0.55); }\n  100% { box-shadow: 0 0 0 18px rgba(232, 83, 74, 0); }`,
@@ -123,6 +148,8 @@ export const attentionDefs: Def[] = [
   {
     id: "glow-pulse",
     name: "Glow Pulse",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { filter: drop-shadow(0 0 0 rgba(245, 166, 122, 0)); }\n  50% { filter: drop-shadow(0 0 18px rgba(245, 166, 122, 0.9)); }`,
@@ -132,6 +159,8 @@ export const attentionDefs: Def[] = [
   {
     id: "float",
     name: "Float",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-14px); }`,
@@ -142,6 +171,8 @@ export const attentionDefs: Def[] = [
   {
     id: "spin",
     name: "Spin",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }`,
@@ -152,6 +183,8 @@ export const attentionDefs: Def[] = [
   {
     id: "head-shake",
     name: "Head Shake",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: translateX(0); }\n  10% { transform: translateX(-8px) rotateY(-9deg); }\n  30% { transform: translateX(6px) rotateY(7deg); }\n  50% { transform: translateX(-4px) rotateY(-5deg); }`,
@@ -161,6 +194,8 @@ export const attentionDefs: Def[] = [
   {
     id: "pop",
     name: "Pop",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1); }\n  40% { transform: scale(1.22); }\n  70% { transform: scale(0.94); }`,
@@ -170,6 +205,8 @@ export const attentionDefs: Def[] = [
   {
     id: "jelly",
     name: "Jelly",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0%, 100% { transform: scale(1, 1); }\n  30% { transform: scale(1.15, 0.85); }\n  40% { transform: scale(0.85, 1.15); }\n  50% { transform: scale(1.05, 0.95); }`,
@@ -179,6 +216,8 @@ export const attentionDefs: Def[] = [
   {
     id: "vibrate",
     name: "Vibrate",
+    date: 1796379120000,
+    tags: ["css", "attention", "scale", "infinite", "subtle", "ui", "box"],
     category: "attention",
     infinite: true,
     keyframes: `  0% { transform: translate(0); }\n  20% { transform: translate(-2px, 2px); }\n  40% { transform: translate(-2px, -2px); }\n  60% { transform: translate(2px, 2px); }\n  80% { transform: translate(2px, -2px); }`,

@@ -4,7 +4,7 @@ export default {
   id: "tw-color-square-roll-loader",
   name: "Color Square Roll Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["square", "roll", "tumble", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

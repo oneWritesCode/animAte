@@ -4,7 +4,7 @@ export default {
   id: "tw-color-orbit-pair-loader",
   name: "Color Orbit Pair Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["orbit", "dots", "bounce", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

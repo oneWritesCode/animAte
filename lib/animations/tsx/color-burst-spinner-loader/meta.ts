@@ -4,7 +4,7 @@ export default {
   id: "tw-color-burst-spinner-loader",
   name: "Color Burst Spinner Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["spinner", "burst", "rays", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;

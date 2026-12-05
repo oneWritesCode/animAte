@@ -94,7 +94,7 @@ export default function AboutPlayground() {
             initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 1, ease: "easeOut" }}
             className="text-center lg:text-left"
           >
             <p className="text-sm font-bold uppercase tracking-tighter sm:text-base lg:text-lg leading-none">
@@ -132,7 +132,7 @@ export default function AboutPlayground() {
                     <p className="font-medium">
                       <MagneticLetters text={feature.title} />
                     </p>
-                    <p className="mt-0.5 text-sm leading-relaxed">
+                    <p className="mt-0.5 text-xs sm:text-sm">
                       <MagneticLetters text={feature.text} />
                     </p>
                   </div>
@@ -144,9 +144,8 @@ export default function AboutPlayground() {
               {STACK.map((name) => (
                 <span
                   key={name}
-                  className="rounded-full border border-[var(--color-secondary)]/40 bg-transparent px-3 py-1 text-xs"
+                  className="rounded-full border border-[var(--color-secondary)]/40 bg-transparent px-3 py-0.5 sm:py-1 text-xs"
                 >
-                  {/* {name} */}
                   <MagneticLetters text={name} />
                 </span>
               ))}
@@ -155,7 +154,7 @@ export default function AboutPlayground() {
             <Link
               href="/playground"
               data-magnetic="block"
-              className="mt-4 md:mt-8 inline-flex items-center gap-2 rounded-2xl bg-[var(--foreground)] px-6 py-3 text-sm font-semibold text-white"
+              className="mt-4 md:mt-8 inline-flex w-full items-center justify-center gap-2  rounded-2xl bg-[var(--foreground)] px-6 py-3 text-sm font-semibold text-white  min-[400px]:w-auto"
             >
               <MagneticLetters text="Open the playground" />
               {"->"}
@@ -163,11 +162,11 @@ export default function AboutPlayground() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="pb-8"
+            transition={{ duration: 1, delay: 0.1, ease: "easeOut" }}
+            className="pb-8 hidden sm:block"
           >
             <PlaygroundMock />
           </motion.div>

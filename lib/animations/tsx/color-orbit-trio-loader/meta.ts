@@ -4,7 +4,7 @@ export default {
   id: "tw-color-orbit-trio-loader",
   name: "Color Orbit Trio Loader",
   category: "loaders",
-  tag: "New",
+  date: 1796379120000,
   tags: ["orbit", "dots", "planets", "color", "loader", "css"],
   dependencies: [],
 } satisfies ComponentAnimationMeta;
