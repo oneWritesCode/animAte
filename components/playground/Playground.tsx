@@ -1,16 +1,17 @@
 "use client";
 
 import {
-  useEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import Link from "next/link";
-import { File, Moon, Sun } from "lucide-react";
+import { FileIcon } from "../icons";
+import { useTheme } from "@/context/ThemeContext";
 import CodeEditor from "./CodeEditor";
 import PreviewFrame from "./PreviewFrame";
 import type { PlaygroundFile } from "@/lib/playground/protocol";
+import PlaygroundFooter from "./PlaygroundFooter";
+import ToggleTheme from "../ToggleButton";
 
 /* -------------------------------------------------------------------------- */
 /*  Floating preview window: drag it by its title bar, resize it by a corner  */
@@ -158,33 +159,34 @@ export default function Playground({
   initialFiles,
   entry = "index.tsx",
 }: PlaygroundProps) {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [files, setFiles] = useState(initialFiles);
   const [activeFileName, setActiveFileName] = useState(entry);
   const [restartKey, setRestartKey] = useState(0);
+  const { theme } = useTheme();
+
   // Bumped on reset so the editor reloads the original text.
   const [editorVersion, setEditorVersion] = useState(0);
   const { windowRef, box, isInteracting, startDrag, startResize } =
     useFloatingWindow();
 
-  useEffect(() => {
-    const saved = localStorage.getItem("animate_playground_theme");
-    if (saved === "light" || saved === "dark") {
-      setTheme(saved);
-    }
-  }, []);
+  // useEffect(() => {
+  //   const saved = localStorage.getItem("animate_playground_theme");
+  //   if (saved === "light" || saved === "dark") {
+  //     setTheme(saved);
+  //   }
+  // }, []);
 
-  function toggleTheme() {
-    setTheme((current) => {
-      const next = current === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("animate_playground_theme", next);
-      } catch {
-        // ignore localStorage errors in sandboxed environments
-      }
-      return next;
-    });
-  }
+  // function toggleTheme() {
+  //   setTheme((current) => {
+  //     const next = current === "dark" ? "light" : "dark";
+  //     try {
+  //       localStorage.setItem("animate_playground_theme", next);
+  //     } catch {
+  //       // ignore localStorage errors in sandboxed environments
+  //     }
+  //     return next;
+  //   });
+  // }
 
   const activeFile =
     files.find((file) => file.name === activeFileName) ?? files[0];
@@ -206,7 +208,9 @@ export default function Playground({
   return (
     <div
       className={`flex h-screen flex-col transition-colors ${
-        theme === "dark" ? "bg-[#F8F4F2] text-" : "bg-[#ede9e9] text-[#2D1810]"
+        // theme === "dark"
+        //   ? "bg-[#1C1411] text-white":
+        "bg-[#fff] text-[#2D1810]"
       }`}
     >
       <header
@@ -223,7 +227,7 @@ export default function Playground({
           <span className="text-sm font-medium">{title}</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          <button
+          {/* <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Toggle theme (currently ${theme} mode)`}
@@ -236,35 +240,28 @@ export default function Playground({
           >
             {theme === "dark" ? (
               <>
-                <Moon className="h-4 w-4 text-blue-400" />
+                <MoonIcon className="h-4 w-4 text-blue-400" />
                 <span>Dark</span>
               </>
             ) : (
               <>
-                <Sun className="h-4 w-4 text-amber-500" />
+                <SunIcon className="h-4 w-4 text-amber-500" />
                 <span>Light</span>
               </>
             )}
-          </button>
+          </button> */}
+          <ToggleTheme />
           <button
             type="button"
             onClick={() => setRestartKey((key) => key + 1)}
-            className={`rounded-xl border px-4 py-1.5 transition cursor-pointer ${
-              theme === "dark"
-                ? "border-white/15 hover:bg-white/10"
-                : "border-black/15 text-[#2D1810] hover:bg-black/5"
-            }`}
+            className={`rounded-[0.75rem] border px-4 py-1 transition cursor-pointer  border-black text-white bg-black`}
           >
             Restart
           </button>
           <button
             type="button"
             onClick={resetCode}
-            className={`rounded-xl border px-4 py-1.5 transition cursor-pointer ${
-              theme === "dark"
-                ? "border-white/15 hover:bg-white/10"
-                : "border-black/15 text-[#2D1810] hover:bg-black/5"
-            }`}
+            className={`rounded-[0.75rem] border px-4 py-1 transition cursor-pointer border-black text-white bg-black`}
           >
             Reset code
           </button>
@@ -290,7 +287,7 @@ export default function Playground({
                   : "border border-black/10 bg-[#FAF7F5] text-[#2D1810]"
               }`}
             >
-              <File className="w-3 " />
+              <FileIcon className="h-3 w-3" />
               {file.name}
             </button>
           ))}
@@ -313,11 +310,7 @@ export default function Playground({
       <section
         ref={windowRef}
         // Before the first drag, the classes place it at the top right. After that, `style` takes over.
-        className={`fixed z-20 flex min-h-[50px] min-w-[50px] max-h-[90vh] max-w-[80vw] flex-col rounded-[1.2rem] p-0.5 shadow-xl transition-colors ${
-          // theme === "dark"
-          //   ? "border border-white/10 bg-[#251D19] shadow-black/50" :
-          "border border-black/10 bg-[#EDE9E9]"
-        } ${box ? "" : "right-10 top-10"}`}
+        className={`fixed z-20 flex min-h-[250px] min-w-[250px] max-h-[90vh] max-w-[90vw] flex-col rounded-[1.2rem] p-0.5 shadow-xl transition-colors border border-black/10 bg-[#EDE9E9] ${box ? "" : "right-10 top-10"}`}
         style={
           box
             ? {
@@ -335,22 +328,14 @@ export default function Playground({
           className="flex shrink-0 cursor-grab touch-none select-none items-center overflow-hidden active:cursor-grabbing"
         >
           <span
-            className={`whitespace-nowrap rounded-t-[1.1rem] border font-semibold p-2 text-sm transition-colors ${
-              // theme === "dark"
-              //   ? "border-white/10 bg-[#1C1411]" :
-              "border-black/10 bg-background text-black"
-            }`}
+            className={`whitespace-nowrap rounded-t-[1.1rem] border font-semibold p-2 text-sm transition-colors border-black/10 bg-background text-black`}
           >
             Animation
           </span>
         </div>
 
         <div
-          className={`relative min-h-0 flex-1 overflow-hidden rounded-b-[1.1rem] border transition-colors ${
-            // theme === "dark"
-            // ? "border-white/10 bg-[#0f0a0a]" :
-            "border-black/10 bg-white"
-          }`}
+          className={`relative min-h-0 flex-1 overflow-hidden rounded-b-[1.1rem] border transition-colors border-black/10 bg-white`}
         >
           <PreviewFrame files={files} entry={entry} restartKey={restartKey} />
           {/* While dragging/resizing, the iframe would swallow pointer events: cover it. */}
@@ -366,6 +351,7 @@ export default function Playground({
           />
         ))}
       </section>
+      {/* <PlaygroundFooter /> */}
     </div>
   );
 }
