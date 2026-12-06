@@ -69,7 +69,7 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { hasError
 
   render() {
     return this.state.hasError ? (
-      <p className="text-xs">Preview failed to load</p>
+      <p className="text-xs font-medium text-[#8C7A76]">Preview failed to load</p>
     ) : (
       this.props.children
     );
@@ -94,7 +94,7 @@ export function ComponentPreview({
     <div ref={elementRef} className="flex h-full w-full items-center justify-center">
       {isNear && Preview && (
         <PreviewErrorBoundary key={replayKey}>
-          <Suspense fallback={<div className="h-8 w-8 animate-pulse rounded-full bg-zinc-200" />}>
+          <Suspense fallback={<div className="h-8 w-8 animate-pulse rounded-full bg-[#F5DDD9]" />}>
             <Preview />
           </Suspense>
         </PreviewErrorBoundary>

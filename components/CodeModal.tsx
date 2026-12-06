@@ -18,7 +18,7 @@ import logo from "../public/images/logo.png";
 /*  Small syntax highlighter (CSS + HTML), so we don't need a library          */
 /* -------------------------------------------------------------------------- */
 
-type Language = "css" | "html";
+export type Language = "css" | "html";
 
 // First rule that matches at the current position wins, so order matters.
 const TOKEN_RULES: Record<Language, { pattern: RegExp; color: string }[]> = {
@@ -45,7 +45,7 @@ const TOKEN_RULES: Record<Language, { pattern: RegExp; color: string }[]> = {
   ],
 };
 
-function highlightLine(line: string, language: Language): ReactNode[] {
+export function highlightLine(line: string, language: Language): ReactNode[] {
   const rules = TOKEN_RULES[language];
   const parts: ReactNode[] = [];
   let plain = "";
@@ -89,7 +89,7 @@ function highlightLine(line: string, language: Language): ReactNode[] {
 /*  Small pieces                                                               */
 /* -------------------------------------------------------------------------- */
 
-const CATEGORY_LABEL: Record<AnimationCategory, string> = {
+export const CATEGORY_LABEL: Record<AnimationCategory, string> = {
   entrance: "Entrance",
   attention: "Attention",
   hover: "Hover",

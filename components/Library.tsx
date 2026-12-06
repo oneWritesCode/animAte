@@ -1,27 +1,50 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { categories } from "@/lib/animations/css/animations";
 import { allAnimations } from "@/lib/animations";
-import type { AnimationCategory, CssAnimationItem } from "@/lib/types";
+import type { AnimationCategory, AnimationItem } from "@/lib/types";
+import { getTileRatio } from "@/lib/cardSize";
 import { AnimationCard } from "./AnimationCard";
-import { CodeModal } from "./CodeModal";
-import { SearchIcon } from "./icons";
-import Link from "next/link";
+import { CodePanel } from "./CodePanel";
+import { GitHubIcon, SearchIcon } from "./icons";
 
 const STORAGE_KEY = "ilove-animations-favourites";
+const PAGE_SIZE = 40; // cards rendered per batch
+const LOAD_MORE_MARGIN = "800px"; // start loading the next batch this early
+const SPONSORS_HREF = "/#sponsors"; // where the Sponsors button goes
+const MIN_TILE_PX = 260; // snippets are at least 260 px wide, so a column never gets narrower
+const GAP_PX = 20;
+const MAX_COLUMNS = 4;
+/** The name row under a tile, as a share of the tile width (for balancing the columns). */
+const CAPTION_RATIO = 0.2;
+const GITHUB_URL = "https://github.com/onewritescode/animate";
+
+type SortMode = "featured" | "newest" | "az";
+const SORT_LABEL: Record<SortMode, string> = { featured: "Featured", newest: "Newest", az: "A to Z" };
+
+/** React/GSAP/framer-motion snippets first, plain CSS after them. */
+const featuredOrder: AnimationItem[] = [
+  ...allAnimations.filter((item) => item.source === "component"),
+  ...allAnimations.filter((item) => item.source === "css"),
+];
 
 export function Library() {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<(typeof categories)[number]["id"]>("all");
+  const [sort, setSort] = useState<SortMode>("featured");
   const [favourites, setFavourites] = useState<string[]>([]);
-  const [active, setActive] = useState<CssAnimationItem | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [replayAllKey, setReplayAllKey] = useState(0);
+  const toastTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading localStorage has to happen after mount
       if (raw) setFavourites(JSON.parse(raw) as string[]);
     } catch {
       /* ignore */
@@ -31,21 +54,24 @@ export function Library() {
 
   useEffect(() => {
     if (!hydrated) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favourites));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favourites));
+    } catch {
+      /* ignore */
+    }
   }, [favourites, hydrated]);
+
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
   // Only CSS items contribute to the global stylesheet; component items bring their own styles.
   const cssBundle = useMemo(
-    () =>
-      allAnimations
-        .flatMap((item) => (item.source === "css" ? [item.css] : []))
-        .join("\n\n"),
+    () => allAnimations.flatMap((item) => (item.source === "css" ? [item.css] : [])).join("\n\n"),
     [],
   );
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allAnimations.filter((item) => {
+    const filtered = featuredOrder.filter((item) => {
       const matchesTab =
         tab === "all"
           ? true
@@ -57,129 +83,292 @@ export function Library() {
         item.name.toLowerCase().includes(q) ||
         item.category.includes(q) ||
         item.id.includes(q) ||
-        (item.tags ?? []).some((t) => t.toLowerCase().includes(q));
+        (item.tags ?? []).some((tag) => tag.toLowerCase().includes(q));
       return matchesTab && matchesQuery;
     });
-  }, [query, tab, favourites]);
 
-  function copied(message = "Copied to clipboard") {
+    if (sort === "az") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "newest") {
+      const dateOf = (item: AnimationItem) => (item as { date?: number }).date ?? 0;
+      return [...filtered].sort((a, b) => dateOf(b) - dateOf(a));
+    }
+    return filtered;
+  }, [query, tab, sort, favourites]);
+
+  /* ----------------------------- batched rendering ---------------------------- */
+  // The batch size is stored together with the filters it belongs to, so changing a
+  // filter starts over at PAGE_SIZE without needing an effect to reset it.
+  const filterKey = `${tab}|${query}|${sort}`;
+  const [batch, setBatch] = useState({ key: filterKey, count: PAGE_SIZE });
+  const visibleCount = batch.key === filterKey ? batch.count : PAGE_SIZE;
+  const hasMore = visibleCount < items.length;
+
+  const showMore = useCallback(() => {
+    setBatch((current) => ({
+      key: filterKey,
+      count: (current.key === filterKey ? current.count : PAGE_SIZE) + PAGE_SIZE,
+    }));
+  }, [filterKey]);
+
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !hasMore) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && showMore(),
+      { rootMargin: LOAD_MORE_MARGIN },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, showMore, visibleCount]);
+
+  const visibleItems = items.slice(0, visibleCount);
+
+  // How many columns fit: measured on the grid itself, so it also reacts to the sidebar.
+  const [columnCount, setColumnCount] = useState(2);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const measure = () => {
+      const fit = Math.floor((grid.clientWidth + GAP_PX) / (MIN_TILE_PX + GAP_PX));
+      setColumnCount(Math.min(MAX_COLUMNS, Math.max(1, fit)));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
+
+  // Each tile goes into the currently shortest column, so columns stay level and
+  // tiles already placed never move when the next batch loads.
+  const columns = useMemo(() => {
+    const lists: AnimationItem[][] = Array.from({ length: columnCount }, () => []);
+    const heights = new Array<number>(columnCount).fill(0);
+    for (const item of visibleItems) {
+      const shortest = heights.indexOf(Math.min(...heights));
+      lists[shortest].push(item);
+      heights[shortest] += getTileRatio(item) + CAPTION_RATIO;
+    }
+    return lists;
+  }, [visibleItems, columnCount]);
+  const activeItem = useMemo(
+    () => (activeId ? (allAnimations.find((item) => item.id === activeId) ?? null) : null),
+    [activeId],
+  );
+
+  const closePanel = useCallback(() => setActiveId(null), []);
+
+  const showToast = useCallback((message = "Copied to clipboard") => {
     setToast(message);
-    window.setTimeout(() => setToast(null), 1600);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 1600);
+  }, []);
+
+  function toggleFavourite(id: string) {
+    setFavourites((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
   }
 
   return (
-    <section
-      id="library"
-      className="relative mx-auto overflow-hidden w-full max-w-6xl pt-4"
-    >
+    <section id="library" className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-14">
       <style>{`${cssBundle}
 .anim-preview-loop [class^="anim-"],
 .anim-preview-loop[class^="anim-"] {
   animation-iteration-count: infinite;
 }`}</style>
-      <div className="flex gap-2 mt-4 ml-4">
-        <button
-          onClick={() => window.history.back()}
-          className="text-sm transition hover:scale-105 cursor-pointer"
-          aria-label="Go back"
+
+      {/* Back */}
+      <button
+        type="button"
+        onClick={() => window.history.back()}
+        className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5"
+        aria-label="Go back"
+      >
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        Back
+      </button>
+
+      {/* Title row */}
+      <header className="relative flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="relative inline-block text-3xl font-semibold tracking-tight sm:text-4xl">
+            Animation <span className="text-[var(--color-pink)]">Library</span>
+          </h1>
+          <p className="text-xs text-zinc-500 sm:text-sm">Discover, preview and copy beautiful animations.</p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* <Link
+            href={SPONSORS_HREF}
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300 lg:hidden"
+          >
+            <HeartFilled /> Sponsor
+          </Link> */}
+          <Link
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contribute on GitHub"
+            className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
+          >
+           <GitHubIcon className="w-4 h-4 mb-0.25"/>
+            Contribute
+          </Link>
+        </div>
+      </header>
+
+      {/* Search + restart */}
+      <div className="relative mt-4 flex flex-col gap-3 sm:flex-row">
+        <label className="w-full py-2 flex items-center justify-center rounded-[0.75rem] border border-zinc-100 bg-white pr-4 shadow-sm outline-none transition">
+          <span className="pointer-events-none px-4 text-zinc-400">
+            <SearchIcon />
+          </span>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search animations..."
+            aria-label="Search animations"
+            className="w-full text-sm"
+          />
+        </label>
+        {/* <button
+          type="button"
+          onClick={() => setReplayAllKey((key) => key + 1)}
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
         >
-          {"<- "}
-        </button>
-        <p className="text-sm font-medium">Back</p>
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v5h5" />
+          </svg>
+          Restart all
+        </button> */}
       </div>
 
-      <div className="relative flex item-center justify-between z-10 mb-t mt-6 ml-2">
-        <div>
-          <h2 className="text-3xl font-semibold tracking-tight leading-[0.8]">
-            Animation Library
-          </h2>
-          <p className="mb-2 ">Hover to see options</p>
-        </div>
-        <div>
-          <div className="flex items-center justify-center text-sm rounded-[0.75rem] border-2 border-gray-200 shadow-md px-2 py-2 bg-white">
-            <Link
-              href="https://github.com/onewritescode/animate"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex gap-2 capitalize "
-            >
-              <svg
-                className="w-4 aspect-square transition"
-                viewBox="0 0 50 50"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+      {/* Filters + sort */}
+      <div className="relative flex flex-wrap items-center justify-between gap-3">
+        <div className="-mx-4 max-w-[100vw] overflow-x-auto px-2 sm:mx-0 sm:max-w-none sm:px-0 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div role="tablist" className="flex min-w-max gap-2">
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={tab === category.id}
+                onClick={() => setTab(category.id)}
+                className={`rounded-xl border px-3 py-1 text-sm font-medium whitespace-nowrap transition ${
+                  tab === category.id
+                    ? "border-transparent bg-black text-white shadow-md shadow-[var(--color-primary)]/25"
+                    : "border-zinc-100 bg-white text-zinc-700 shadow-sm hover:border-zinc-300"
+                }`}
               >
-                <path
-                  d="M18.7503 39.5832C8.33366 42.7082 8.33366 34.3748 4.16699 33.3332M33.3337 45.8332V37.7707C33.4118 36.7773 33.2776 35.7786 32.9399 34.8411C32.6023 33.9035 32.0689 33.0486 31.3753 32.3332C37.917 31.604 44.792 29.1248 44.792 17.7498C44.7915 14.8411 43.6726 12.044 41.667 9.93733C42.6167 7.39255 42.5495 4.57972 41.4795 2.08316C41.4795 2.08316 39.0212 1.354 33.3337 5.1665C28.5587 3.87237 23.5253 3.87237 18.7503 5.1665C13.0628 1.354 10.6045 2.08316 10.6045 2.08316C9.53444 4.57972 9.46729 7.39255 10.417 9.93733C8.39642 12.0596 7.27641 14.882 7.29199 17.8123C7.29199 29.104 14.167 31.5832 20.7087 32.3957C20.0232 33.1039 19.4946 33.9486 19.1572 34.8747C18.8198 35.8007 18.6812 36.7875 18.7503 37.7707V45.8332"
-                  stroke="currentColor"
-                  strokeWidth="3.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>contribute</span>
-            </Link>
+                {category.label}
+              </button>
+            ))}
           </div>
         </div>
+
+        <label className="flex items-center gap-2 text-sm text-zinc-500 rounded-xl border border-zinc-100 bg-white px-3 py-1.5 shadow-sm outline-none">
+          Sort by
+          <select
+            value={sort}
+            onChange={(event) => setSort(event.target.value as SortMode)}
+            className="text-sm font-medium text-zinc-800 outline-none"
+          >
+            {(Object.keys(SORT_LABEL) as SortMode[]).map((mode) => (
+              <option key={mode} value={mode}>
+                {SORT_LABEL[mode]}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <label className="relative z-10 mb-6 block">
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 ">
-          <SearchIcon />
-        </span>
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search..."
-          className="max-w-2xl min-w-xl rounded-full bg-white py-3 pr-4 pl-11 text-sm  outline-none"
-        />
-      </label>
-      <div className="mb-4 inline-flex overflow-x-auto rounded-full border border-black/10 bg-zinc-50 p-1">
-        <div className="flex min-w-max">
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setTab(c.id)}
-              className={`rounded-full px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${
-                tab === c.id ? "bg-white  shadow-sm" : " hover:"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
+      <p className="relative mb-4  text-sm text-zinc-500">
+        {items.length}{"+"} animation{items.length === 1 ? "" : "s"}
+      </p>
+
+      {/* Grid + sidebar */}
+      <div className="relative grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
+        <div ref={gridRef} className="min-w-0">
+          {items.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-zinc-200 py-16 text-center text-zinc-500">
+              No animations match that filter yet.
+            </div>
+          ) : (
+            <>
+              {/* Pinterest-style masonry: independent columns, each tile keeps its own height. */}
+              <div className="flex items-start" style={{ gap: GAP_PX }}>
+                {columns.map((column, index) => (
+                  <div key={index} className="flex min-w-0 flex-1 flex-col" style={{ gap: GAP_PX }}>
+                    {column.map((item) => (
+                      <AnimationCard
+                        key={item.id}
+                        item={item}
+                        isSelected={item.id === activeId}
+                        isFavourite={favourites.includes(item.id)}
+                        replayAllKey={replayAllKey}
+                        onSelect={() => setActiveId(item.id)}
+                        onToggleFavourite={() => toggleFavourite(item.id)}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {hasMore ? (
+                <div ref={sentinelRef} className="mt-4 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={showMore}
+                    className="rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
+                  >
+                    Load more ({items.length - visibleCount} left)
+                  </button>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+
+        {/* Sidebar: code panel (replaces the old explore card) + sponsors button */}
+        <div className="lg:sticky lg:top-4 lg:flex lg:flex-col lg:gap-4">
+          <CodePanel item={activeItem} onClose={closePanel} onCopied={showToast} />
+{/* 
+          <Link
+            href={SPONSORS_HREF}
+            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] border border-[var(--color-primary)]/20 bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
+          >
+            <span className="flex items-center gap-3">
+              <span className="grid size-10 place-items-center rounded-full bg-white text-[var(--color-primary)] shadow-sm transition group-hover:scale-110">
+                <HeartFilled />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-semibold text-zinc-950">Sponsor animAte</span>
+                <span className="block text-xs text-zinc-500">Help keep it free and open source</span>
+              </span>
+            </span>
+            <svg viewBox="0 0 24 24" className="size-4 text-[var(--color-primary)] transition group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link> */}
         </div>
       </div>
-
-      <p className="relative z-10 mb-4 text-sm ">{items.length}+ animations</p>
-
-      {items.length === 0 ? (
-        <div className="relative z-10 rounded-3xl border border-dashed border-zinc-200 py-16 text-center ">
-          No animations match that filter yet.
-        </div>
-      ) : (
-        <div className="relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => (
-            <AnimationCard
-              key={item.id}
-              item={item}
-              onOpen={() => item.source === "css" && setActive(item)}
-              onCopied={copied}
-            />
-          ))}
-        </div>
-      )}
-
-      {active ? (
-        <CodeModal item={active} onClose={() => setActive(null)} />
-      ) : null}
 
       {toast ? (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-zinc-950 px-4 py-2 text-sm text-white shadow-lg">
+        <div className="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-zinc-950 px-4 py-2 text-sm text-white shadow-lg">
           {toast}
         </div>
       ) : null}
     </section>
+  );
+}
+
+function HeartFilled() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 text-[var(--color-primary)]" fill="currentColor" aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3 5 6.4 5c2 0 3.3 1.1 5.6 3.4C14.3 6.1 15.6 5 17.6 5 21 5 22.8 8.5 21.500 11.7 19.5 16.4 12 21 12 21z" />
+    </svg>
   );
 }
