@@ -181,7 +181,7 @@ export function Library() {
       <button
         type="button"
         onClick={() => window.history.back()}
-        className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5"
+        className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5 cursor-pointer"
         aria-label="Go back"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -202,7 +202,7 @@ export function Library() {
         <div className="flex items-center gap-2">
           {/* <Link
             href={SPONSORS_HREF}
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300 lg:hidden"
+            className="inline-flex items-center gap-2 rounded-full  -zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition lg:hidden"
           >
             <HeartFilled /> Sponsor
           </Link> */}
@@ -211,7 +211,7 @@ export function Library() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contribute on GitHub"
-            className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
+            className="inline-flex items-center gap-1.25 rounded-xl bg-white px-4 py-2 text-sm font-medium shadow-sm transition"
           >
            <GitHubIcon className="w-4 h-4 mb-0.25"/>
             Contribute
@@ -221,7 +221,7 @@ export function Library() {
 
       {/* Search + restart */}
       <div className="relative mt-4 flex flex-col gap-3 sm:flex-row">
-        <label className="w-full py-2 flex items-center justify-center rounded-[0.75rem] border border-zinc-100 bg-white pr-4 shadow-sm outline-none transition">
+        <label className="w-full py-2 flex items-center justify-center rounded-[0.75rem] borde-zinc-100 bg-white pr-4 shadow-sm outline-none transition">
           <span className="pointer-events-none px-4 text-zinc-400">
             <SearchIcon />
           </span>
@@ -230,13 +230,13 @@ export function Library() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search animations..."
             aria-label="Search animations"
-            className="w-full text-sm"
+            className="w-full text-sm outline-none"
           />
         </label>
         {/* <button
           type="button"
           onClick={() => setReplayAllKey((key) => key + 1)}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
+          className="inline-flex items-center justify-center gap-2 rounded-full  -zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition cursor-pointer"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7" />
@@ -257,10 +257,10 @@ export function Library() {
                 role="tab"
                 aria-selected={tab === category.id}
                 onClick={() => setTab(category.id)}
-                className={`rounded-xl border px-3 py-1 text-sm font-medium whitespace-nowrap transition ${
+                className={`rounded-xl px-3 py-1 text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   tab === category.id
-                    ? "border-transparent bg-black text-white shadow-md shadow-[var(--color-primary)]/25"
-                    : "border-zinc-100 bg-white text-zinc-700 shadow-sm hover:border-zinc-300"
+                    ? "-transparent bg-black text-white shadow-md shadow-[var(--color-primary)]/25"
+                    : "bordr-zinc-100 bg-white text-zinc-700 shadow-sm"
                 }`}
               >
                 {category.label}
@@ -269,15 +269,15 @@ export function Library() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-zinc-500 rounded-xl border border-zinc-100 bg-white px-3 py-1.5 shadow-sm outline-none">
+        <label className="flex items-center gap-2 text-sm text-zinc-500 rounded-xl borde-zinc-100 bg-white px-3 py-1.5 shadow-sm outline-none">
           Sort by
           <select
             value={sort}
             onChange={(event) => setSort(event.target.value as SortMode)}
-            className="text-sm font-medium text-zinc-800 outline-none"
+            className="text-sm font-medium text-zinc-800 outline-none cursor-pointer"
           >
             {(Object.keys(SORT_LABEL) as SortMode[]).map((mode) => (
-              <option key={mode} value={mode}>
+              <option key={mode} value={mode} className="rounded-xl hover:bg-black hover:text-white">
                 {SORT_LABEL[mode]}
               </option>
             ))}
@@ -293,7 +293,7 @@ export function Library() {
       <div className="relative grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
         <div ref={gridRef} className="min-w-0">
           {items.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-zinc-200 py-16 text-center text-zinc-500">
+            <div className="rounded-3xl py-16 text-center text-zinc-500">
               No animations match that filter yet.
             </div>
           ) : (
@@ -322,7 +322,7 @@ export function Library() {
                   <button
                     type="button"
                     onClick={showMore}
-                    className="rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
+                    className="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm transition cursor-pointer"
                   >
                     Load more ({items.length - visibleCount} left)
                   </button>
@@ -338,7 +338,7 @@ export function Library() {
 {/* 
           <Link
             href={SPONSORS_HREF}
-            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] border border-[var(--color-primary)]/20 bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
+            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
           >
             <span className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-full bg-white text-[var(--color-primary)] shadow-sm transition group-hover:scale-110">

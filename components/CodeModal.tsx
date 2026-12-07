@@ -223,7 +223,7 @@ export function CodeModal({
             <button
               type="button"
               onClick={() => setReplayKey((key) => key + 1)}
-              className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300"
+              className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300 cursor-pointer"
             >
               <ReplayIcon />
               Replay
@@ -242,7 +242,7 @@ export function CodeModal({
                     role="tab"
                     aria-selected={tab === name}
                     onClick={() => setTab(name)}
-                    className={`relative px-3 py-4 text-sm font-medium uppercase transition-colors ${
+                    className={`relative px-3 py-4 text-sm font-medium uppercase transition-colors cursor-pointer ${
                       tab === name
                         ? "text-white"
                         : "text-zinc-400 hover:text-zinc-200"
@@ -259,7 +259,7 @@ export function CodeModal({
               <button
                 type="button"
                 onClick={copy}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[var(--color-primary)]/30 transition hover:brightness-105 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] px-4 py-2 text-sm font-semibold text-white shadow-md shadow-[var(--color-primary)]/30 transition hover:brightness-105 active:scale-95 cursor-pointer"
               >
                 {copied ? <CheckIcon /> : <CopyIcon />}
                 {copied ? "Copied" : "Copy"}
@@ -298,7 +298,7 @@ export function CodeModal({
             type="button"
             onClick={() => setShowFullCode((current) => !current)}
             aria-expanded={showFullCode}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300 cursor-pointer"
           >
             <CodeIcon />
             {showFullCode ? "Collapse Code" : "View Full Code"}

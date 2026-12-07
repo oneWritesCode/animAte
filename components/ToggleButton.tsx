@@ -16,7 +16,7 @@ export default function ToggleTheme() {
       onClick={toggleTheme}
       aria-label={`Toggle ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className="relative flex h-7 w-10 shrink-0 items-center justify-center transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-20"
+      className="relative flex h-7 w-10 shrink-0 items-center justify-center transition-transform duration-300 ease-in-out hover:scale-110 hover:rotate-20 cursor-pointer"
     >
       <SunIcon
         className={`absolute h-5 w-5 text-[#2D1810] transition-all duration-500 ${

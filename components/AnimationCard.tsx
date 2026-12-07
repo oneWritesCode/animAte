@@ -16,7 +16,12 @@ const NEW_BADGE_MS = 30 * 24 * 60 * 60 * 1000;
 const SKELETON_MIN_MS = 450; // how long the shimmer shows after a tile scrolls into view
 const HEART_BURST_DOTS = 7; // little dots that fly out when you favourite something
 const HEART_BURST_RADIUS = 20; // px
-const ENTRANCE_SPRING = { type: "spring", stiffness: 140, damping: 20, mass: 0.9 } as const;
+const ENTRANCE_SPRING = {
+  type: "spring",
+  stiffness: 140,
+  damping: 20,
+  mass: 0.9,
+} as const;
 const HOVER_SPRING = { type: "spring", stiffness: 380, damping: 26 } as const;
 
 const CATEGORY_LABEL: Record<AnimationItem["category"], string> = {
@@ -71,12 +76,13 @@ export function AnimationCard({
   }, [seen]);
 
   const showNew = now !== null && now - item.date <= NEW_BADGE_MS;
-  const framework = item.source === "css" ? "CSS" : (item.dependencies[0] ?? "React");
+  const framework =
+    item.source === "css" ? "CSS" : (item.dependencies[0] ?? "React");
 
   return (
     <MotionConfig reducedMotion="user">
       <motion.article
-        className="group"
+        className={`group rounded-xl bg-white cursor-pointer overflow-hidden transition-shadow duration-300 `}
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -8% 0px" }}
@@ -89,7 +95,10 @@ export function AnimationCard({
           aria-label={`Show code for ${item.name}`}
           onClick={onSelect}
           onKeyDown={(event) => {
-            if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+            if (
+              event.target === event.currentTarget &&
+              (event.key === "Enter" || event.key === " ")
+            ) {
               event.preventDefault();
               onSelect();
             }
@@ -98,17 +107,19 @@ export function AnimationCard({
           whileTap={{ scale: 0.985 }}
           transition={HOVER_SPRING}
           style={{ aspectRatio: `1 / ${getTileRatio(item)}` }}
-          className={`relative w-full cursor-pointer overflow-hidden rounded-[22px] border bg-white transition-shadow duration-300 ${
-            isSelected
-              ? "border-[var(--color-secondary)]/60 shadow-[0_0_0_3px_rgba(232,83,74,0.14)]"
-              : "border-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.04)] group-hover:shadow-[0_18px_40px_-20px_rgba(232,83,74,0.45)]"
-          }`}
+          className={`relative w-full`}
         >
           <div className="absolute inset-0 flex items-center justify-center">
             {item.source === "css" ? (
-              <AnimationPreview item={item} replayKey={replayKey + replayAllKey} />
+              <AnimationPreview
+                item={item}
+                replayKey={replayKey + replayAllKey}
+              />
             ) : (
-              <ComponentPreview item={item} replayKey={replayKey + replayAllKey} />
+              <ComponentPreview
+                item={item}
+                replayKey={replayKey + replayAllKey}
+              />
             )}
           </div>
 
@@ -130,7 +141,11 @@ export function AnimationCard({
                     backgroundSize: "250% 100%",
                   }}
                   animate={{ backgroundPosition: ["150% 0", "-50% 0"] }}
-                  transition={{ duration: 1.1, ease: "easeInOut", repeat: Infinity }}
+                  transition={{
+                    duration: 1.1,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
                 />
               </motion.div>
             ) : null}
@@ -141,7 +156,7 @@ export function AnimationCard({
             <motion.span
               key="select-pulse"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[6] rounded-[22px] border-2 border-[var(--color-secondary)]"
+              className="pointer-events-none absolute inset-0 z-[6] rounded-[22px]"
               initial={{ opacity: 0.7 }}
               animate={{ opacity: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
@@ -164,14 +179,14 @@ export function AnimationCard({
           ) : null}
 
           {/* Hover actions */}
-          <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-1.5 bg-gradient-to-t from-black/2 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+          <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-1.5 bg-gradient-to-tfrom-black/2 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
             <button
               type="button"
               onClick={(event) => {
                 event.stopPropagation();
                 onSelect();
               }}
-              className="inline-flex translate-y-3 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium shadow-md transition-all duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
+              className="inline-flex translate-y-3 items-center gap-1 rounded-full cursor-pointer bg-white px-3 py-1.5 text-xs font-medium shadow-md transition-all duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
             >
               <CodeIcon /> Code
             </button>
@@ -191,7 +206,7 @@ export function AnimationCard({
                 event.stopPropagation();
                 setReplayKey((key) => key + 1);
               }}
-              className="grid size-8 translate-y-3 place-items-center rounded-full bg-white shadow-md transition-all delay-75 duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
+              className="grid size-8 translate-y-3 place-items-center rounded-full bg-white shadow-md transition-all delay-75 duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0 cursor-pointer"
             >
               {/* A full turn per press, so repeated clicks keep spinning the same way. */}
               <motion.span
@@ -205,7 +220,7 @@ export function AnimationCard({
           </div>
         </motion.div>
 
-        <div className="flex items-center justify-between gap-2 px-1.5 pb-1 pt-2.5">
+        <div className="flex items-center justify-between gap-1 pb-2 pl-2">
           <div className="min-w-0">
             <h2 className="truncate text-sm font-semibold tracking-tight text-zinc-950 transition-colors duration-200 group-hover:text-[var(--color-secondary)]">
               {item.name}
@@ -214,7 +229,7 @@ export function AnimationCard({
               {CATEGORY_LABEL[item.category]} · {framework}
             </p>
           </div>
-          <button
+          {/* <button
             type="button"
             aria-label={isFavourite ? "Remove from favourites" : "Add to favourites"}
             aria-pressed={isFavourite}
@@ -222,11 +237,10 @@ export function AnimationCard({
               if (!isFavourite) setBurstKey((key) => key + 1);
               onToggleFavourite();
             }}
-            className={`relative grid size-8 shrink-0 place-items-center rounded-full transition hover:bg-zinc-100 ${
+            className={`relative grid size-8 shrink-0 place-items-center rounded-full transition cursor-pointer hover:bg-zinc-100 ${
               isFavourite ? "text-[var(--color-pink)]" : "text-[var(--color-pink)]"
             }`}
           >
-            {/* The heart pops every time it is toggled... */}
             <motion.span
               key={`${isFavourite}`}
               className="grid place-items-center"
@@ -238,7 +252,6 @@ export function AnimationCard({
               <HeartIcon className={`size-4 ${isFavourite ? "fill-current" : ""}`} />
             </motion.span>
 
-            {/* ...and a few dots fly out when it is switched on. */}
             {burstKey > 0 && isFavourite ? (
               <span key={burstKey} aria-hidden="true" className="pointer-events-none absolute inset-0">
                 {Array.from({ length: HEART_BURST_DOTS }, (_, index) => {
@@ -260,7 +273,7 @@ export function AnimationCard({
                 })}
               </span>
             ) : null}
-          </button>
+          </button> */}
         </div>
       </motion.article>
     </MotionConfig>
@@ -269,7 +282,16 @@ export function AnimationCard({
 
 function ReplayIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M3 12a9 9 0 1 0 3-6.7" />
       <path d="M3 4v5h5" />
     </svg>

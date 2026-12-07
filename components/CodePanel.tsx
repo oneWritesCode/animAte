@@ -192,7 +192,7 @@ export function CodePanel({
           type="button"
           aria-label="Close code panel"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm lg:hidden cursor-pointer"
         />
       ) : null}
 
@@ -218,7 +218,7 @@ export function CodePanel({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50"
+                className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 cursor-pointer"
               >
                 <CloseIcon />
               </button>
@@ -238,7 +238,7 @@ export function CodePanel({
                       role="tab"
                       aria-selected={index === fileIndex}
                       onClick={() => setFileIndex(index)}
-                      className={`relative shrink-0 px-2 py-2 text-xs font-medium transition-colors ${
+                      className={`relative shrink-0 px-2 py-2 text-xs font-medium transition-colors cursor-pointer ${
                         index === fileIndex
                           ? "text-white"
                           : "text-zinc-400 hover:text-zinc-200"
@@ -256,7 +256,7 @@ export function CodePanel({
                   type="button"
                   disabled={!file}
                   onClick={() => file && copy(file.code, `${file.name} copied`)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                   {copied ? <CheckIcon /> : <CopyIcon />}
                   {copied ? "Copied" : "Copy"}
@@ -300,7 +300,7 @@ export function CodePanel({
                   type="button"
                   onClick={() => copy(installCommand, "Install command copied")}
                   title="Copy install command"
-                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300 cursor-pointer"
                 >
                   <CodeIcon />
                   <span className="truncate">{installCommand}</span>

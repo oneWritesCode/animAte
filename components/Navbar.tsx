@@ -162,7 +162,7 @@ export function Navbar() {
                 className="block aspect-square w-4"
                 aria-label="GitHub"
               >
-                <GitHubIcon className="w-5 h-5" />
+                <GitHubIcon className="size-4" />
               </Link>
             </motion.div>
 
@@ -174,7 +174,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               whileTap={{ scale: 0.92 }}
-              className="flex size-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-zinc-800 shadow-md outline-none focus-visible:ring-2 focus-visible:ring-[#ee4ca8] sm:hidden"
+              className="flex size-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-zinc-800 shadow-md outline-none focus-visible:ring-2 focus-visible:ring-[#ee4ca8] sm:hidden cursor-pointer"
             >
               <MenuIcon open={menuOpen} />
             </motion.button>
