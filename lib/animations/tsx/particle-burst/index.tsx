@@ -66,7 +66,7 @@ export default function ParticleBurst() {
         ref={buttonRef}
         type="button"
         onClick={burst}
-        className="relative rounded-full px-7 py-3.5 border-0 text-white text-sm font-bold cursor-pointer bg-[#2D1810]"
+        className="relative rounded-full px-7 py-3.5 border-0 text-white text-sm font-bold cursor-pointer bg-[#2D1810] scale-85"
         style={{
           // background: "linear-gradient(135deg, #E8534A, #E8534A)",
           boxShadow: "4px 4px 20px #4e4e4e5f",

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { categories } from "@/lib/animations/css/animations";
 import { allAnimations } from "@/lib/animations";
 import type { AnimationCategory, AnimationItem } from "@/lib/types";
@@ -14,12 +15,25 @@ const STORAGE_KEY = "ilove-animations-favourites";
 const PAGE_SIZE = 40; // cards rendered per batch
 const LOAD_MORE_MARGIN = "800px"; // start loading the next batch this early
 const SPONSORS_HREF = "/#sponsors"; // where the Sponsors button goes
-const MIN_TILE_PX = 260; // snippets are at least 260 px wide, so a column never gets narrower
+const MIN_TILE_PX = 220; // snippets are at least 260 px wide, so a column never gets narrower
 const GAP_PX = 20;
-const MAX_COLUMNS = 4;
+const MAX_COLUMNS = 7;
 /** The name row under a tile, as a share of the tile width (for balancing the columns). */
 const CAPTION_RATIO = 0.2;
 const GITHUB_URL = "https://github.com/onewritescode/animate";
+const PANEL_W = 568; // px, width of the code panel when it is open (lg+)
+const PANEL_GAP = 24; // px, space between the grid and the panel
+const PANEL_EASE = [0.22, 1, 0.36, 1] as const; // smooth, slightly springy ease-out
+const PANEL_SECONDS = 0.5;
+
+const desktopQuery = "(min-width: 1024px)";
+function subscribeDesktop(onChange: () => void) {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+const getDesktop = () => window.matchMedia(desktopQuery).matches;
+const getDesktopOnServer = () => false;
 
 type SortMode = "featured" | "newest" | "az";
 const SORT_LABEL: Record<SortMode, string> = { featured: "Featured", newest: "Newest", az: "A to Z" };
@@ -36,6 +50,10 @@ export function Library() {
   const [sort, setSort] = useState<SortMode>("featured");
   const [favourites, setFavourites] = useState<string[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  // The grid keeps its full width until the panel has finished closing, so tiles never get squeezed mid-animation.
+  const [layoutOpen, setLayoutOpen] = useState(false);
+  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, getDesktopOnServer);
+  const reduceMotion = useReducedMotion();
   const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [replayAllKey, setReplayAllKey] = useState(0);
@@ -124,21 +142,24 @@ export function Library() {
 
   const visibleItems = items.slice(0, visibleCount);
 
-  // How many columns fit: measured on the grid itself, so it also reacts to the sidebar.
+  // How many columns fit: measured on the full-width row minus the room the open panel takes,
+  // so the count is decided once per open/close instead of on every animation frame.
   const [columnCount, setColumnCount] = useState(2);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const reserved = isDesktop && layoutOpen ? PANEL_W + PANEL_GAP : 0;
   useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
+    const row = rowRef.current;
+    if (!row) return;
     const measure = () => {
-      const fit = Math.floor((grid.clientWidth + GAP_PX) / (MIN_TILE_PX + GAP_PX));
+      const available = row.clientWidth - reserved;
+      const fit = Math.floor((available + GAP_PX) / (MIN_TILE_PX + GAP_PX));
       setColumnCount(Math.min(MAX_COLUMNS, Math.max(1, fit)));
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(grid);
+    observer.observe(row);
     return () => observer.disconnect();
-  }, []);
+  }, [reserved]);
 
   // Each tile goes into the currently shortest column, so columns stay level and
   // tiles already placed never move when the next batch loads.
@@ -157,7 +178,17 @@ export function Library() {
     [activeId],
   );
 
+  // Keep showing the last animation while the panel slides shut.
+  const [lastItem, setLastItem] = useState<AnimationItem | null>(null);
+  if (activeItem && activeItem !== lastItem) setLastItem(activeItem);
+  const panelItem = activeItem ?? lastItem;
+  const panelOpen = activeItem !== null;
+
   const closePanel = useCallback(() => setActiveId(null), []);
+  const openItem = useCallback((id: string) => {
+    setActiveId(id);
+    setLayoutOpen(true);
+  }, []);
 
   const showToast = useCallback((message = "Copied to clipboard") => {
     setToast(message);
@@ -170,7 +201,7 @@ export function Library() {
   }
 
   return (
-    <section id="library" className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-14">
+    <section id="library" className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-12">
       <style>{`${cssBundle}
 .anim-preview-loop [class^="anim-"],
 .anim-preview-loop[class^="anim-"] {
@@ -181,7 +212,7 @@ export function Library() {
       <button
         type="button"
         onClick={() => window.history.back()}
-        className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5 cursor-pointer"
+        className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5"
         aria-label="Go back"
       >
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -202,7 +233,7 @@ export function Library() {
         <div className="flex items-center gap-2">
           {/* <Link
             href={SPONSORS_HREF}
-            className="inline-flex items-center gap-2 rounded-full  -zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition lg:hidden"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300 lg:hidden"
           >
             <HeartFilled /> Sponsor
           </Link> */}
@@ -211,7 +242,7 @@ export function Library() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contribute on GitHub"
-            className="inline-flex items-center gap-1.25 rounded-xl bg-white px-4 py-2 text-sm font-medium shadow-sm transition"
+            className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
           >
            <GitHubIcon className="w-4 h-4 mb-0.25"/>
             Contribute
@@ -221,7 +252,7 @@ export function Library() {
 
       {/* Search + restart */}
       <div className="relative mt-4 flex flex-col gap-3 sm:flex-row">
-        <label className="w-full py-2 flex items-center justify-center rounded-[0.75rem] borde-zinc-100 bg-white pr-4 shadow-sm outline-none transition">
+        <label className="w-full py-2 flex items-center justify-center rounded-[0.75rem] border border-zinc-100 bg-white pr-4 shadow-sm outline-none transition">
           <span className="pointer-events-none px-4 text-zinc-400">
             <SearchIcon />
           </span>
@@ -230,13 +261,13 @@ export function Library() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search animations..."
             aria-label="Search animations"
-            className="w-full text-sm outline-none"
+            className="w-full text-sm"
           />
         </label>
         {/* <button
           type="button"
           onClick={() => setReplayAllKey((key) => key + 1)}
-          className="inline-flex items-center justify-center gap-2 rounded-full  -zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7" />
@@ -257,10 +288,10 @@ export function Library() {
                 role="tab"
                 aria-selected={tab === category.id}
                 onClick={() => setTab(category.id)}
-                className={`rounded-xl px-3 py-1 text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+                className={`rounded-xl border px-3 py-1 text-sm font-medium whitespace-nowrap transition ${
                   tab === category.id
-                    ? "-transparent bg-black text-white shadow-md shadow-[var(--color-primary)]/25"
-                    : "bordr-zinc-100 bg-white text-zinc-700 shadow-sm"
+                    ? "border-transparent bg-black text-white shadow-md shadow-[var(--color-primary)]/25"
+                    : "border-zinc-100 bg-white text-zinc-700 shadow-sm hover:border-zinc-300"
                 }`}
               >
                 {category.label}
@@ -269,15 +300,15 @@ export function Library() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-zinc-500 rounded-xl borde-zinc-100 bg-white px-3 py-1.5 shadow-sm outline-none">
+        <label className="flex items-center gap-2 text-sm text-zinc-500 rounded-xl border border-zinc-100 bg-white px-3 py-1.5 shadow-sm outline-none">
           Sort by
           <select
             value={sort}
             onChange={(event) => setSort(event.target.value as SortMode)}
-            className="text-sm font-medium text-zinc-800 outline-none cursor-pointer"
+            className="text-sm font-medium text-zinc-800 outline-none"
           >
             {(Object.keys(SORT_LABEL) as SortMode[]).map((mode) => (
-              <option key={mode} value={mode} className="rounded-xl hover:bg-black hover:text-white">
+              <option key={mode} value={mode}>
                 {SORT_LABEL[mode]}
               </option>
             ))}
@@ -289,11 +320,11 @@ export function Library() {
         {items.length}{"+"} animation{items.length === 1 ? "" : "s"}
       </p>
 
-      {/* Grid + sidebar */}
-      <div className="relative grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
-        <div ref={gridRef} className="min-w-0">
+      {/* Grid + code panel: the panel is 0 wide until an animation is picked, then slides in from the right */}
+      <div ref={rowRef} className="relative flex items-start">
+        <div className="min-w-0 flex-1">
           {items.length === 0 ? (
-            <div className="rounded-3xl py-16 text-center text-zinc-500">
+            <div className="rounded-3xl border border-dashed border-zinc-200 py-16 text-center text-zinc-500">
               No animations match that filter yet.
             </div>
           ) : (
@@ -309,7 +340,7 @@ export function Library() {
                         isSelected={item.id === activeId}
                         isFavourite={favourites.includes(item.id)}
                         replayAllKey={replayAllKey}
-                        onSelect={() => setActiveId(item.id)}
+                        onSelect={() => openItem(item.id)}
                         onToggleFavourite={() => toggleFavourite(item.id)}
                       />
                     ))}
@@ -322,7 +353,7 @@ export function Library() {
                   <button
                     type="button"
                     onClick={showMore}
-                    className="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm transition cursor-pointer"
+                    className="rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
                   >
                     Load more ({items.length - visibleCount} left)
                   </button>
@@ -332,13 +363,29 @@ export function Library() {
           )}
         </div>
 
-        {/* Sidebar: code panel (replaces the old explore card) + sponsors button */}
-        <div className="lg:sticky lg:top-4 lg:flex lg:flex-col lg:gap-4">
-          <CodePanel item={activeItem} onClose={closePanel} onCopied={showToast} />
-{/* 
+        {isDesktop ? (
+          <motion.div
+            className="sticky top-4 shrink-0 self-start overflow-hidden"
+            initial={false}
+            animate={{ width: panelOpen ? PANEL_W : 0, marginLeft: panelOpen ? PANEL_GAP : 0 }}
+            transition={{ duration: reduceMotion ? 0 : PANEL_SECONDS, ease: PANEL_EASE }}
+            onAnimationComplete={() => {
+              if (!panelOpen) setLayoutOpen(false);
+            }}
+            inert={!panelOpen}
+            aria-hidden={!panelOpen}
+          >
+            <motion.div
+              style={{ width: PANEL_W }}
+              initial={false}
+              animate={{ x: panelOpen ? 0 : 32, opacity: panelOpen ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : PANEL_SECONDS, ease: PANEL_EASE }}
+            >
+              <CodePanel item={panelItem} open={panelOpen} onClose={closePanel} onCopied={showToast} />
+              {/* 
           <Link
             href={SPONSORS_HREF}
-            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
+            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] border border-[var(--color-primary)]/20 bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
           >
             <span className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-full bg-white text-[var(--color-primary)] shadow-sm transition group-hover:scale-110">
@@ -353,7 +400,11 @@ export function Library() {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </Link> */}
-        </div>
+            </motion.div>
+          </motion.div>
+        ) : (
+          <CodePanel item={panelItem} open={panelOpen} onClose={closePanel} onCopied={showToast} />
+        )}
       </div>
 
       {toast ? (

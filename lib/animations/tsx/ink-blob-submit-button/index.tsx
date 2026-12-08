@@ -46,7 +46,7 @@ export default function InkBlobSubmitButton() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grid h-full min-h-[200px] w-full min-w-[260px] place-items-center" style={{ background: "transparent" }}>
+      <div className="grid h-full min-h-[200px] w-full min-w-[260px] place-items-center scale-85" style={{ background: "transparent" }}>
         <motion.button
           type="button"
           onMouseEnter={() => set(true)}

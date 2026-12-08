@@ -157,7 +157,7 @@ export default function VoiceChatExpand() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        style={{ position: "relative", display: "grid", placeItems: "center", width: 264, height: 264 }}
+        style={{ position: "relative", display: "grid", placeItems: "center", width: 264, height: 264 , scale: 0.9,}}
         onKeyDown={(event) => {
           if (event.key === "Escape" && isOpen) setOpenByHand(false);
         }}

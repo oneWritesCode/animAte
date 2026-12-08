@@ -10,7 +10,6 @@ import {
   CodeIcon,
   CopyIcon,
   PlayIcon,
-  SparkleIcon,
 } from "./icons";
 
 /* -------------------------------------------------------------------------- */
@@ -127,10 +126,13 @@ const CATEGORY_LABEL: Record<AnimationItem["category"], string> = {
  */
 export function CodePanel({
   item,
+  open,
   onClose,
   onCopied,
 }: {
   item: AnimationItem | null;
+  /** false while the panel is closed or sliding shut (the last item stays rendered for the exit animation) */
+  open: boolean;
   onClose: () => void;
   onCopied: (message?: string) => void;
 }) {
@@ -145,7 +147,7 @@ export function CodePanel({
 
   // Escape closes; on small screens the sheet also locks page scroll.
   useEffect(() => {
-    if (!item) return;
+    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -159,7 +161,7 @@ export function CodePanel({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [item, onClose]);
+  }, [open, onClose]);
 
   useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
 
@@ -184,25 +186,29 @@ export function CodePanel({
     }
   }
 
+  if (!item) return null;
+
   return (
     <>
       {/* Backdrop for the bottom sheet (hidden on desktop) */}
-      {item ? (
-        <button
-          type="button"
-          aria-label="Close code panel"
-          onClick={onClose}
-          className="fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm lg:hidden cursor-pointer"
-        />
-      ) : null}
+      <button
+        type="button"
+        aria-label="Close code panel"
+        onClick={onClose}
+        tabIndex={open ? 0 : -1}
+        className={`fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
 
       <aside
         aria-label="Animation code"
-        className={`${item ? "" : "hidden lg:flex"} fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] border border-zinc-100 bg-white shadow-2xl shadow-zinc-900/20 lg:static lg:max-h-[88vh] lg:min-h-[28rem] lg:rounded-[28px] lg:shadow-[0_12px_40px_-20px_rgba(0,0,0,0.25)]`}
+        inert={!open}
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] border border-zinc-100 bg-white shadow-2xl shadow-zinc-900/20 transition-transform duration-300 ease-out ${
+          open ? "translate-y-0" : "pointer-events-none translate-y-full"
+        } lg:static lg:max-h-[calc(100vh-2rem)] lg:min-h-[28rem] lg:w-full lg:translate-y-0 lg:rounded-[28px] lg:border-zinc-200 lg:shadow-none`}
       >
-        {!item ? (
-          <EmptyState />
-        ) : (
+        {(
           <>
             {/* Header */}
             <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
@@ -218,7 +224,7 @@ export function CodePanel({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 cursor-pointer"
+                className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50"
               >
                 <CloseIcon />
               </button>
@@ -238,7 +244,7 @@ export function CodePanel({
                       role="tab"
                       aria-selected={index === fileIndex}
                       onClick={() => setFileIndex(index)}
-                      className={`relative shrink-0 px-2 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                      className={`relative shrink-0 px-2 py-2 text-xs font-medium transition-colors ${
                         index === fileIndex
                           ? "text-white"
                           : "text-zinc-400 hover:text-zinc-200"
@@ -256,7 +262,7 @@ export function CodePanel({
                   type="button"
                   disabled={!file}
                   onClick={() => file && copy(file.code, `${file.name} copied`)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50"
                 >
                   {copied ? <CheckIcon /> : <CopyIcon />}
                   {copied ? "Copied" : "Copy"}
@@ -300,7 +306,7 @@ export function CodePanel({
                   type="button"
                   onClick={() => copy(installCommand, "Install command copied")}
                   title="Copy install command"
-                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300 cursor-pointer"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300"
                 >
                   <CodeIcon />
                   <span className="truncate">{installCommand}</span>
@@ -323,20 +329,5 @@ export function CodePanel({
         )}
       </aside>
     </>
-  );
-}
-
-function EmptyState() {
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 py-12 text-center">
-      <span className="grid size-12 place-items-center rounded-2xl bg-[var(--color-secondary)]/10 text-[var(--color-secondary)]">
-        <SparkleIcon className="size-6" />
-      </span>
-      <h2 className="text-lg font-semibold text-zinc-950">Pick an animation</h2>
-      <p className="max-w-[16rem] text-sm text-zinc-500">
-        Press <b className="font-semibold text-zinc-700">Code</b> on any card
-        and its code shows up here, ready to copy.
-      </p>
-    </div>
   );
 }

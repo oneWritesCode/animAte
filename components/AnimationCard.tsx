@@ -162,7 +162,7 @@ export function AnimationCard({
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
           ) : null}
-
+  
           {showNew ? (
             <motion.span
               initial={{ opacity: 0, x: -10 }}

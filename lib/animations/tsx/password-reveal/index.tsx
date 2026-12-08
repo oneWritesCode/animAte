@@ -115,6 +115,7 @@ export default function PasswordReveal() {
     <form
       onSubmit={(event) => event.preventDefault()}
       style={{ display: "grid", placeItems: "center", width: 260, height: 150 }}
+      className="scale-85"
     >
       <style>{`
         .password-reveal-input::placeholder { color: var(--password-placeholder); }
