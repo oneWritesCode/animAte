@@ -188,6 +188,7 @@ export default function CodeEditor({
   return (
     <div
       ref={containerRef}
+      data-lenis-prevent
       className="h-full overflow-hidden [&_.cm-editor]:h-full"
     />
   );

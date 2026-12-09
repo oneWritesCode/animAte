@@ -162,7 +162,7 @@ export function AnimationCard({
               transition={{ duration: 0.8, ease: "easeOut" }}
             />
           ) : null}
-  
+
           {showNew ? (
             <motion.span
               initial={{ opacity: 0, x: -10 }}
@@ -180,25 +180,26 @@ export function AnimationCard({
 
           {/* Hover actions */}
           <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-1.5 bg-gradient-to-tfrom-black/2 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+            {item.source === "component" ? (
+              <Link
+                href={`/playground/${item.id}`}
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium shadow-md transition hover:scale-105"
+              >
+                <CodeIcon />
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={(event) => {
                 event.stopPropagation();
                 onSelect();
               }}
-              className="inline-flex translate-y-3 items-center gap-1 rounded-full cursor-pointer bg-white px-3 py-1.5 text-xs font-medium shadow-md transition-all duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
+              className="inline-flex translate-y-3 items-center rounded-full cursor-pointer bg-white px-3 py-1.5 text-xs font-medium shadow-md transition-all duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
             >
-              <CodeIcon /> Code
+              Code
             </button>
-            {/* {item.source === "component" ? (
-              <Link
-                href={`/playground/${item.id}`}
-                onClick={(event) => event.stopPropagation()}
-                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium shadow-md transition hover:scale-105"
-              >
-                <PlayIcon /> Playground
-              </Link>
-            ) : null} */}
+
             <button
               type="button"
               aria-label="Replay animation"

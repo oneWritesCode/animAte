@@ -4,13 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { getInstallCommand, useAnimationCode } from "@/lib/animations/code";
 import type { AnimationItem, CodeLanguage } from "@/lib/types";
-import {
-  CheckIcon,
-  CloseIcon,
-  CodeIcon,
-  CopyIcon,
-  PlayIcon,
-} from "./icons";
+import { CheckIcon, CloseIcon, CodeIcon, CopyIcon, PlayIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
 /*  Small syntax highlighter (CSS, HTML, TSX), so we don't need a library      */
@@ -208,7 +202,7 @@ export function CodePanel({
           open ? "translate-y-0" : "pointer-events-none translate-y-full"
         } lg:static lg:max-h-[calc(100vh-2rem)] lg:min-h-[28rem] lg:w-full lg:translate-y-0 lg:rounded-[28px] lg:border-zinc-200 lg:shadow-none`}
       >
-        {(
+        {
           <>
             {/* Header */}
             <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
@@ -282,7 +276,10 @@ export function CodePanel({
               ) : state.status === "error" ? (
                 <p className="p-4 text-sm text-red-300">{state.message}</p>
               ) : (
-                <pre className="min-h-[10rem] flex-1 overflow-auto py-3 font-mono text-[12px] leading-5 text-zinc-200">
+                <pre
+                  data-lenis-prevent
+                  className="min-h-[10rem] flex-1 overflow-auto py-3 font-mono text-[12px] leading-5 text-zinc-200"
+                >
                   <code className="block min-w-max">
                     {lines.map((line, index) => (
                       <span key={index} className="flex">
@@ -326,7 +323,7 @@ export function CodePanel({
               ) : null}
             </div>
           </>
-        )}
+        }
       </aside>
     </>
   );
