@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { categories } from "@/lib/animations/css/animations";
 import { allAnimations } from "@/lib/animations";
 import type { AnimationCategory, AnimationItem } from "@/lib/types";
@@ -21,22 +20,12 @@ const MAX_COLUMNS = 7;
 /** The name row under a tile, as a share of the tile width (for balancing the columns). */
 const CAPTION_RATIO = 0.2;
 const GITHUB_URL = "https://github.com/onewritescode/animate";
-const PANEL_W = 568; // px, width of the code panel when it is open (lg+)
-const PANEL_GAP = 24; // px, space between the grid and the panel
-const PANEL_EASE = [0.22, 1, 0.36, 1] as const; // smooth, slightly springy ease-out
-const PANEL_SECONDS = 0.5;
-
-const desktopQuery = "(min-width: 1024px)";
-function subscribeDesktop(onChange: () => void) {
-  const media = window.matchMedia(desktopQuery);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-const getDesktop = () => window.matchMedia(desktopQuery).matches;
-const getDesktopOnServer = () => false;
-
 type SortMode = "featured" | "newest" | "az";
-const SORT_LABEL: Record<SortMode, string> = { featured: "Featured", newest: "Newest", az: "A to Z" };
+const SORT_LABEL: Record<SortMode, string> = {
+  featured: "Featured",
+  newest: "Newest",
+  az: "A to Z",
+};
 
 /** React/GSAP/framer-motion snippets first, plain CSS after them. */
 const featuredOrder: AnimationItem[] = [
@@ -50,10 +39,6 @@ export function Library() {
   const [sort, setSort] = useState<SortMode>("featured");
   const [favourites, setFavourites] = useState<string[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
-  // The grid keeps its full width until the panel has finished closing, so tiles never get squeezed mid-animation.
-  const [layoutOpen, setLayoutOpen] = useState(false);
-  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, getDesktopOnServer);
-  const reduceMotion = useReducedMotion();
   const [toast, setToast] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [replayAllKey, setReplayAllKey] = useState(0);
@@ -83,7 +68,10 @@ export function Library() {
 
   // Only CSS items contribute to the global stylesheet; component items bring their own styles.
   const cssBundle = useMemo(
-    () => allAnimations.flatMap((item) => (item.source === "css" ? [item.css] : [])).join("\n\n"),
+    () =>
+      allAnimations
+        .flatMap((item) => (item.source === "css" ? [item.css] : []))
+        .join("\n\n"),
     [],
   );
 
@@ -105,9 +93,11 @@ export function Library() {
       return matchesTab && matchesQuery;
     });
 
-    if (sort === "az") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "az")
+      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "newest") {
-      const dateOf = (item: AnimationItem) => (item as { date?: number }).date ?? 0;
+      const dateOf = (item: AnimationItem) =>
+        (item as { date?: number }).date ?? 0;
       return [...filtered].sort((a, b) => dateOf(b) - dateOf(a));
     }
     return filtered;
@@ -124,7 +114,8 @@ export function Library() {
   const showMore = useCallback(() => {
     setBatch((current) => ({
       key: filterKey,
-      count: (current.key === filterKey ? current.count : PAGE_SIZE) + PAGE_SIZE,
+      count:
+        (current.key === filterKey ? current.count : PAGE_SIZE) + PAGE_SIZE,
     }));
   }, [filterKey]);
 
@@ -142,16 +133,15 @@ export function Library() {
 
   const visibleItems = items.slice(0, visibleCount);
 
-  // How many columns fit: measured on the full-width row minus the room the open panel takes,
-  // so the count is decided once per open/close instead of on every animation frame.
+  // How many columns fit. The code panel floats above the grid, so opening it never changes this
+  // and the cards stay exactly where they are.
   const [columnCount, setColumnCount] = useState(2);
   const rowRef = useRef<HTMLDivElement>(null);
-  const reserved = isDesktop && layoutOpen ? PANEL_W + PANEL_GAP : 0;
   useEffect(() => {
     const row = rowRef.current;
     if (!row) return;
     const measure = () => {
-      const available = row.clientWidth - reserved;
+      const available = row.clientWidth;
       const fit = Math.floor((available + GAP_PX) / (MIN_TILE_PX + GAP_PX));
       setColumnCount(Math.min(MAX_COLUMNS, Math.max(1, fit)));
     };
@@ -159,12 +149,15 @@ export function Library() {
     const observer = new ResizeObserver(measure);
     observer.observe(row);
     return () => observer.disconnect();
-  }, [reserved]);
+  }, []);
 
   // Each tile goes into the currently shortest column, so columns stay level and
   // tiles already placed never move when the next batch loads.
   const columns = useMemo(() => {
-    const lists: AnimationItem[][] = Array.from({ length: columnCount }, () => []);
+    const lists: AnimationItem[][] = Array.from(
+      { length: columnCount },
+      () => [],
+    );
     const heights = new Array<number>(columnCount).fill(0);
     for (const item of visibleItems) {
       const shortest = heights.indexOf(Math.min(...heights));
@@ -174,11 +167,14 @@ export function Library() {
     return lists;
   }, [visibleItems, columnCount]);
   const activeItem = useMemo(
-    () => (activeId ? (allAnimations.find((item) => item.id === activeId) ?? null) : null),
+    () =>
+      activeId
+        ? (allAnimations.find((item) => item.id === activeId) ?? null)
+        : null,
     [activeId],
   );
 
-  // Keep showing the last animation while the panel slides shut.
+  // Keep showing the last animation while the panel fades out.
   const [lastItem, setLastItem] = useState<AnimationItem | null>(null);
   if (activeItem && activeItem !== lastItem) setLastItem(activeItem);
   const panelItem = activeItem ?? lastItem;
@@ -187,7 +183,6 @@ export function Library() {
   const closePanel = useCallback(() => setActiveId(null), []);
   const openItem = useCallback((id: string) => {
     setActiveId(id);
-    setLayoutOpen(true);
   }, []);
 
   const showToast = useCallback((message = "Copied to clipboard") => {
@@ -197,11 +192,18 @@ export function Library() {
   }, []);
 
   function toggleFavourite(id: string) {
-    setFavourites((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
+    setFavourites((current) =>
+      current.includes(id)
+        ? current.filter((value) => value !== id)
+        : [...current, id],
+    );
   }
 
   return (
-    <section id="library" className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-12">
+    <section
+      id="library"
+      className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-12"
+    >
       <style>{`${cssBundle}
 .anim-preview-loop [class^="anim-"],
 .anim-preview-loop[class^="anim-"] {
@@ -215,7 +217,16 @@ export function Library() {
         className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5"
         aria-label="Go back"
       >
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
         Back
@@ -227,7 +238,9 @@ export function Library() {
           <h1 className="relative inline-block text-3xl font-semibold tracking-tight sm:text-4xl">
             Animation <span className="text-[var(--color-pink)]">Library</span>
           </h1>
-          <p className="text-xs text-zinc-500 sm:text-sm">Discover, preview and copy beautiful animations.</p>
+          <p className="text-xs text-zinc-500 sm:text-sm">
+            Discover, preview and copy beautiful animations.
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -244,7 +257,7 @@ export function Library() {
             aria-label="Contribute on GitHub"
             className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
           >
-           <GitHubIcon className="w-4 h-4 mb-0.25"/>
+            <GitHubIcon className="w-4 h-4 mb-0.25" />
             Contribute
           </Link>
         </div>
@@ -317,10 +330,11 @@ export function Library() {
       </div>
 
       <p className="relative mb-4  text-sm text-zinc-500">
-        {items.length}{"+"} animation{items.length === 1 ? "" : "s"}
+        {items.length}
+        {"+"} animation{items.length === 1 ? "" : "s"}
       </p>
 
-      {/* Grid + code panel: the panel is 0 wide until an animation is picked, then slides in from the right */}
+      {/* Grid. The code panel below is not part of the layout, it floats on top. */}
       <div ref={rowRef} className="relative flex items-start">
         <div className="min-w-0 flex-1">
           {items.length === 0 ? (
@@ -332,7 +346,11 @@ export function Library() {
               {/* Pinterest-style masonry: independent columns, each tile keeps its own height. */}
               <div className="flex items-start" style={{ gap: GAP_PX }}>
                 {columns.map((column, index) => (
-                  <div key={index} className="flex min-w-0 flex-1 flex-col" style={{ gap: GAP_PX }}>
+                  <div
+                    key={index}
+                    className="flex min-w-0 flex-1 flex-col"
+                    style={{ gap: GAP_PX }}
+                  >
                     {column.map((item) => (
                       <AnimationCard
                         key={item.id}
@@ -363,48 +381,13 @@ export function Library() {
           )}
         </div>
 
-        {isDesktop ? (
-          <motion.div
-            className="sticky top-4 shrink-0 self-start overflow-hidden"
-            initial={false}
-            animate={{ width: panelOpen ? PANEL_W : 0, marginLeft: panelOpen ? PANEL_GAP : 0 }}
-            transition={{ duration: reduceMotion ? 0 : PANEL_SECONDS, ease: PANEL_EASE }}
-            onAnimationComplete={() => {
-              if (!panelOpen) setLayoutOpen(false);
-            }}
-            inert={!panelOpen}
-            aria-hidden={!panelOpen}
-          >
-            <motion.div
-              style={{ width: PANEL_W }}
-              initial={false}
-              animate={{ x: panelOpen ? 0 : 32, opacity: panelOpen ? 1 : 0 }}
-              transition={{ duration: reduceMotion ? 0 : PANEL_SECONDS, ease: PANEL_EASE }}
-            >
-              <CodePanel item={panelItem} open={panelOpen} onClose={closePanel} onCopied={showToast} />
-              {/* 
-          <Link
-            href={SPONSORS_HREF}
-            className="group hidden items-center justify-between gap-3 overflow-hidden rounded-[24px] border border-[var(--color-primary)]/20 bg-gradient-to-r from-[#fff1ee] to-[#fff8f3] px-5 py-4 shadow-sm transition hover:shadow-md lg:flex"
-          >
-            <span className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-white text-[var(--color-primary)] shadow-sm transition group-hover:scale-110">
-                <HeartFilled />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-sm font-semibold text-zinc-950">Sponsor animAte</span>
-                <span className="block text-xs text-zinc-500">Help keep it free and open source</span>
-              </span>
-            </span>
-            <svg viewBox="0 0 24 24" className="size-4 text-[var(--color-primary)] transition group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </Link> */}
-            </motion.div>
-          </motion.div>
-        ) : (
-          <CodePanel item={panelItem} open={panelOpen} onClose={closePanel} onCopied={showToast} />
-        )}
+        {/* Floats above the page (a window on lg+, a bottom sheet on small screens), so it never moves the grid */}
+        <CodePanel
+          item={panelItem}
+          open={panelOpen}
+          onClose={closePanel}
+          onCopied={showToast}
+        />
       </div>
 
       {toast ? (
@@ -418,7 +401,12 @@ export function Library() {
 
 function HeartFilled() {
   return (
-    <svg viewBox="0 0 24 24" className="size-4 text-[var(--color-primary)]" fill="currentColor" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4 text-[var(--color-primary)]"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3 5 6.4 5c2 0 3.3 1.1 5.6 3.4C14.3 6.1 15.6 5 17.6 5 21 5 22.8 8.5 21.500 11.7 19.5 16.4 12 21 12 21z" />
     </svg>
   );
