@@ -13,7 +13,7 @@ import { GitHubIcon, SearchIcon } from "./icons";
 const STORAGE_KEY = "ilove-animations-favourites";
 const PAGE_SIZE = 40; // cards rendered per batch
 const LOAD_MORE_MARGIN = "800px"; // start loading the next batch this early
-const SPONSORS_HREF = "/#sponsors"; // where the Sponsors button goes
+const SPONSOR_URL = "https://github.com/sponsors/onewritescode";
 const MIN_TILE_PX = 220; // snippets are at least 260 px wide, so a column never gets narrower
 const GAP_PX = 20;
 const MAX_COLUMNS = 7;
@@ -21,11 +21,7 @@ const MAX_COLUMNS = 7;
 const CAPTION_RATIO = 0.2;
 const GITHUB_URL = "https://github.com/onewritescode/animate";
 type SortMode = "featured" | "newest" | "az";
-const SORT_LABEL: Record<SortMode, string> = {
-  featured: "Featured",
-  newest: "Newest",
-  az: "A to Z",
-};
+const SORT_LABEL: Record<SortMode, string> = { featured: "Featured", newest: "Newest", az: "A to Z" };
 
 /** React/GSAP/framer-motion snippets first, plain CSS after them. */
 const featuredOrder: AnimationItem[] = [
@@ -68,10 +64,7 @@ export function Library() {
 
   // Only CSS items contribute to the global stylesheet; component items bring their own styles.
   const cssBundle = useMemo(
-    () =>
-      allAnimations
-        .flatMap((item) => (item.source === "css" ? [item.css] : []))
-        .join("\n\n"),
+    () => allAnimations.flatMap((item) => (item.source === "css" ? [item.css] : [])).join("\n\n"),
     [],
   );
 
@@ -93,11 +86,9 @@ export function Library() {
       return matchesTab && matchesQuery;
     });
 
-    if (sort === "az")
-      return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "az") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "newest") {
-      const dateOf = (item: AnimationItem) =>
-        (item as { date?: number }).date ?? 0;
+      const dateOf = (item: AnimationItem) => (item as { date?: number }).date ?? 0;
       return [...filtered].sort((a, b) => dateOf(b) - dateOf(a));
     }
     return filtered;
@@ -114,8 +105,7 @@ export function Library() {
   const showMore = useCallback(() => {
     setBatch((current) => ({
       key: filterKey,
-      count:
-        (current.key === filterKey ? current.count : PAGE_SIZE) + PAGE_SIZE,
+      count: (current.key === filterKey ? current.count : PAGE_SIZE) + PAGE_SIZE,
     }));
   }, [filterKey]);
 
@@ -154,10 +144,7 @@ export function Library() {
   // Each tile goes into the currently shortest column, so columns stay level and
   // tiles already placed never move when the next batch loads.
   const columns = useMemo(() => {
-    const lists: AnimationItem[][] = Array.from(
-      { length: columnCount },
-      () => [],
-    );
+    const lists: AnimationItem[][] = Array.from({ length: columnCount }, () => []);
     const heights = new Array<number>(columnCount).fill(0);
     for (const item of visibleItems) {
       const shortest = heights.indexOf(Math.min(...heights));
@@ -167,10 +154,7 @@ export function Library() {
     return lists;
   }, [visibleItems, columnCount]);
   const activeItem = useMemo(
-    () =>
-      activeId
-        ? (allAnimations.find((item) => item.id === activeId) ?? null)
-        : null,
+    () => (activeId ? (allAnimations.find((item) => item.id === activeId) ?? null) : null),
     [activeId],
   );
 
@@ -192,18 +176,11 @@ export function Library() {
   }, []);
 
   function toggleFavourite(id: string) {
-    setFavourites((current) =>
-      current.includes(id)
-        ? current.filter((value) => value !== id)
-        : [...current, id],
-    );
+    setFavourites((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
   }
 
   return (
-    <section
-      id="library"
-      className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-12"
-    >
+    <section id="library" className="w-full bg-background relative mx-auto px-4 pb-16 pt-6 sm:px-12">
       <style>{`${cssBundle}
 .anim-preview-loop [class^="anim-"],
 .anim-preview-loop[class^="anim-"] {
@@ -217,16 +194,7 @@ export function Library() {
         className="inline-flex items-center gap-2 text-sm font-medium transition hover:-translate-x-0.5"
         aria-label="Go back"
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
         Back
@@ -238,18 +206,20 @@ export function Library() {
           <h1 className="relative inline-block text-3xl font-semibold tracking-tight sm:text-4xl">
             Animation <span className="text-[var(--color-pink)]">Library</span>
           </h1>
-          <p className="text-xs text-zinc-500 sm:text-sm">
-            Discover, preview and copy beautiful animations.
-          </p>
+          <p className="text-xs text-zinc-500 sm:text-sm">Discover, preview and copy beautiful animations.</p>
         </div>
 
         <div className="flex items-center gap-2">
-          {/* <Link
-            href={SPONSORS_HREF}
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300 lg:hidden"
+          <Link
+            href={SPONSOR_URL}
+           target="_blank"
+            rel="noopener noreferrer"
+            aria-label="sponsor on GitHub"
+            className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
           >
-            <HeartFilled /> Sponsor
-          </Link> */}
+            {/* <HeartFilled />  */}
+            Sponsor
+          </Link>
           <Link
             href={GITHUB_URL}
             target="_blank"
@@ -257,7 +227,7 @@ export function Library() {
             aria-label="Contribute on GitHub"
             className="inline-flex items-center gap-1.25 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium shadow-sm transition hover:border-zinc-300"
           >
-            <GitHubIcon className="w-4 h-4 mb-0.25" />
+           <GitHubIcon className="w-4 h-4 mb-0.25"/>
             Contribute
           </Link>
         </div>
@@ -274,20 +244,9 @@ export function Library() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search animations..."
             aria-label="Search animations"
-            className="w-full text-sm"
+            className="w-full text-sm outline-none"
           />
         </label>
-        {/* <button
-          type="button"
-          onClick={() => setReplayAllKey((key) => key + 1)}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-100 bg-white px-5 py-1.5 text-sm font-medium shadow-sm transition hover:border-zinc-300"
-        >
-          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7" />
-            <path d="M3 4v5h5" />
-          </svg>
-          Restart all
-        </button> */}
       </div>
 
       {/* Filters + sort */}
@@ -330,27 +289,20 @@ export function Library() {
       </div>
 
       <p className="relative mb-4  text-sm text-zinc-500">
-        {items.length}
-        {"+"} animation{items.length === 1 ? "" : "s"}
+        {items.length} animation{items.length === 1 ? "" : "s"}
       </p>
 
       {/* Grid. The code panel below is not part of the layout, it floats on top. */}
       <div ref={rowRef} className="relative flex items-start">
         <div className="min-w-0 flex-1">
           {items.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-zinc-200 py-16 text-center text-zinc-500">
-              No animations match that filter yet.
-            </div>
+            <EmptyResults query={query} />
           ) : (
             <>
               {/* Pinterest-style masonry: independent columns, each tile keeps its own height. */}
               <div className="flex items-start" style={{ gap: GAP_PX }}>
                 {columns.map((column, index) => (
-                  <div
-                    key={index}
-                    className="flex min-w-0 flex-1 flex-col"
-                    style={{ gap: GAP_PX }}
-                  >
+                  <div key={index} className="flex min-w-0 flex-1 flex-col" style={{ gap: GAP_PX }}>
                     {column.map((item) => (
                       <AnimationCard
                         key={item.id}
@@ -382,12 +334,7 @@ export function Library() {
         </div>
 
         {/* Floats above the page (a window on lg+, a bottom sheet on small screens), so it never moves the grid */}
-        <CodePanel
-          item={panelItem}
-          open={panelOpen}
-          onClose={closePanel}
-          onCopied={showToast}
-        />
+        <CodePanel item={panelItem} open={panelOpen} onClose={closePanel} onCopied={showToast} />
       </div>
 
       {toast ? (
@@ -399,14 +346,44 @@ export function Library() {
   );
 }
 
+/** Link to a new GitHub issue with the search term already filled in. */
+function getRequestUrl(search: string) {
+  const title = `Animation request: ${search}`;
+  const body = `I searched for "${search}" in the animAte library and couldn't find it.\n\nWhat I'd like to see (a short description or a link to an example):\n`;
+  return `${GITHUB_URL}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Shown when nothing matches. A search with no results turns into an animation request. */
+function EmptyResults({ query }: { query: string }) {
+  const search = query.trim();
+  return (
+    <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-zinc-200 px-4 py-16 text-center">
+      <p className="text-zinc-600">
+        {search ? (
+          <>
+            No animations found for <span className="font-semibold text-zinc-900">&ldquo;{search}&rdquo;</span> yet.
+          </>
+        ) : (
+          "No animations match that filter yet."
+        )}
+      </p>
+      <p className="max-w-sm text-sm text-zinc-500">Missing something? Tell us which animation you want and we will consider building it.</p>
+      <Link
+        href={getRequestUrl(search || "new animation")}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:opacity-85"
+      >
+        <GitHubIcon className="size-4" />
+        Request this animation
+      </Link>
+    </div>
+  );
+}
+
 function HeartFilled() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-4 text-[var(--color-primary)]"
-      fill="currentColor"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" className="size-4 text-[var(--color-primary)]" fill="currentColor" aria-hidden="true">
       <path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3 5 6.4 5c2 0 3.3 1.1 5.6 3.4C14.3 6.1 15.6 5 17.6 5 21 5 22.8 8.5 21.500 11.7 19.5 16.4 12 21 12 21z" />
     </svg>
   );

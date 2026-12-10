@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 
 /* -------------------------------------------------------------------------- */
 /*  A window that floats above the page: drag it, resize it, expand it.        */
@@ -25,7 +31,8 @@ type Options = {
   expandedRatio?: number;
 };
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
 const EXPAND_ANIMATION_MS = 320;
 
 /**
@@ -61,24 +68,35 @@ export function useFloatingWindow({
   /** The window's current box in screen pixels (read from the DOM, so it works before any state). */
   const readBox = useCallback((): Box => {
     const rect = windowRef.current!.getBoundingClientRect();
-    return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    return {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
   }, []);
 
   /** Keeps the window fully on screen. */
-  const keepOnScreen = useCallback((left: number, top: number, width: number, height: number): Box => {
-    return {
-      width,
-      height,
-      left: clamp(left, 0, Math.max(0, window.innerWidth - width)),
-      top: clamp(top, 0, Math.max(0, window.innerHeight - height)),
-    };
-  }, []);
+  const keepOnScreen = useCallback(
+    (left: number, top: number, width: number, height: number): Box => {
+      return {
+        width,
+        height,
+        left: clamp(left, 0, Math.max(0, window.innerWidth - width)),
+        top: clamp(top, 0, Math.max(0, window.innerHeight - height)),
+      };
+    },
+    [],
+  );
 
   /**
    * Shared pointer logic. `update(startBox, dx, dy)` returns the new box for how far the pointer
    * moved since the press. Pointer capture keeps events coming even when the cursor leaves the handle.
    */
-  function startInteraction(event: ReactPointerEvent<HTMLElement>, update: (start: Box, dx: number, dy: number) => Box) {
+  function startInteraction(
+    event: ReactPointerEvent<HTMLElement>,
+    update: (start: Box, dx: number, dy: number) => Box,
+  ) {
     event.preventDefault();
     const handle = event.currentTarget;
     handle.setPointerCapture(event.pointerId);
@@ -91,7 +109,9 @@ export function useFloatingWindow({
     setBox(start);
 
     function onMove(moveEvent: PointerEvent) {
-      setBox(update(start, moveEvent.clientX - originX, moveEvent.clientY - originY));
+      setBox(
+        update(start, moveEvent.clientX - originX, moveEvent.clientY - originY),
+      );
     }
     function onEnd() {
       setIsInteracting(false);
@@ -106,7 +126,9 @@ export function useFloatingWindow({
 
   function startDrag(event: ReactPointerEvent<HTMLElement>) {
     if (isExpanded) return; // an expanded window is already as big as it gets
-    startInteraction(event, (start, dx, dy) => keepOnScreen(start.left + dx, start.top + dy, start.width, start.height));
+    startInteraction(event, (start, dx, dy) =>
+      keepOnScreen(start.left + dx, start.top + dy, start.width, start.height),
+    );
   }
 
   function startResize(event: ReactPointerEvent<HTMLElement>, corner: Corner) {
@@ -119,8 +141,16 @@ export function useFloatingWindow({
       const growsUp = corner === "nw" || corner === "ne";
 
       // Dragging a left/top corner outwards means moving the pointer in the negative direction.
-      const width = clamp(start.width + (growsLeft ? -dx : dx), minWidth, maxWidth);
-      const height = clamp(start.height + (growsUp ? -dy : dy), minHeight, maxHeight);
+      const width = clamp(
+        start.width + (growsLeft ? -dx : dx),
+        minWidth,
+        maxWidth,
+      );
+      const height = clamp(
+        start.height + (growsUp ? -dy : dy),
+        minHeight,
+        maxHeight,
+      );
 
       // The edge opposite the corner stays where it was, so left/top move when growing left/up.
       const left = growsLeft ? start.left + (start.width - width) : start.left;
@@ -133,7 +163,10 @@ export function useFloatingWindow({
   function toggleExpand() {
     window.clearTimeout(animationTimer.current);
     setIsAnimating(true);
-    animationTimer.current = window.setTimeout(() => setIsAnimating(false), EXPAND_ANIMATION_MS);
+    animationTimer.current = window.setTimeout(
+      () => setIsAnimating(false),
+      EXPAND_ANIMATION_MS,
+    );
 
     if (isExpanded) {
       setBox(savedBox.current);
@@ -143,7 +176,12 @@ export function useFloatingWindow({
     savedBox.current = readBox();
     const width = window.innerWidth * expandedRatio;
     const height = window.innerHeight * expandedRatio;
-    setBox({ width, height, left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2 });
+    setBox({
+      width,
+      height,
+      left: (window.innerWidth - width) / 2,
+      top: (window.innerHeight - height) / 2,
+    });
     setIsExpanded(true);
   }
 
@@ -154,8 +192,14 @@ export function useFloatingWindow({
     const onResize = () => {
       setBox((current) => {
         if (!current) return current;
-        const width = Math.min(current.width, window.innerWidth * maxWidthRatio);
-        const height = Math.min(current.height, window.innerHeight * maxHeightRatio);
+        const width = Math.min(
+          current.width,
+          window.innerWidth * maxWidthRatio,
+        );
+        const height = Math.min(
+          current.height,
+          window.innerHeight * maxHeightRatio,
+        );
         return keepOnScreen(current.left, current.top, width, height);
       });
     };
@@ -163,5 +207,14 @@ export function useFloatingWindow({
     return () => window.removeEventListener("resize", onResize);
   }, [isPlaced, keepOnScreen, maxWidthRatio, maxHeightRatio]);
 
-  return { windowRef, box, isInteracting, isExpanded, isAnimating, startDrag, startResize, toggleExpand };
+  return {
+    windowRef,
+    box,
+    isInteracting,
+    isExpanded,
+    isAnimating,
+    startDrag,
+    startResize,
+    toggleExpand,
+  };
 }

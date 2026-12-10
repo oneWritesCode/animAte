@@ -3,6 +3,7 @@
 import {
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { FileIcon } from "../icons";
@@ -20,7 +21,6 @@ import ToggleTheme from "../ToggleButton";
 const MIN_SIZE = 50; // px, never smaller than a 50x50 square
 const MAX_WIDTH_RATIO = 0.8; // never wider than 80vw
 const MAX_HEIGHT_RATIO = 0.9; // never taller than 90vh
-const INITIAL_SIZE = 400;
 
 type Corner = "nw" | "ne" | "sw" | "se";
 interface Box {
@@ -214,7 +214,7 @@ export default function Playground({
       }`}
     >
       <header
-        className={`flex items-center justify-between px-4 pt-2.5 transition-colors`}
+        className={`flex items-center justify-between px-4 pt-2.5 transition-colors max-md:order-1`}
       >
         <div className="flex items-center gap-3">
           <button
@@ -268,9 +268,9 @@ export default function Playground({
         </div>
       </header>
 
-      {/* The editor takes the whole width; the preview floats above it. */}
+      {/* The editor takes the whole width. On md+ the preview floats above it; on phones it sits above it. */}
       <main
-        className={`flex min-h-0 flex-1 flex-col p-2
+        className={`flex min-h-0 flex-1 flex-col p-2 max-md:order-3
           `}
       >
         <div className="flex gap-1" role="tablist">
@@ -309,23 +309,32 @@ export default function Playground({
 
       <section
         ref={windowRef}
-        // Before the first drag, the classes place it at the top right. After that, `style` takes over.
-        className={`fixed z-20 flex min-h-[250px] min-w-[250px] max-h-[90vh] max-w-[90vw] flex-col rounded-[1.2rem] p-0.5 shadow-xl transition-colors border border-black/10 bg-[#EDE9E9] ${box ? "" : "right-10 top-10"}`}
+        // md+: floats (fixed). Before the first drag the classes place it at the top right, after that the
+        // --box-* variables do. Below md it is a normal block between the header and the editor, so it
+        // never covers the file tabs or the code.
+        className={`flex min-h-[250px] min-w-[250px] max-h-[90vh] max-w-[90vw] flex-col rounded-[1.2rem] p-0.5 shadow-xl transition-colors border border-black/10 bg-[#EDE9E9] max-md:order-2 max-md:mx-2 max-md:mt-2 max-md:h-[36vh] max-md:shrink-0 md:fixed md:z-20 ${
+          box
+            ? "md:left-[var(--box-left)] md:top-[var(--box-top)] md:h-[var(--box-height)] md:w-[var(--box-width)]"
+            : "md:right-10 md:top-10 md:h-[400px] md:w-[400px]"
+        }`}
         style={
           box
-            ? {
-                left: box.left,
-                top: box.top,
-                width: box.width,
-                height: box.height,
-              }
-            : { width: INITIAL_SIZE, height: INITIAL_SIZE }
+            ? ({
+                "--box-left": `${box.left}px`,
+                "--box-top": `${box.top}px`,
+                "--box-width": `${box.width}px`,
+                "--box-height": `${box.height}px`,
+              } as CSSProperties)
+            : undefined
         }
       >
         {/* Title bar = drag handle */}
         <div
-          onPointerDown={startDrag}
-          className="flex shrink-0 cursor-grab touch-none select-none items-center overflow-hidden active:cursor-grabbing"
+          onPointerDown={(event) => {
+            if (window.matchMedia("(min-width: 768px)").matches)
+              startDrag(event);
+          }}
+          className="flex shrink-0 select-none items-center overflow-hidden md:cursor-grab md:touch-none md:active:cursor-grabbing"
         >
           <span
             className={`whitespace-nowrap rounded-t-[1.1rem] border font-semibold p-2 text-sm transition-colors border-black/10 bg-background text-black`}
@@ -346,7 +355,7 @@ export default function Playground({
           <div
             key={corner}
             onPointerDown={(event) => startResize(event, corner)}
-            className={`absolute z-10 h-4 w-4 touch-none ${className}`}
+            className={`absolute z-10 h-4 w-4 touch-none max-md:hidden ${className}`}
             aria-label={`Resize from ${corner} corner`}
           />
         ))}

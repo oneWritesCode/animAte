@@ -60,6 +60,8 @@ export interface CssAnimationItem extends AnimationItemBase {
   source: "css";
   kind: CssPreviewKind;
   className: string;
+  /** Extra class that only styles the demo box in the preview (not part of the animation). */
+  demoClassName?: string;
   css: string;
   html: string;
 }

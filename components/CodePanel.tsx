@@ -288,7 +288,7 @@ export function CodePanel({
         // Sheet (small screens): slides up. Window (lg+): fades and scales in, then stays where you leave it.
         className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] border border-zinc-100 bg-white shadow-2xl shadow-zinc-900/20 transition-[translate,scale,opacity] duration-300 ease-out ${
           open ? "translate-y-0" : "pointer-events-none translate-y-full"
-        } lg:bottom-auto lg:left-auto lg:max-h-[95vh] lg:max-w-[95vw] lg:min-h-[460px] lg:min-w-[420px] lg:translate-y-0 lg:rounded-[28px] lg:border-zinc-200 lg:shadow-zinc-900/25 ${
+        } lg:bottom-auto lg:left-auto lg:max-h-[95vh] lg:max-w-[95vw] lg:min-h-[260px] lg:min-w-[320px] lg:translate-y-0 lg:rounded-[28px] lg:border-zinc-200 lg:shadow-zinc-900/25 ${
           open
             ? "lg:scale-100 lg:opacity-100"
             : "lg:pointer-events-none lg:scale-95 lg:opacity-0"
@@ -318,16 +318,16 @@ export function CodePanel({
               }`}
             >
               <div className="flex min-w-0 items-center gap-2">
-                {/* {isExpanded ? null : (
+                {isExpanded ? null : (
                   <span className="hidden lg:block">
                     <GripIcon />
                   </span>
-                )} */}
+                )}
                 <div className="min-w-0">
-                  <h2 className="truncate text-lg font-semibold leading-none text-zinc-950">
+                  <h2 className="truncate text-lg font-semibold leading-tight text-zinc-950">
                     {item.name}
                   </h2>
-                  <p className="text-xs text-zinc-500 leading-none">
+                  <p className="text-xs text-zinc-500">
                     {CATEGORY_LABEL[item.category]} animation
                   </p>
                 </div>
@@ -339,7 +339,7 @@ export function CodePanel({
                   onClick={toggleExpand}
                   aria-label={isExpanded ? "Shrink window" : "Expand window"}
                   title={isExpanded ? "Shrink" : "Expand"}
-                  className="hidden size-6 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 lg:grid cursor-pointer"
+                  className="hidden size-6 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 lg:grid"
                 >
                   <ExpandIcon expanded={isExpanded} />
                 </button>
@@ -348,7 +348,7 @@ export function CodePanel({
                   onPointerDown={stopDrag}
                   onClick={onClose}
                   aria-label="Close"
-                  className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 cursor-pointer"
+                  className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50"
                 >
                   <CloseIcon />
                 </button>
@@ -387,7 +387,7 @@ export function CodePanel({
                   type="button"
                   disabled={!file}
                   onClick={() => file && copy(file.code, `${file.name} copied`)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-[1rem] bg-[var(--color-secondary)] mt-0.25 px-3 py-1.25 text-xs font-semibold text-white shadow-md shadow-[var(--color-secondary)]/30 transition hover:brightness-105 active:scale-95 disabled:opacity-50"
                 >
                   {copied ? <CheckIcon /> : <CopyIcon />}
                   {copied ? "Copied" : "Copy"}
@@ -428,7 +428,22 @@ export function CodePanel({
             </div>
 
             {/* Footer */}
-            <div className="flex flex-wrap items-center justify-end gap-2 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+              {/* {installCommand ? (
+                <button
+                  type="button"
+                  onClick={() => copy(installCommand, "Install command copied")}
+                  title="Copy install command"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300"
+                >
+                  <CodeIcon />
+                  <span className="truncate">{installCommand}</span>
+                </button>
+              ) : (
+                <span className="flex items-center gap-1.5 text-xs text-zinc-500">
+                  Plain CSS, no install needed
+                </span>
+              )} */}
               {installCommand ? (
                 <CopyInstallButton
                   key={installCommand}
@@ -442,7 +457,7 @@ export function CodePanel({
               {item.source === "component" ? (
                 <Link
                   href={`/playground/${item.id}`}
-                  className="inline-flex items-center gap-1 rounded-full border border-black/20 bg-white px-3 py-1.5 text-xs text-zinc-800 transition hover:border-zinc-300"
+                  className="ml-auto inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300"
                 >
                   <PlayIcon /> Open in playground
                 </Link>

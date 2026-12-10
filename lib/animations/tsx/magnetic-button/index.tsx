@@ -3,8 +3,22 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 
-const BUTTON_PULL = 0.35;
-const LABEL_PULL = 0.2;
+const BUTTON_PULL = 0.35; // how far the button follows the cursor (0..1)
+const LABEL_PULL = 0.2; // how far the text follows it
+
+// Plain inline styles, so this works in any project (no Tailwind or CSS file needed).
+const fieldStyle = { display: "grid", placeItems: "center", width: 240, height: 150 } as const;
+const buttonStyle = {
+  padding: "14px 30px",
+  border: 0,
+  borderRadius: 999,
+  background: "#18181b",
+  color: "#fff",
+  fontSize: 14,
+  fontWeight: 600,
+  cursor: "pointer",
+} as const;
+const labelStyle = { display: "inline-block" } as const;
 
 export default function MagneticButton() {
   const fieldRef = useRef<HTMLDivElement>(null);
@@ -56,13 +70,13 @@ export default function MagneticButton() {
   }, []);
 
   return (
-    <div ref={fieldRef} className="grid place-items-center w-60 h-[150px]">
+    <div ref={fieldRef} style={fieldStyle}>
       <button
         ref={buttonRef}
         type="button"
-        className="px-[30px] py-[14px] border-0 rounded-full bg-zinc-900 text-white text-sm font-semibold cursor-pointer"
+        style={buttonStyle}
       >
-        <span ref={labelRef} className="inline-block">
+        <span ref={labelRef} style={labelStyle}>
           Hover me
         </span>
       </button>
