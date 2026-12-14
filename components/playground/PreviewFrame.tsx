@@ -24,12 +24,10 @@ interface PreviewFrameProps {
   entry: string;
   /** Bump to throw the iframe away and start from a fresh page (the "Restart" button). */
   restartKey: number;
-  // theme?: "light" | "Dark";
 }
 
 // The preview page: an empty #root and the runtime bundle. Everything else arrives by postMessage.
 function getFrameDocument() {
-  // const isDark = theme === "dark";
   return `<!doctype html>
 <html>
   <head>
@@ -69,7 +67,6 @@ export default function PreviewFrame({
   files,
   entry,
   restartKey,
-  // theme = "dark",
 }: PreviewFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const latestRun = useRef<RunMessage>({ source: PLAYGROUND_MESSAGE_SOURCE, type: "run", files, entry });

@@ -11,7 +11,6 @@ import { useTheme } from "@/context/ThemeContext";
 import CodeEditor from "./CodeEditor";
 import PreviewFrame from "./PreviewFrame";
 import type { PlaygroundFile } from "@/lib/playground/protocol";
-import PlaygroundFooter from "./PlaygroundFooter";
 import ToggleTheme from "../ToggleButton";
 
 /* -------------------------------------------------------------------------- */
@@ -169,25 +168,6 @@ export default function Playground({
   const { windowRef, box, isInteracting, startDrag, startResize } =
     useFloatingWindow();
 
-  // useEffect(() => {
-  //   const saved = localStorage.getItem("animate_playground_theme");
-  //   if (saved === "light" || saved === "dark") {
-  //     setTheme(saved);
-  //   }
-  // }, []);
-
-  // function toggleTheme() {
-  //   setTheme((current) => {
-  //     const next = current === "dark" ? "light" : "dark";
-  //     try {
-  //       localStorage.setItem("animate_playground_theme", next);
-  //     } catch {
-  //       // ignore localStorage errors in sandboxed environments
-  //     }
-  //     return next;
-  //   });
-  // }
-
   const activeFile =
     files.find((file) => file.name === activeFileName) ?? files[0];
 
@@ -207,11 +187,7 @@ export default function Playground({
 
   return (
     <div
-      className={`flex h-screen flex-col transition-colors ${
-        // theme === "dark"
-        //   ? "bg-[#1C1411] text-white":
-        "bg-[#fff] text-[#2D1810]"
-      }`}
+      className={`flex h-screen flex-col transition-colors bg-[#fff] text-[#2D1810]`}
     >
       <header
         className={`flex items-center justify-between px-4 pt-2.5 transition-colors max-md:order-1`}
@@ -227,29 +203,6 @@ export default function Playground({
           <span className="text-sm font-medium">{title}</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
-          {/* <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Toggle theme (currently ${theme} mode)`}
-            title={`Toggle theme (currently ${theme} mode)`}
-            className={`flex items-center gap-2 rounded-xl border px-4 py-1.5 font-medium transition cursor-pointer select-none ${
-              theme === "dark"
-                ? "border-white/15 bg-white/5 hover:bg-white/10"
-                : "border-black/15 bg-black/5 hover:bg-black/10"
-            }`}
-          >
-            {theme === "dark" ? (
-              <>
-                <MoonIcon className="h-4 w-4 text-blue-400" />
-                <span>Dark</span>
-              </>
-            ) : (
-              <>
-                <SunIcon className="h-4 w-4 text-amber-500" />
-                <span>Light</span>
-              </>
-            )}
-          </button> */}
           <ToggleTheme />
           <button
             type="button"
@@ -360,7 +313,6 @@ export default function Playground({
           />
         ))}
       </section>
-      {/* <PlaygroundFooter /> */}
     </div>
   );
 }
