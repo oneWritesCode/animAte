@@ -22,3 +22,28 @@ export * from './enums';
  * 
  */
 export type Sponsor = Prisma.SponsorModel
+/**
+ * Model Contributor
+ * * One person who posted or improved an animation. Created the first time they verify their email.
+ */
+export type Contributor = Prisma.ContributorModel
+/**
+ * Model EmailOtp
+ * * A one-time login code. Only a hash of the code is stored, never the code itself.
+ */
+export type EmailOtp = Prisma.EmailOtpModel
+/**
+ * Model CommunityAnimation
+ * *
+ *  * The "repository": a name, a category and a history of versions.
+ *  * Two kinds:
+ *  *  - a NEW animation posted by the community (builtInId is empty), or
+ *  *  - the history of improvements to one of OUR built-in animations (builtInId = that animation's id,
+ *  *    e.g. "magnetic-button"). The built-in original is not stored here: it lives in the code.
+ */
+export type CommunityAnimation = Prisma.CommunityAnimationModel
+/**
+ * Model AnimationVersion
+ * * The "commit": a full copy of the code at one point in time.
+ */
+export type AnimationVersion = Prisma.AnimationVersionModel

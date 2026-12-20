@@ -9,4 +9,8 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Sponsor'
+export type * from './models/Contributor'
+export type * from './models/EmailOtp'
+export type * from './models/CommunityAnimation'
+export type * from './models/AnimationVersion'
 export type * from './commonInputTypes'

@@ -24,7 +24,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const LINKS = [
   { label: "playground", href: "/playground", external: false },
   { label: "library", href: "/library", external: false },
-  { label: "contribution", href: GITHUB_URL, external: true },
+  { label: "contribution", href: "/contribution", external: false },
 ];
 
 const LINK_CLASSES =

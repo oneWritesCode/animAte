@@ -11,6 +11,11 @@ import { File, Moon, Sun } from "lucide-react";
 import CodeEditor from "./CodeEditor";
 import PreviewFrame from "./PreviewFrame";
 import type { PlaygroundFile } from "@/lib/playground/protocol";
+<<<<<<< Updated upstream
+=======
+import ToggleTheme from "../ToggleButton";
+import PostAnimationButton from "../community/PostAnimationButton";
+>>>>>>> Stashed changes
 
 /* -------------------------------------------------------------------------- */
 /*  Floating preview window: drag it by its title bar, resize it by a corner  */
@@ -223,6 +228,7 @@ export default function Playground({
           <span className="text-sm font-medium">{title}</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
+<<<<<<< Updated upstream
           <button
             type="button"
             onClick={toggleTheme}
@@ -246,6 +252,10 @@ export default function Playground({
               </>
             )}
           </button>
+=======
+          <ToggleTheme />
+          <PostAnimationButton files={files} />
+>>>>>>> Stashed changes
           <button
             type="button"
             onClick={() => setRestartKey((key) => key + 1)}
