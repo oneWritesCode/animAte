@@ -1,12 +1,5 @@
 "use client";
 import { ReactLenis } from "lenis/react";
-<<<<<<< Updated upstream
-import React from "react";
-
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  return (
-    <ReactLenis root>
-=======
 import { usePathname } from "next/navigation";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 
@@ -35,7 +28,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       <Suspense fallback={null}>
         <PathnameWatcher onNativeChange={setNative} />
       </Suspense>
->>>>>>> Stashed changes
       {children}
     </ReactLenis>
   );
