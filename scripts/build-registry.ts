@@ -11,6 +11,9 @@
  *
  * Output:
  *   public/r/<id>.json                         code + dependencies, fetched when the code panel opens
+ *   public/r/shadcn/<id>.json                  the same code as a shadcn registry item, so people can run
+ *                                              `npx shadcn@latest add <site>/r/shadcn/<id>.json`
+ *   public/r/shadcn/registry.json              index of every shadcn item
  *   lib/animations/registry.generated.ts       metadata + lazy loaders for live previews (no code)
  */
 
@@ -32,6 +35,7 @@ const sourceRoot = fs.existsSync(path.join(projectRoot, "src", "app"))
   : projectRoot;
 const animationsDirectory = path.join(sourceRoot, "lib/animations/tsx");
 const publicOutputDirectory = path.join(projectRoot, "public/r");
+const shadcnOutputDirectory = path.join(publicOutputDirectory, "shadcn");
 const registryOutputFile = path.join(
   sourceRoot,
   "lib/animations/registry.generated.ts",
@@ -200,7 +204,13 @@ function validateMeta(
   meta: Partial<ComponentAnimationMeta> | undefined,
 ) {
   if (!meta) return reportError(folderName, "meta.ts needs a default export");
-  for (const field of ["id", "name", "category", "date", "dependencies"] as const) {
+  for (const field of [
+    "id",
+    "name",
+    "category",
+    "date",
+    "dependencies",
+  ] as const) {
     if (meta[field] === undefined)
       reportError(folderName, `meta.${field} is required`);
   }
@@ -248,6 +258,28 @@ function renderRegistryFile(
     "};",
     "",
   ].join("\n");
+}
+
+/** One animation in shadcn's registry-item format (https://ui.shadcn.com/docs/registry). */
+function toShadcnItem(item: ComponentAnimationItem, code: AnimationCode) {
+  // Every file lands in one folder, so the component's relative imports ("./x.css") keep working.
+  const folder = `components/animate/${item.id}`;
+  return {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: item.id,
+    type: "registry:component",
+    title: item.name,
+    description: `${item.name}: a ${item.category} animation from animAte.`,
+    dependencies: code.dependencies,
+    files: code.files.map((file) => ({
+      path: `${folder}/${file.name}`,
+      type: SCRIPT_LANGUAGES.has(file.language)
+        ? "registry:component"
+        : "registry:file",
+      target: `${folder}/${file.name}`,
+      content: file.code,
+    })),
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -317,6 +349,43 @@ async function main() {
       JSON.stringify(code, null, 2) + "\n",
     );
   }
+
+  fs.rmSync(shadcnOutputDirectory, { recursive: true, force: true });
+  fs.mkdirSync(shadcnOutputDirectory, { recursive: true });
+  const shadcnItems = items.map((item) =>
+    toShadcnItem(item, codeById.get(item.id)!),
+  );
+  for (const shadcnItem of shadcnItems) {
+    fs.writeFileSync(
+      path.join(shadcnOutputDirectory, `${shadcnItem.name}.json`),
+      JSON.stringify(shadcnItem, null, 2) + "\n",
+    );
+  }
+  fs.writeFileSync(
+    path.join(shadcnOutputDirectory, "registry.json"),
+    JSON.stringify(
+      {
+        $schema: "https://ui.shadcn.com/schema/registry.json",
+        name: "animate",
+        homepage: "https://github.com/onewritescode/animate",
+        // The index lists files without their code; each item's own JSON has the code.
+        items: shadcnItems.map((shadcnItem) => ({
+          name: shadcnItem.name,
+          type: shadcnItem.type,
+          title: shadcnItem.title,
+          description: shadcnItem.description,
+          dependencies: shadcnItem.dependencies,
+          files: shadcnItem.files.map(({ path, type, target }) => ({
+            path,
+            type,
+            target,
+          })),
+        })),
+      },
+      null,
+      2,
+    ) + "\n",
+  );
 
   fs.mkdirSync(path.dirname(registryOutputFile), { recursive: true });
   fs.writeFileSync(

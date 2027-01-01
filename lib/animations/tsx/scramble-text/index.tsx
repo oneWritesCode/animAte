@@ -7,7 +7,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 gsap.registerPlugin(ScrambleTextPlugin);
 
 const PHRASES = ["MAKE IT MOVE", "FEEL THE MOTION", "SHIP THE MAGIC"];
-const SCRAMBLE_CHARACTERS = "!<>-_\\/[]{}=+*^?#";
+const SCRAMBLE_CHARACTERS = "!<>-'$%^&*()~`@=+*^?#";
 
 export default function ScrambleText() {
   const textRef = useRef<HTMLSpanElement>(null);
@@ -33,15 +33,13 @@ export default function ScrambleText() {
 
   return (
     <div
-      className="grid place-items-center w-[260px] h-[150px] rounded-[20px] bg-zinc-900"
-      style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)" }}
+      className="grid place-items-center text-center rounded-[20px] scale-80"
     >
       <span
         ref={textRef}
         className="font-mono text-lg font-bold tracking-[0.08em]"
         style={{
           color: "#F5A67A",
-          textShadow: "0 0 18px rgba(232, 83, 74, 0.55)",
         }}
       >
         {PHRASES[0]}

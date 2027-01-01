@@ -29,6 +29,8 @@ model Contributor {
   name      String?
   twitter   String? // handle without the @, optional
   github    String? // username, optional
+  // Part of every login cookie. Bump it (logout, or a ban) to sign this person out on every device.
+  tokenVersion Int   @default(0)
   createdAt DateTime @default(now())
 
   animations CommunityAnimation[]

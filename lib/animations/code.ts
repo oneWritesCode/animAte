@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { AnimationCode, AnimationItem } from "@/lib/types";
 
 const componentCodeCache = new Map<string, Promise<AnimationCode>>();
@@ -24,7 +24,10 @@ export function loadAnimationCode(item: AnimationItem): Promise<AnimationCode> {
   if (!pending) {
     pending = fetch(`/r/${item.id}.json`)
       .then((response) => {
-        if (!response.ok) throw new Error(`Could not load code for "${item.id}" (${response.status})`);
+        if (!response.ok)
+          throw new Error(
+            `Could not load code for "${item.id}" (${response.status})`,
+          );
         return response.json() as Promise<AnimationCode>;
       })
       .catch((error) => {
@@ -37,7 +40,25 @@ export function loadAnimationCode(item: AnimationItem): Promise<AnimationCode> {
 }
 
 export function getInstallCommand(dependencies: string[]): string | null {
-  return dependencies.length > 0 ? `npm install ${dependencies.join(" ")}` : null;
+  return dependencies.length > 0
+    ? `npm install ${dependencies.join(" ")}`
+    : null;
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * `npx shadcn add` command for a component animation (files in public/r/shadcn/, made by
+ * scripts/build-registry.ts). Uses the address the page is open at, so it is right on every deploy.
+ */
+export function useShadcnCommand(item: AnimationItem | null): string | null {
+  const origin = useSyncExternalStore(
+    noSubscribe,
+    () => window.location.origin,
+    () => null,
+  );
+  if (!item || item.source !== "component" || !origin) return null;
+  return `npx shadcn@latest add ${origin}/r/shadcn/${item.id}.json`;
 }
 
 type CodeState =
@@ -47,24 +68,36 @@ type CodeState =
 
 /** Pass `null` while the code panel is closed; the fetch starts when an item is passed. */
 export function useAnimationCode(item: AnimationItem | null): CodeState {
-  const [state, setState] = useState<CodeState>({ status: "idle" });
+  // The result remembers which item it belongs to, so a new item reads as "loading" without
+  // a setState inside the effect.
+  const [result, setResult] = useState<{
+    item: AnimationItem;
+    state: CodeState;
+  } | null>(null);
 
   useEffect(() => {
-    if (!item) {
-      setState({ status: "idle" });
-      return;
-    }
+    if (!item) return;
 
     let isCancelled = false;
-    setState({ status: "loading" });
     loadAnimationCode(item)
-      .then((code) => !isCancelled && setState({ status: "ready", code }))
-      .catch((error: Error) => !isCancelled && setState({ status: "error", message: error.message }));
+      .then(
+        (code) =>
+          !isCancelled && setResult({ item, state: { status: "ready", code } }),
+      )
+      .catch(
+        (error: Error) =>
+          !isCancelled &&
+          setResult({
+            item,
+            state: { status: "error", message: error.message },
+          }),
+      );
 
     return () => {
       isCancelled = true;
     };
   }, [item]);
 
-  return state;
+  if (!item) return { status: "idle" };
+  return result?.item === item ? result.state : { status: "loading" };
 }

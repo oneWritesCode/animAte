@@ -39,27 +39,34 @@ export const OTP_VALID_MINUTES = OTP_MINUTES;
 
 /* ------------------------------ the login cookie --------------------------- */
 
-/** Token = base64(payload) + "." + signature. The payload only holds who and until when. */
-function makeToken(contributorId: string): string {
-  const payload = Buffer.from(JSON.stringify({ sub: contributorId, exp: Date.now() + SESSION_DAYS * 86_400_000 })).toString("base64url");
+/**
+ * Token = base64(payload) + "." + signature. The payload holds who, until when, and the
+ * contributor's tokenVersion at login. Bumping tokenVersion in the database (logout, or a ban)
+ * makes every token issued before it stop working at once.
+ */
+function makeToken(contributorId: string, version: number): string {
+  const payload = Buffer.from(
+    JSON.stringify({ sub: contributorId, ver: version, exp: Date.now() + SESSION_DAYS * 86_400_000 }),
+  ).toString("base64url");
   return `${payload}.${sign(payload)}`;
 }
 
-function readToken(token: string | undefined): string | null {
+function readToken(token: string | undefined): { sub: string; ver: number } | null {
   if (!token) return null;
   const [payload, signature] = token.split(".");
   if (!payload || !signature || !safeEqual(sign(payload), signature)) return null;
   try {
-    const { sub, exp } = JSON.parse(Buffer.from(payload, "base64url").toString()) as { sub: string; exp: number };
-    return exp > Date.now() ? sub : null;
+    const { sub, ver, exp } = JSON.parse(Buffer.from(payload, "base64url").toString()) as { sub: string; ver?: number; exp: number };
+    // Tokens from before tokenVersion existed have no `ver`: treat them as version 0.
+    return exp > Date.now() ? { sub, ver: ver ?? 0 } : null;
   } catch {
     return null;
   }
 }
 
 /** Call from a route handler: logs the person in. */
-export async function startSession(contributorId: string) {
-  (await cookies()).set(SESSION_COOKIE, makeToken(contributorId), {
+export async function startSession(contributor: { id: string; tokenVersion: number }) {
+  (await cookies()).set(SESSION_COOKIE, makeToken(contributor.id, contributor.tokenVersion), {
     httpOnly: true, // JavaScript on the page can never read it
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -68,14 +75,25 @@ export async function startSession(contributorId: string) {
   });
 }
 
+/** Logs out everywhere: bumps tokenVersion so copies of the cookie stop working too. */
 export async function endSession() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  const token = readToken(jar.get(SESSION_COOKIE)?.value);
+  if (token) {
+    await prisma.contributor.updateMany({
+      where: { id: token.sub, tokenVersion: token.ver },
+      data: { tokenVersion: { increment: 1 } },
+    });
+  }
+  jar.delete(SESSION_COOKIE);
 }
 
 /** The logged-in contributor, or null. Works in route handlers and server components. */
 export async function getContributor() {
-  const id = readToken((await cookies()).get(SESSION_COOKIE)?.value);
-  return id ? prisma.contributor.findUnique({ where: { id } }) : null;
+  const token = readToken((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!token) return null;
+  const contributor = await prisma.contributor.findUnique({ where: { id: token.sub } });
+  return contributor && contributor.tokenVersion === token.ver ? contributor : null;
 }
 
 /** Admins are the emails listed in ADMIN_EMAILS (comma separated). */

@@ -22,8 +22,14 @@ export default function TiltGlareCard() {
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
 
-  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-MAX_TILT, MAX_TILT]), { stiffness: 160, damping: 16 });
-  const rotateX = useSpring(useTransform(pointerY, [0, 1], [MAX_TILT, -MAX_TILT]), { stiffness: 160, damping: 16 });
+  const rotateY = useSpring(
+    useTransform(pointerX, [0, 1], [-MAX_TILT, MAX_TILT]),
+    { stiffness: 160, damping: 16 },
+  );
+  const rotateX = useSpring(
+    useTransform(pointerY, [0, 1], [MAX_TILT, -MAX_TILT]),
+    { stiffness: 160, damping: 16 },
+  );
 
   const glareX = useTransform(pointerX, [0, 1], [0, 100]);
   const glareY = useTransform(pointerY, [0, 1], [0, 100]);
@@ -33,8 +39,18 @@ export default function TiltGlareCard() {
 
   function startIdle() {
     idleControls.current = [
-      animate(pointerX, [0.2, 0.8], { duration: 2.4, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }),
-      animate(pointerY, [0.25, 0.75], { duration: 3.1, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }),
+      animate(pointerX, [0.2, 0.8], {
+        duration: 2.4,
+        ease: "easeInOut",
+        repeat: Infinity,
+        repeatType: "reverse",
+      }),
+      animate(pointerY, [0.25, 0.75], {
+        duration: 3.1,
+        ease: "easeInOut",
+        repeat: Infinity,
+        repeatType: "reverse",
+      }),
     ];
   }
 
@@ -49,7 +65,7 @@ export default function TiltGlareCard() {
   }, [prefersReducedMotion]);
 
   return (
-    <div style={{ perspective: 800 }}>
+    <div style={{ perspective: 800, scale: 0.9 }}>
       <motion.div
         ref={cardRef}
         onPointerEnter={stopIdle}
@@ -74,18 +90,30 @@ export default function TiltGlareCard() {
           boxShadow: "0 24px 40px -12px rgba(45, 24, 16, 0.5)",
         }}
       >
-        <motion.div className="absolute inset-0 mix-blend-screen" style={{ background: sheen }} />
-        <motion.div className="absolute inset-0 mix-blend-overlay" style={{ background: glare }} />
+        <motion.div
+          className="absolute inset-0 mix-blend-screen"
+          style={{ background: sheen }}
+        />
+        <motion.div
+          className="absolute inset-0 mix-blend-overlay"
+          style={{ background: glare }}
+        />
 
         {/* Pushed forward in 3D */}
-        <div className="absolute left-[18px] top-4" style={{ transform: "translateZ(40px)" }}>
+        <div
+          className="absolute left-[18px] top-4"
+          style={{ transform: "translateZ(40px)" }}
+        >
           <p className="m-0 text-[11px] tracking-[0.18em] opacity-70">MEMBER</p>
           <p className="m-0 mt-1 text-[22px] font-bold">animAte</p>
         </div>
 
         <div
           className="absolute right-[18px] bottom-4 px-2.5 py-1 rounded-full text-[11px] font-semibold"
-          style={{ transform: "translateZ(60px)", background: "rgba(255,255,255,0.18)" }}
+          style={{
+            transform: "translateZ(60px)",
+            background: "rgba(255,255,255,0.18)",
+          }}
         >
           ✦ PRO
         </div>

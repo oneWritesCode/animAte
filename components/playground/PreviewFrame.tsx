@@ -10,7 +10,7 @@ import {
   type RunMessage,
 } from "@/lib/playground/protocol";
 
-type PreviewStatus = "loading" | "running" | "ready" | "error";
+export type PreviewStatus = "loading" | "running" | "ready" | "error";
 
 const STATUS_LABEL: Record<PreviewStatus, string> = {
   loading: "Loading preview…",
@@ -24,12 +24,12 @@ interface PreviewFrameProps {
   entry: string;
   /** Bump to throw the iframe away and start from a fresh page (the "Restart" button). */
   restartKey: number;
-  // theme?: "light" | "Dark";
+  /** Told every time the preview status changes (the admin review waits for "ready"). */
+  onStatusChange?: (status: PreviewStatus) => void;
 }
 
 // The preview page: an empty #root and the runtime bundle. Everything else arrives by postMessage.
 function getFrameDocument() {
-  // const isDark = theme === "dark";
   return `<!doctype html>
 <html>
   <head>
@@ -69,12 +69,16 @@ export default function PreviewFrame({
   files,
   entry,
   restartKey,
-  // theme = "dark",
+  onStatusChange,
 }: PreviewFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const latestRun = useRef<RunMessage>({ source: PLAYGROUND_MESSAGE_SOURCE, type: "run", files, entry });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [status, setStatus] = useState<PreviewStatus>("loading");
+
+  useEffect(() => {
+    onStatusChange?.(status);
+  }, [status, onStatusChange]);
 
   // Listen to the iframe. `event.source` check means no other window can talk to us.
   useEffect(() => {

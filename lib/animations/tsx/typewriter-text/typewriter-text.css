@@ -1,0 +1,32 @@
+.typewriter-text {
+  margin: 0;
+  font: 600 1.5rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #2d1810;
+  white-space: nowrap;
+}
+
+.typewriter-text__word {
+  color: #e8534a;
+}
+
+.typewriter-text__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: typewriter-text-blink 1s steps(1) infinite;
+}
+
+@keyframes typewriter-text-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-text__cursor {
+    animation: none;
+  }
+}

@@ -24,7 +24,13 @@ function nudgeOf(element: HTMLElement) {
  * is its own moving layer. So each letter gets the gradient itself, sized to the whole text and
  * shifted by its own position, which makes the letters line up as one continuous gradient.
  */
-export function MagneticLetters({ text, gradient }: { text: string; gradient?: string }) {
+export function MagneticLetters({
+  text,
+  gradient,
+}: {
+  text: string;
+  gradient?: string;
+}) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const words = text.split(" ");
 
@@ -34,13 +40,19 @@ export function MagneticLetters({ text, gradient }: { text: string; gradient?: s
 
     function paintGradient() {
       const wrapperBox = wrapper!.getBoundingClientRect();
-      const letters = Array.from(wrapper!.querySelectorAll<HTMLElement>("[data-magnetic='letter']"));
+      const letters = Array.from(
+        wrapper!.querySelectorAll<HTMLElement>("[data-magnetic='letter']"),
+      );
 
       // Read everything first, then write everything. Mixing the two forces the browser to
       // re-layout the page once per letter, which is very slow with hundreds of letters.
       const restingLefts = letters.map((letter) => {
         // Measure where the letter rests, ignoring the nudge the magnet effect may have applied.
-        return letter.getBoundingClientRect().left - nudgeOf(letter) - wrapperBox.left;
+        return (
+          letter.getBoundingClientRect().left -
+          nudgeOf(letter) -
+          wrapperBox.left
+        );
       });
 
       letters.forEach((letter, index) => {
@@ -70,7 +82,12 @@ export function MagneticLetters({ text, gradient }: { text: string; gradient?: s
                 className="inline-block"
                 style={
                   gradient
-                    ? { backgroundImage: gradient, backgroundRepeat: "no-repeat", backgroundClip: "text", WebkitBackgroundClip: "text" }
+                    ? {
+                        backgroundImage: gradient,
+                        backgroundRepeat: "no-repeat",
+                        backgroundClip: "text",
+                        WebkitBackgroundClip: "text",
+                      }
                     : undefined
                 }
               >
@@ -152,14 +169,21 @@ export function useMagneticField(rootRef: RefObject<HTMLElement | null>) {
     const root = rootRef.current;
     if (!root) return;
 
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const wantsReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches;
+    const wantsReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!canHover || wantsReducedMotion) return;
 
-    const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-magnetic]"));
+    const elements = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-magnetic]"),
+    );
     const magnets: Magnet[] = elements.map((element) => ({
       element,
-      profile: PROFILES[element.dataset.magnetic ?? "letter"] ?? PROFILES.letter,
+      profile:
+        PROFILES[element.dataset.magnetic ?? "letter"] ?? PROFILES.letter,
       parent: null,
       centerX: 0,
       centerY: 0,
@@ -170,9 +194,12 @@ export function useMagneticField(rootRef: RefObject<HTMLElement | null>) {
       moveX: null,
       moveY: null,
     }));
-    const byElement = new Map(magnets.map((magnet) => [magnet.element, magnet]));
+    const byElement = new Map(
+      magnets.map((magnet) => [magnet.element, magnet]),
+    );
     for (const magnet of magnets) {
-      const parentElement = magnet.element.parentElement?.closest<HTMLElement>("[data-magnetic]");
+      const parentElement =
+        magnet.element.parentElement?.closest<HTMLElement>("[data-magnetic]");
       magnet.parent = (parentElement && byElement.get(parentElement)) || null;
     }
 
@@ -185,8 +212,12 @@ export function useMagneticField(rootRef: RefObject<HTMLElement | null>) {
       for (const magnet of magnets) {
         const rect = magnet.element.getBoundingClientRect();
         // Take away the offset we applied ourselves, so the centre is the resting one.
-        const offsetX = offsetOf(magnet, "x") + (magnet.parent ? offsetOf(magnet.parent, "x") : 0);
-        const offsetY = offsetOf(magnet, "y") + (magnet.parent ? offsetOf(magnet.parent, "y") : 0);
+        const offsetX =
+          offsetOf(magnet, "x") +
+          (magnet.parent ? offsetOf(magnet.parent, "x") : 0);
+        const offsetY =
+          offsetOf(magnet, "y") +
+          (magnet.parent ? offsetOf(magnet.parent, "y") : 0);
         magnet.centerX = rect.left + window.scrollX + rect.width / 2 - offsetX;
         magnet.centerY = rect.top + window.scrollY + rect.height / 2 - offsetY;
       }
@@ -199,12 +230,23 @@ export function useMagneticField(rootRef: RefObject<HTMLElement | null>) {
       // The release tween takes over this element, so the next pull builds a fresh quickTo.
       magnet.moveX = null;
       magnet.moveY = null;
-      gsap.to(magnet.element, { x: 0, y: 0, duration: 1.1, ease: "elastic.out(1, 0.35)", overwrite: "auto" });
+      gsap.to(magnet.element, {
+        x: 0,
+        y: 0,
+        duration: 1.1,
+        ease: "elastic.out(1, 0.35)",
+        overwrite: "auto",
+      });
     }
 
     function pull(magnet: Magnet, x: number, y: number) {
       // Ignore changes too small to see.
-      if (magnet.isPulled && Math.abs(x - magnet.lastX) < 0.15 && Math.abs(y - magnet.lastY) < 0.15) return;
+      if (
+        magnet.isPulled &&
+        Math.abs(x - magnet.lastX) < 0.15 &&
+        Math.abs(y - magnet.lastY) < 0.15
+      )
+        return;
       if (!magnet.moveX || !magnet.moveY) {
         const settings = { duration: 0.45, ease: "power3.out" };
         magnet.moveX = gsap.quickTo(magnet.element, "x", settings);
@@ -301,7 +343,9 @@ export function useMagneticField(rootRef: RefObject<HTMLElement | null>) {
     const resizeObserver = new ResizeObserver(markDirty);
     resizeObserver.observe(root);
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
     window.addEventListener("resize", markDirty);
     window.addEventListener("blur", releaseAll);
     document.documentElement.addEventListener("mouseleave", releaseAll);

@@ -34,6 +34,9 @@ export const box = `  width: 72px;
   border-radius: 18px;
   background: linear-gradient(135deg, #f5a57ace, #F5A67A);`;
 
+/** The class that gives a demo element its size and colour (kept apart from the animation classes). */
+const DEMO_CLASS = "demo-box";
+
 /** Same as before, plus the two new fields: `source` and `dependencies`. */
 export function build(def: Def): CssAnimationItem {
   const className = `anim-${def.id}`;
@@ -54,23 +57,39 @@ export function build(def: Def): CssAnimationItem {
   if (def.keyframes) {
     lines.push(`@keyframes ${className} {`, def.keyframes, `}`);
   }
-  lines.push(`.${className} {`);
-  if (def.keyframes) {
-    lines.push(`  animation: ${className} ${duration} ${easing} ${iteration};`);
+  // Items that only use the shared demo box keep the box out of their class:
+  // `.anim-x` holds the animation and nothing else, so it works on any element.
+  const usesDemoBox = def.classBody === box;
+  const ownBody = usesDemoBox ? undefined : def.classBody;
+  const hasClassRule = !!def.keyframes || !!ownBody;
+  if (hasClassRule) {
+    lines.push(`.${className} {`);
+    if (def.keyframes) {
+      lines.push(
+        `  animation: ${className} ${duration} ${easing} ${iteration};`,
+      );
+    }
+    if (ownBody) lines.push(ownBody);
+    lines.push(`}`);
   }
-  if (def.classBody) lines.push(def.classBody);
-  lines.push(`}`);
   if (def.hoverBody) {
     lines.push(`.${className}:hover {`, def.hoverBody, `}`);
   }
   if (def.extraCss) lines.push(def.extraCss);
+  if (usesDemoBox) {
+    lines.push(
+      `/* Demo only: the little box the preview shows. Skip it and put .${className} on your own element. */`,
+      `.${DEMO_CLASS} {`,
+      box,
+      `}`,
+    );
+  }
 
+  const classAttr = usesDemoBox ? `${className} ${DEMO_CLASS}` : className;
   const defaultHtml =
     kind === "text"
-      ? `<p class="${className}">Motion</p>`
-      : kind === "bg"
-        ? `<div class="${className}"></div>`
-        : `<div class="${className}"></div>`;
+      ? `<p class="${classAttr}">Motion</p>`
+      : `<div class="${classAttr}"></div>`;
 
   return {
     source: "css",
@@ -82,6 +101,7 @@ export function build(def: Def): CssAnimationItem {
     kind,
     dependencies: [],
     className,
+    demoClassName: usesDemoBox ? DEMO_CLASS : undefined,
     css: lines.join("\n"),
     html: def.html ?? defaultHtml,
     previewText: def.previewText,

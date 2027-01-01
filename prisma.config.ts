@@ -1,9 +1,11 @@
 import { config } from "dotenv";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 config({ path: [".env.local", ".env"] });
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
-  datasource: { url: env("DATABASE_URL_UNPOOLED") },
+  // process.env (not env()) so `prisma generate` works without a database, e.g. in CI.
+  // migrate/db commands still need DATABASE_URL_UNPOOLED set.
+  datasource: { url: process.env.DATABASE_URL_UNPOOLED },
 });

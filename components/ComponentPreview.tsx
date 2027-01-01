@@ -44,7 +44,10 @@ function useIsNearViewport<T extends Element>(rootMargin = "150px") {
     const element = elementRef.current;
     if (!element) return;
 
-    const observer = new IntersectionObserver(([entry]) => setIsNear(entry.isIntersecting), { rootMargin });
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsNear(entry.isIntersecting),
+      { rootMargin },
+    );
     observer.observe(element);
     return () => observer.disconnect();
   }, [rootMargin]);
@@ -56,7 +59,10 @@ function useIsNearViewport<T extends Element>(rootMargin = "150px") {
 /*  One broken snippet must never take the whole page down                     */
 /* -------------------------------------------------------------------------- */
 
-class PreviewErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+class PreviewErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
   state = { hasError: false };
 
   static getDerivedStateFromError() {
@@ -69,7 +75,9 @@ class PreviewErrorBoundary extends Component<{ children: ReactNode }, { hasError
 
   render() {
     return this.state.hasError ? (
-      <p className="text-xs">Preview failed to load</p>
+      <p className="text-xs font-medium text-[#8C7A76]">
+        Preview failed to load
+      </p>
     ) : (
       this.props.children
     );
@@ -91,10 +99,19 @@ export function ComponentPreview({
   const Preview = getLazyComponent(item.id);
 
   return (
-    <div ref={elementRef} className="flex h-full w-full items-center justify-center">
+    <div
+      ref={elementRef}
+      className="flex h-full w-full items-center justify-center"
+    >
       {isNear && Preview && (
         <PreviewErrorBoundary key={replayKey}>
-          <Suspense fallback={<div className="h-8 w-8 animate-pulse rounded-full bg-zinc-200" />}>
+          <Suspense
+            fallback={
+              <div className="h-8 w-8 animate-pulse rounded-full bg-[#F5DDD9]" />
+            }
+          >
+            {/* getLazyComponent caches one lazy() per id, so Preview is the same component every render. */}
+            {/* eslint-disable-next-line react-hooks/static-components */}
             <Preview />
           </Suspense>
         </PreviewErrorBoundary>

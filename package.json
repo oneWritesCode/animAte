@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "prisma generate",
     "registry": "tsx scripts/build-registry.ts",
     "playground:runtime": "tsx scripts/build-playground-runtime.ts",
     "predev": "npm run registry && npm run playground:runtime",
