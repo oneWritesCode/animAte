@@ -76,6 +76,7 @@ All are optional for local development. Put them in `.env.local` (ignored by git
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Type check with `tsc --noEmit` (run `npx next typegen` once first) |
 | `npm run registry` | Validate component animations and rebuild the registry |
 | `npm run playground:runtime` | Rebuild the playground bundle |
 
@@ -118,6 +119,7 @@ You can import `react`, `react-dom`, `framer-motion`, `gsap` and its common plug
 1. Open the library and pick an animation.
 2. **CSS**: copy the CSS into your stylesheet and the HTML into your markup.
 3. **React**: run the shown `npm install` command if any, then copy the files into your project. Many components use Tailwind classes, so set up Tailwind if the styles are missing.
+4. **React with the shadcn CLI**: copy the `npx shadcn@latest add …/r/shadcn/<id>.json` command from the code panel. It installs the dependencies and puts the files in `components/animate/<id>/`.
 
 ## Adding an animation
 
@@ -215,8 +217,9 @@ Elsewhere: `npm run build && npm start`.
 ## Contributing
 1. Fork and create a branch.
 2. Make your change.
-3. Run `npm run build`.
-4. Open a pull request.
+3. Run `npm run lint`, `npm run typecheck` and `npm run build`. CI runs the same checks on every pull request.
+4. Write a commit message that says what changed, for example `add typewriter text animation`, not `fix`.
+5. Open a pull request.
 
 ## License
 [MIT](LICENSE) © 2026 Deepak ([@oneWritesCode](https://github.com/oneWritesCode))

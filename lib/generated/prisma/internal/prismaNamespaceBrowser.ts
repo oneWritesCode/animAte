@@ -51,7 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Sponsor: 'Sponsor'
+  Sponsor: 'Sponsor',
+  Contributor: 'Contributor',
+  EmailOtp: 'EmailOtp',
+  CommunityAnimation: 'CommunityAnimation',
+  AnimationVersion: 'AnimationVersion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +86,67 @@ export const SponsorScalarFieldEnum = {
 export type SponsorScalarFieldEnum = (typeof SponsorScalarFieldEnum)[keyof typeof SponsorScalarFieldEnum]
 
 
+export const ContributorScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  twitter: 'twitter',
+  github: 'github',
+  createdAt: 'createdAt'
+} as const
+
+export type ContributorScalarFieldEnum = (typeof ContributorScalarFieldEnum)[keyof typeof ContributorScalarFieldEnum]
+
+
+export const EmailOtpScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  codeHash: 'codeHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  consumedAt: 'consumedAt',
+  ip: 'ip',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailOtpScalarFieldEnum = (typeof EmailOtpScalarFieldEnum)[keyof typeof EmailOtpScalarFieldEnum]
+
+
+export const CommunityAnimationScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  nameKey: 'nameKey',
+  builtInId: 'builtInId',
+  category: 'category',
+  tags: 'tags',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  createdById: 'createdById'
+} as const
+
+export type CommunityAnimationScalarFieldEnum = (typeof CommunityAnimationScalarFieldEnum)[keyof typeof CommunityAnimationScalarFieldEnum]
+
+
+export const AnimationVersionScalarFieldEnum = {
+  id: 'id',
+  animationId: 'animationId',
+  number: 'number',
+  parentId: 'parentId',
+  authorId: 'authorId',
+  message: 'message',
+  files: 'files',
+  dependencies: 'dependencies',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type AnimationVersionScalarFieldEnum = (typeof AnimationVersionScalarFieldEnum)[keyof typeof AnimationVersionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -90,10 +155,34 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

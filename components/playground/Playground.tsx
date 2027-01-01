@@ -12,6 +12,7 @@ import CodeEditor from "./CodeEditor";
 import PreviewFrame from "./PreviewFrame";
 import type { PlaygroundFile } from "@/lib/playground/protocol";
 import ToggleTheme from "../ToggleButton";
+import PostAnimationButton from "../community/PostAnimationButton";
 
 /* -------------------------------------------------------------------------- */
 /*  Floating preview window: drag it by its title bar, resize it by a corner  */
@@ -204,6 +205,7 @@ export default function Playground({
         </div>
         <div className="flex items-center gap-2 text-sm">
           <ToggleTheme />
+          <PostAnimationButton files={files} />
           <button
             type="button"
             onClick={() => setRestartKey((key) => key + 1)}

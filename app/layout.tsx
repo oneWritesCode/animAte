@@ -5,7 +5,15 @@ import Script from "next/script";
 import PageLoader from "@/components/PageLoader";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Analytics } from "@vercel/analytics/next";
-import { AUTHOR_NAME, GITHUB_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, X_HANDLE } from "@/lib/site";
+import {
+  AUTHOR_NAME,
+  GITHUB_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  X_HANDLE,
+} from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -54,7 +62,16 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     creator: X_HANDLE,
   },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   // Paste the code Google Search Console gives you here, then redeploy (see the steps in my message).
   // verification: { google: "PASTE_CODE_HERE" },
 };
@@ -76,13 +93,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src="https://cloud.umami.is/script.js"
           data-website-id="7f303534-c2ab-4ecb-92cf-c40db49304ba"
         ></script>
-        
+
         {/* Tells search engines and AI assistants what animAte is. */}
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@graph": [
-              { "@type": "WebSite", name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION, inLanguage: "en" },
+              {
+                "@type": "WebSite",
+                name: SITE_NAME,
+                url: SITE_URL,
+                description: SITE_DESCRIPTION,
+                inLanguage: "en",
+              },
               {
                 "@type": "SoftwareApplication",
                 name: SITE_NAME,
@@ -91,7 +114,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 applicationCategory: "DeveloperApplication",
                 operatingSystem: "Web",
                 offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-                author: { "@type": "Person", name: AUTHOR_NAME, url: GITHUB_URL },
+                author: {
+                  "@type": "Person",
+                  name: AUTHOR_NAME,
+                  url: GITHUB_URL,
+                },
                 sameAs: [GITHUB_URL],
               },
             ],

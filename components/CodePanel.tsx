@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { getInstallCommand, useAnimationCode } from "@/lib/animations/code";
+import { getInstallCommand, useAnimationCode, useShadcnCommand } from "@/lib/animations/code";
 import type { AnimationItem, CodeLanguage } from "@/lib/types";
 import { CheckIcon, CloseIcon, CodeIcon, CopyIcon, PlayIcon } from "./icons";
 import {
@@ -194,6 +194,7 @@ export function CodePanel({
   onCopied: (message?: string) => void;
 }) {
   const state = useAnimationCode(item);
+  const shadcnCommand = useShadcnCommand(item);
   const isDesktop = useSyncExternalStore(
     subscribeDesktop,
     getDesktop,
@@ -454,6 +455,9 @@ export function CodePanel({
                   Plain CSS, no install needed
                 </span>
               )}
+              {shadcnCommand ? (
+                <CopyInstallButton key={shadcnCommand} command={shadcnCommand} />
+              ) : null}
               {item.source === "component" ? (
                 <Link
                   href={`/playground/${item.id}`}

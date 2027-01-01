@@ -16,3 +16,97 @@ model Sponsor {
   approved  Boolean  @default(false) // you approve each name before it shows
   createdAt DateTime @default(now())
 }
+
+/* ========================================================================== */
+/*  Community animations: people post animations, others improve them.         */
+/*  An improvement is a NEW AnimationVersion, so old code is never overwritten. */
+/* ========================================================================== */
+
+/** One person who posted or improved an animation. Created the first time they verify their email. */
+model Contributor {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  twitter   String? // handle without the @, optional
+  github    String? // username, optional
+  // Part of every login cookie. Bump it (logout, or a ban) to sign this person out on every device.
+  tokenVersion Int   @default(0)
+  createdAt DateTime @default(now())
+
+  animations CommunityAnimation[]
+  versions   AnimationVersion[]
+}
+
+/** A one-time login code. Only a hash of the code is stored, never the code itself. */
+model EmailOtp {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  ip         String?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+enum AnimationStatus {
+  PENDING // waiting for your first review
+  PUBLISHED
+  REJECTED
+}
+
+enum VersionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/**
+ * The "repository": a name, a category and a history of versions.
+ * Two kinds:
+ *  - a NEW animation posted by the community (builtInId is empty), or
+ *  - the history of improvements to one of OUR built-in animations (builtInId = that animation's id,
+ *    e.g. "magnetic-button"). The built-in original is not stored here: it lives in the code.
+ */
+model CommunityAnimation {
+  id          String          @id @default(cuid())
+  slug        String          @unique
+  name        String
+  nameKey     String          @unique // lowercase letters and digits only, so "Fade In" and "fade-in" collide
+  builtInId   String?         @unique
+  category    String
+  tags        String[]
+  description String
+  status      AnimationStatus @default(PENDING)
+  createdAt   DateTime        @default(now())
+
+  createdById String
+  createdBy   Contributor      @relation(fields: [createdById], references: [id])
+  versions    AnimationVersion[]
+}
+
+/** The "commit": a full copy of the code at one point in time. */
+model AnimationVersion {
+  id           String        @id @default(cuid())
+  animationId  String
+  animation    CommunityAnimation @relation(fields: [animationId], references: [id], onDelete: Cascade)
+  number       Int // 1, 2, 3 ... per animation
+  parentId     String? // the version this one improves
+  parent       AnimationVersion?  @relation("VersionParent", fields: [parentId], references: [id])
+  children     AnimationVersion[] @relation("VersionParent")
+  authorId     String
+  author       Contributor   @relation(fields: [authorId], references: [id])
+  message      String // what this version changes
+  files        Json // [{ name, code }]
+  dependencies String[]
+  status       VersionStatus @default(PENDING)
+  reviewNote   String?
+  createdAt    DateTime      @default(now())
+  reviewedAt   DateTime?
+
+  @@unique([animationId, number])
+  @@index([status, createdAt])
+}

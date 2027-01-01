@@ -9,7 +9,19 @@
 * 🟢 You can import this file directly.
 */
 
+export const AnimationStatus = {
+  PENDING: 'PENDING',
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type AnimationStatus = (typeof AnimationStatus)[keyof typeof AnimationStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const VersionStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type VersionStatus = (typeof VersionStatus)[keyof typeof VersionStatus]

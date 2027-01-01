@@ -7,7 +7,12 @@ const BUTTON_PULL = 0.35; // how far the button follows the cursor (0..1)
 const LABEL_PULL = 0.2; // how far the text follows it
 
 // Plain inline styles, so this works in any project (no Tailwind or CSS file needed).
-const fieldStyle = { display: "grid", placeItems: "center", width: 240, height: 150 } as const;
+const fieldStyle = {
+  display: "grid",
+  placeItems: "center",
+  width: 240,
+  height: 150,
+} as const;
 const buttonStyle = {
   padding: "14px 30px",
   border: 0,
@@ -71,11 +76,7 @@ export default function MagneticButton() {
 
   return (
     <div ref={fieldRef} style={fieldStyle}>
-      <button
-        ref={buttonRef}
-        type="button"
-        style={buttonStyle}
-      >
+      <button ref={buttonRef} type="button" style={buttonStyle}>
         <span ref={labelRef} style={labelStyle}>
           Hover me
         </span>
