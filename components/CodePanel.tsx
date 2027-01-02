@@ -287,7 +287,7 @@ export function CodePanel({
         aria-label="Animation code"
         inert={!open}
         // Sheet (small screens): slides up. Window (lg+): fades and scales in, then stays where you leave it.
-        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] border border-zinc-100 bg-white shadow-2xl shadow-zinc-900/20 transition-[translate,scale,opacity] duration-300 ease-out ${
+        className={`fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl shadow-zinc-900/20 transition-[translate,scale,opacity] duration-300 ease-out ${
           open ? "translate-y-0" : "pointer-events-none translate-y-full"
         } lg:bottom-auto lg:left-auto lg:max-h-[95vh] lg:max-w-[95vw] lg:min-h-[260px] lg:min-w-[320px] lg:translate-y-0 lg:rounded-[28px] lg:border-zinc-200 lg:shadow-zinc-900/25 ${
           open
@@ -340,7 +340,7 @@ export function CodePanel({
                   onClick={toggleExpand}
                   aria-label={isExpanded ? "Shrink window" : "Expand window"}
                   title={isExpanded ? "Shrink" : "Expand"}
-                  className="hidden size-6 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50 lg:grid"
+                  className="hidden size-6 place-items-center rounded-full text-zinc-600 transition hover:bg-zinc-50 lg:grid"
                 >
                   <ExpandIcon expanded={isExpanded} />
                 </button>
@@ -349,7 +349,7 @@ export function CodePanel({
                   onPointerDown={stopDrag}
                   onClick={onClose}
                   aria-label="Close"
-                  className="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 transition hover:bg-zinc-50"
+                  className="grid size-6 shrink-0 place-items-center rounded-full text-zinc-600 transition hover:bg-zinc-50"
                 >
                   <CloseIcon />
                 </button>
@@ -435,7 +435,7 @@ export function CodePanel({
                   type="button"
                   onClick={() => copy(installCommand, "Install command copied")}
                   title="Copy install command"
-                  className="inline-flex min-w-0 items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition hover:border-zinc-300"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 transition"
                 >
                   <CodeIcon />
                   <span className="truncate">{installCommand}</span>
@@ -461,7 +461,7 @@ export function CodePanel({
               {item.source === "component" ? (
                 <Link
                   href={`/playground/${item.id}`}
-                  className="ml-auto inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300"
+                  className="ml-auto inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm transition hover:border-zinc-300"
                 >
                   <PlayIcon /> Open in playground
                 </Link>

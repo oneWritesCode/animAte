@@ -49,7 +49,7 @@ export default function LicensePage() {
       </Section>
 
       <Section title="The MIT License">
-        <pre className="overflow-x-auto rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-[13px] leading-6 whitespace-pre-wrap text-zinc-800">
+        <pre className="overflow-x-auto rounded-xl bg-zinc-50 p-5 text-[13px] leading-6 whitespace-pre-wrap text-zinc-800">
           {MIT_TEXT}
         </pre>
       </Section>

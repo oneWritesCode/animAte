@@ -28,7 +28,7 @@ export default function ImproveButton({ target, name }: { target: Target; name: 
 
   return (
     <>
-      <button type="button" onClick={() => void start()} className="rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium transition hover:bg-zinc-50">
+      <button type="button" onClick={() => void start()} className="rounded-xl bg-white px-4 py-2 text-sm font-medium transition hover:bg-zinc-50">
         Improve this
       </button>
       {open ? <AuthModal onClose={() => setOpen(false)} onDone={go} /> : null}

@@ -23,7 +23,7 @@ export default function CodeViewer({ files, dependencies }: { files: PlaygroundF
 
   return (
     <div className="space-y-4">
-      <div className="h-80 overflow-hidden rounded-3xl border border-zinc-200 bg-white">
+      <div className="h-80 overflow-hidden rounded-3xl bg-white">
         <PreviewFrame files={files} entry="index.tsx" restartKey={0} />
       </div>
 
@@ -53,7 +53,7 @@ export default function CodeViewer({ files, dependencies }: { files: PlaygroundF
       </div>
 
       {install ? (
-        <button type="button" onClick={() => void copy(install)} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-700" title="Copy install command">
+        <button type="button" onClick={() => void copy(install)} className="rounded-full bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-700" title="Copy install command">
           {install}
         </button>
       ) : null}

@@ -5,8 +5,19 @@ import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import type { AnimationItem } from "@/lib/types";
 import { getTileRatio } from "@/lib/cardSize";
+import { Code } from "lucide-react";
+import {
+  CardBadge,
+  CardBody,
+  CardFooter,
+  CardPreview,
+  CardTop,
+  cardActionClass,
+  cardClass,
+  cardIconClass,
+} from "./ui/Card";
 import { ComponentPreview } from "./ComponentPreview";
-import { CodeIcon, HeartIcon, PlayIcon, SparkleIcon } from "./icons";
+import { CodeIcon, HeartIcon } from "./icons";
 import { AnimationPreview } from "./Preview";
 
 /** A month. Anything newer than this still shows the New badge. */
@@ -22,7 +33,14 @@ const ENTRANCE_SPRING = {
   damping: 20,
   mass: 0.9,
 } as const;
-const HOVER_SPRING = { type: "spring", stiffness: 380, damping: 26 } as const;
+
+// Fixed zone and locale, so the server and the browser print the same date.
+const DATE_FORMAT = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 const CATEGORY_LABEL: Record<AnimationItem["category"], string> = {
   entrance: "Entrance",
@@ -34,12 +52,12 @@ const CATEGORY_LABEL: Record<AnimationItem["category"], string> = {
 };
 
 /**
- * One Pinterest-style tile: the animation fills the tile, the name sits underneath,
- * and the actions appear when you hover (always visible on touch screens).
+ * One Pinterest-style tile in the white card style shared with /contribution: New badge and category
+ * on top, the animation in a white inset, the name, and a footer whose date turns into the actions
+ * (replay, playground, Code) on hover (always visible on touch screens).
  *
  * Motion: tiles rise in once as they scroll into view (with a shimmer while they "load"),
- * lift and press on interaction, buttons slide up one after another, the replay icon spins,
- * and the heart pops with a small burst.
+ * lift slowly on hover, the replay icon spins, and the heart pops with a small burst.
  */
 export function AnimationCard({
   item,
@@ -82,154 +100,150 @@ export function AnimationCard({
   return (
     <MotionConfig reducedMotion="user">
       <motion.article
-        className={`group rounded-xl bg-white cursor-pointer overflow-hidden transition-shadow duration-300 `}
+        className="rounded-2xl"
         initial={{ opacity: 0, y: 28, scale: 0.97 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         transition={ENTRANCE_SPRING}
         onViewportEnter={() => setSeen(true)}
       >
-        <motion.div
-          role="button"
-          tabIndex={0}
-          aria-label={`Show code for ${item.name}`}
-          onClick={onSelect}
-          onKeyDown={(event) => {
-            if (
-              event.target === event.currentTarget &&
-              (event.key === "Enter" || event.key === " ")
-            ) {
-              event.preventDefault();
-              onSelect();
-            }
-          }}
-          whileHover={{ y: -4 }}
-          whileTap={{ scale: 0.985 }}
-          transition={HOVER_SPRING}
-          style={{ aspectRatio: `1 / ${getTileRatio(item)}` }}
-          className={`relative w-full`}
-        >
-          <div className="absolute inset-0 flex items-center justify-center">
-            {item.source === "css" ? (
-              <AnimationPreview
-                item={item}
-                replayKey={replayKey + replayAllKey}
-              />
-            ) : (
-              <ComponentPreview
-                item={item}
-                replayKey={replayKey + replayAllKey}
-              />
-            )}
-          </div>
+        <div className={cardClass}>
+          <CardTop
+            badge={showNew ? <CardBadge kind="new" /> : undefined}
+            category={CATEGORY_LABEL[item.category]}
+          />
 
-          {/* Loading shimmer: a soft light sweeps across until the preview has settled. */}
-          <AnimatePresence>
-            {!loaded ? (
-              <motion.div
-                key="shimmer"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[5] bg-white"
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-              >
-                <motion.div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(110deg, transparent 30%, rgba(238,76,168,0.10) 50%, transparent 70%)",
-                    backgroundSize: "250% 100%",
-                  }}
-                  animate={{ backgroundPosition: ["150% 0", "-50% 0"] }}
-                  transition={{
-                    duration: 1.1,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                  }}
-                />
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
-
-          {/* One soft ring pulse each time the tile gets selected. */}
-          {isSelected ? (
-            <motion.span
-              key="select-pulse"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[6] rounded-[22px]"
-              initial={{ opacity: 0.7 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            />
-          ) : null}
-
-          {showNew ? (
-            <motion.span
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.25, ...ENTRANCE_SPRING }}
-              className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-secondary)] shadow-sm backdrop-blur"
-            >
-              {/* The sparkle turns while the tile is hovered. */}
-              <span className="inline-flex transition-transform duration-700 ease-out group-hover:rotate-180">
-                <SparkleIcon className="size-3" />
-              </span>
-              New
-            </motion.span>
-          ) : null}
-
-          {/* Hover actions */}
-          <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-1.5 bg-gradient-to-tfrom-black/2 to-transparent p-3 pt-8 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
-            {item.source === "component" ? (
-              <Link
-                href={`/playground/${item.id}`}
-                onClick={(event) => event.stopPropagation()}
-                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-medium shadow-md transition hover:scale-105"
-              >
-                <CodeIcon />
-              </Link>
-            ) : null}
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={`Show code for ${item.name}`}
+            onClick={onSelect}
+            onKeyDown={(event) => {
+              if (
+                event.target === event.currentTarget &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault();
                 onSelect();
-              }}
-              className="inline-flex translate-y-3 items-center rounded-full cursor-pointer bg-white px-3 py-1.5 text-xs font-medium shadow-md transition-all duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0"
+              }
+            }}
+            className="cursor-pointer rounded-xl"
+          >
+            <CardPreview
+              hint={item.source === "css" ? "Hover to play" : undefined}
+              style={{ aspectRatio: `1 / ${getTileRatio(item)}` }}
+              // CSS animations wait for hover (or focus) like the community cards. Touch screens always play them.
+              pauseCss={item.source === "css"}
             >
-              Code
-            </button>
+              <div className="absolute inset-0 flex items-center justify-center">
+                {item.source === "css" ? (
+                  <AnimationPreview
+                    item={item}
+                    replayKey={replayKey + replayAllKey}
+                  />
+                ) : (
+                  <ComponentPreview
+                    item={item}
+                    replayKey={replayKey + replayAllKey}
+                  />
+                )}
+              </div>
 
-            <button
-              type="button"
-              aria-label="Replay animation"
-              onClick={(event) => {
-                event.stopPropagation();
-                setReplayKey((key) => key + 1);
-              }}
-              className="grid size-8 translate-y-3 place-items-center rounded-full bg-white shadow-md transition-all delay-75 duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0 hover:scale-105 active:scale-95 [@media(hover:none)]:translate-y-0 cursor-pointer"
-            >
-              {/* A full turn per press, so repeated clicks keep spinning the same way. */}
-              <motion.span
-                className="grid place-items-center"
-                animate={{ rotate: replayKey * -360 }}
-                transition={{ type: "spring", stiffness: 140, damping: 16 }}
-              >
-                <ReplayIcon />
-              </motion.span>
-            </button>
+              {/* Loading shimmer: a soft light sweeps across until the preview has settled. */}
+              <AnimatePresence>
+                {!loaded ? (
+                  <motion.div
+                    key="shimmer"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[5] bg-white"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                  >
+                    <motion.div
+                      className="absolute inset-0"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(110deg, transparent 30%, rgba(238,76,168,0.10) 50%, transparent 70%)",
+                        backgroundSize: "250% 100%",
+                      }}
+                      animate={{ backgroundPosition: ["150% 0", "-50% 0"] }}
+                      transition={{
+                        duration: 1.1,
+                        ease: "easeInOut",
+                        repeat: Infinity,
+                      }}
+                    />
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+
+              {/* One soft ring pulse each time the tile gets selected. */}
+              {isSelected ? (
+                <motion.span
+                  key="select-pulse"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[6] rounded-xl ring-2 ring-[var(--color-pink)]"
+                  initial={{ opacity: 0.7 }}
+                  animate={{ opacity: 0 }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                />
+              ) : null}
+            </CardPreview>
           </div>
-        </motion.div>
 
-        <div className="flex items-center justify-between gap-1 pb-2 pl-2">
-          <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold tracking-tight text-zinc-950 transition-colors duration-200 group-hover:text-[var(--color-secondary)]">
+          <CardBody>
+            <h3 className="m-0 truncate text-[17px] font-semibold">
               {item.name}
-            </h2>
-            <p className="truncate text-xs text-zinc-500">
-              {CATEGORY_LABEL[item.category]} · {framework}
-            </p>
-          </div>
+            </h3>
+            {item.tags.length ? (
+              <p className="mb-2 mt-0 truncate text-xs">
+                {item.tags.slice(0, 3).join(" · ")}
+              </p>
+            ) : null}
+            <CardFooter
+              left={<span>{framework}</span>}
+              meta={DATE_FORMAT.format(item.date)}
+              actions={
+                <>
+                  {/* <button
+                    type="button"
+                    aria-label="Replay animation"
+                    onClick={() => setReplayKey((key) => key + 1)}
+                    className={cardIconClass}
+                  >
+                    <motion.span
+                      className="grid place-items-center"
+                      animate={{ rotate: replayKey * -360 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 140,
+                        damping: 16,
+                      }}
+                    >
+                      <ReplayIcon />
+                    </motion.span>
+                  </button> */}
+                  {item.source === "component" ? (
+                    <Link
+                      href={`/playground/${item.id}`}
+                      aria-label={`Open ${item.name} in the playground`}
+                      className={cardIconClass}
+                    >
+                      <CodeIcon />
+                    </Link>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={onSelect}
+                    className={cardActionClass}
+                  >
+                    <Code className="size-3" aria-hidden="true" />
+                    Code
+                  </button>
+                </>
+              }
+            />
+          </CardBody>
           {/* <button
             type="button"
             aria-label={isFavourite ? "Remove from favourites" : "Add to favourites"}

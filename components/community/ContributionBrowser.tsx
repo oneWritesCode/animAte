@@ -1,92 +1,113 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { LayoutGrid } from "lucide-react";
+import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
+import type { ContributorSummary } from "@/lib/community/queries";
+import { ContributionCard, type BrowseItem } from "./ContributionCard";
+import { ContributorStack } from "./ContributorStack";
+import { MasonryGrid } from "./MasonryGrid";
+import { SubmitSlot } from "./SubmitSlot";
 
-export type BrowseItem = {
-  slug: string;
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  improves: { name: string; href: string } | null;
-  versions: number;
-  contributors: string[];
-  updated: string; // already formatted, so the server decides the date format
-};
+export type { BrowseItem } from "./ContributionCard";
 
-const TABS = [
-  ["all", "All"],
-  ["new", "New animations"],
-  ["improved", "Improvements"],
-] as const;
+type Tab = "all" | "new" | "improved";
+const SUBMIT_KEY = "__submit";
 
-/** Search and filter the published contributions. The list is small, so it all happens in the browser. */
-export default function ContributionBrowser({ items }: { items: BrowseItem[] }) {
+/** Contributors, filters, search and the card grid. The list is small, so filtering happens in the browser. */
+export default function ContributionBrowser({
+  items,
+  people,
+}: {
+  items: BrowseItem[];
+  people: ContributorSummary[];
+}) {
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>("all");
+  const [tab, setTab] = useState<Tab>("all");
+
+  const improvedCount = items.filter((item) => item.improves).length;
+  const options = [
+    {
+      id: "all" as const,
+      label: "All",
+      icon: <LayoutGrid aria-hidden="true" />,
+      count: items.length,
+    },
+    {
+      id: "new" as const,
+      label: "New animations",
+      count: items.length - improvedCount,
+    },
+    { id: "improved" as const, label: "Improvements", count: improvedCount },
+  ];
+
+  const gridItems = useMemo(
+    () => [
+      ...items.map((item) => ({
+        key: item.slug,
+        node: <ContributionCard item={item} />,
+      })),
+      { key: SUBMIT_KEY, node: <SubmitSlot /> },
+    ],
+    [items],
+  );
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
+    const matches = items.filter((item) => {
       if (tab === "new" && item.improves) return false;
       if (tab === "improved" && !item.improves) return false;
       if (!q) return true;
-      return [item.name, item.category, item.description, item.improves?.name ?? "", ...item.tags, ...item.contributors].some((text) => text.toLowerCase().includes(q));
+      return [
+        item.name,
+        item.category,
+        item.description,
+        item.improves?.name ?? "",
+        ...item.tags,
+        ...item.contributors,
+      ].some((text) => text.toLowerCase().includes(q));
     });
+    // The "add yours" slot stays at the end unless someone is searching.
+    return [...matches.map((item) => item.slug), ...(q ? [] : [SUBMIT_KEY])];
   }, [items, query, tab]);
 
+  const nothing = !shown.some((key) => key !== SUBMIT_KEY);
+
   return (
-    <div className="mt-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="tablist" className="flex gap-1 rounded-xl border border-zinc-200 bg-white p-1">
-          {TABS.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={`rounded-lg px-3 py-1.5 text-sm transition ${tab === id ? "bg-black text-white" : "text-zinc-600 hover:text-zinc-900"}`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+    <>
+      <ContributorStack
+        people={people}
+        onShowWork={(name) => {
+          setTab("all");
+          setQuery(name);
+        }}
+      />
+
+      <div className="mb-[22px] flex flex-wrap justify-between gap-3">
+        <SegmentedToggle
+          options={options}
+          value={tab}
+          onChange={setTab}
+          label="Filter contributions"
+        />
         <input
+          type="search"
+          className="h-[46px] w-[300px] max-w-full appearance-none rounded-2xl border border-line bg-white px-[18px] text-base text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by name, tag or person"
           aria-label="Search contributions"
-          className="w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-sm outline-none transition focus:border-zinc-900 sm:w-72"
         />
       </div>
 
-      {shown.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-zinc-500">{items.length ? "Nothing matches that search." : "No contributions yet. Yours could be the first."}</p>
-      ) : (
-        <ul className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">
-          {shown.map((item) => (
-            <li key={item.slug}>
-              <Link href={`/contribution/${item.slug}`} className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:gap-x-8">
-                <div className="min-w-0">
-                  <p className="text-xs text-zinc-500">
-                    {item.improves ? <>Improvement to <span className="font-medium text-zinc-700">{item.improves.name}</span></> : "New animation"} · {item.category}
-                  </p>
-                  <h2 className="mt-0.5 text-lg font-semibold tracking-tight group-hover:underline">{item.improves ? item.improves.name : item.name}</h2>
-                  <p className="mt-1 line-clamp-2 max-w-2xl text-sm text-zinc-600">{item.description}</p>
-                </div>
-                <p className="text-xs text-zinc-500 sm:text-right">
-                  {item.contributors.slice(0, 3).join(", ")}
-                  {item.contributors.length > 3 ? ` +${item.contributors.length - 3}` : ""}
-                  <br />
-                  {item.versions} {item.versions === 1 ? "version" : "versions"} · {item.updated}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+      {nothing ? (
+        <p className="mb-6 text-center text-sm">
+          {items.length
+            ? "Nothing matches that."
+            : "No contributions yet. Yours could be the first."}
+        </p>
+      ) : null}
+      <MasonryGrid items={gridItems} shown={shown} />
+    </>
   );
 }

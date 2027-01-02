@@ -62,7 +62,7 @@ export default function ReviewCard({
   }
 
   return (
-    <article className="rounded-2xl border border-zinc-200 bg-white p-5">
+    <article className="rounded-2xl bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium text-zinc-500">
@@ -116,7 +116,7 @@ export default function ReviewCard({
       <p className="mt-1 text-sm">&ldquo;{message}&rdquo;</p>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <div className="h-64 overflow-hidden rounded-xl border border-zinc-200">
+        <div className="h-64 overflow-hidden rounded-xl ">
           <PreviewFrame
             files={files}
             entry="index.tsx"
@@ -167,7 +167,7 @@ export default function ReviewCard({
           value={note}
           onChange={(event) => setNote(event.target.value)}
           placeholder="Note to the author (sent if you reject)"
-          className="min-w-0 flex-1 rounded-xl border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+          className="min-w-0 flex-1 rounded-xl  px-3 py-2 text-sm outline-none"
         />
         <button
           disabled={busy || !canApprove}
@@ -184,7 +184,7 @@ export default function ReviewCard({
         <button
           disabled={busy}
           onClick={() => void decide("reject")}
-          className="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50 disabled:opacity-50"
+          className="rounded-xl  px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50 disabled:opacity-50"
         >
           Decline
         </button>

@@ -125,14 +125,14 @@ async function AnimationDetails({ params }: { params: Params }) {
 
       {/* Live preview. CSS animations bring their own styles. */}
       {item.source === "css" ? <style>{item.css}</style> : null}
-      <section aria-label="Live preview" className="relative mt-8 h-80 overflow-hidden rounded-[28px] border border-zinc-100 bg-white shadow-sm">
+      <section aria-label="Live preview" className="relative mt-8 h-80 overflow-hidden rounded-[28px] bg-white shadow-sm">
         <div className="absolute inset-0 flex items-center justify-center">
           {item.source === "css" ? <AnimationPreview item={item} replayKey={0} /> : <ComponentPreview item={item} replayKey={0} />}
         </div>
       </section>
 
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link href="/library" className="rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium shadow-sm hover:border-zinc-300">
+        <Link href="/library" className="rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-sm">
           Browse all animations
         </Link>
         {item.source === "component" ? (
@@ -166,7 +166,7 @@ async function AnimationDetails({ params }: { params: Params }) {
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {related.map((other) => (
               <li key={other.id}>
-                <Link href={animationPath(other)} className="block rounded-2xl border border-zinc-100 bg-white px-4 py-3 text-sm font-medium shadow-sm hover:border-zinc-300">
+                <Link href={animationPath(other)} className="block rounded-2xl bg-white px-4 py-3 text-sm font-medium shadow-sm hover:border-zinc-300">
                   {other.name} <span className="font-normal text-zinc-500">· {frameworkOf(other)}</span>
                 </Link>
               </li>

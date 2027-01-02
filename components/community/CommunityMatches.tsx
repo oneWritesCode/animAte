@@ -29,7 +29,7 @@ export default function CommunityMatches({ query }: { query: string }) {
   if (!matches.length) return null;
 
   return (
-    <section aria-label="From the community" className="mb-6 rounded-2xl border border-zinc-200 bg-white p-4">
+    <section aria-label="From the community" className="mb-6 rounded-2xl bg-white p-4">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-sm font-semibold">From the community</h2>
         <Link href="/contribution" className="text-xs text-zinc-500 underline">All contributions</Link>
@@ -37,7 +37,7 @@ export default function CommunityMatches({ query }: { query: string }) {
       <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map((item) => (
           <li key={item.slug}>
-            <Link href={`/contribution/${item.slug}`} className="block rounded-xl border border-zinc-100 p-3 transition hover:border-zinc-300">
+            <Link href={`/contribution/${item.slug}`} className="block rounded-xl p-3 transition">
               <p className="text-sm font-medium">{item.name}</p>
               <p className="mt-0.5 line-clamp-1 text-xs text-zinc-500">{item.category} · {item.description}</p>
             </Link>

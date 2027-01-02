@@ -26,6 +26,8 @@ interface PreviewFrameProps {
   restartKey: number;
   /** Told every time the preview status changes (the admin review waits for "ready"). */
   onStatusChange?: (status: PreviewStatus) => void;
+  /** Hide the status bar and label (small previews such as the community cards). */
+  bare?: boolean;
 }
 
 // The preview page: an empty #root and the runtime bundle. Everything else arrives by postMessage.
@@ -70,9 +72,15 @@ export default function PreviewFrame({
   entry,
   restartKey,
   onStatusChange,
+  bare = false,
 }: PreviewFrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const latestRun = useRef<RunMessage>({ source: PLAYGROUND_MESSAGE_SOURCE, type: "run", files, entry });
+  const latestRun = useRef<RunMessage>({
+    source: PLAYGROUND_MESSAGE_SOURCE,
+    type: "run",
+    files,
+    entry,
+  });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [status, setStatus] = useState<PreviewStatus>("loading");
 
@@ -83,7 +91,11 @@ export default function PreviewFrame({
   // Listen to the iframe. `event.source` check means no other window can talk to us.
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
-      if (event.source !== frameRef.current?.contentWindow || !isFrameMessage(event.data)) return;
+      if (
+        event.source !== frameRef.current?.contentWindow ||
+        !isFrameMessage(event.data)
+      )
+        return;
       if (event.data.type === "ready") {
         event.source?.postMessage(latestRun.current, { targetOrigin: "*" });
         setStatus("running");
@@ -104,7 +116,12 @@ export default function PreviewFrame({
   // Edits are sent after a short pause. A fresh iframe (first load, Restart) asks for the
   // current code itself by sending "ready", which is handled above.
   useEffect(() => {
-    latestRun.current = { source: PLAYGROUND_MESSAGE_SOURCE, type: "run", files, entry };
+    latestRun.current = {
+      source: PLAYGROUND_MESSAGE_SOURCE,
+      type: "run",
+      files,
+      entry,
+    };
     // "pending" immediately, so the bar reacts as soon as the user types
     const timer = window.setTimeout(() => {
       setStatus((current) => (current === "loading" ? current : "running"));
@@ -115,7 +132,7 @@ export default function PreviewFrame({
 
   return (
     <div className="relative h-full w-full ">
-      <StatusBar status={status} />
+      {bare ? null : <StatusBar status={status} />}
       <iframe
         key={`${restartKey}-lightalways`}
         onLoad={() => setErrorMessage(null)}
@@ -138,12 +155,18 @@ export default function PreviewFrame({
 function StatusBar({ status }: { status: PreviewStatus }) {
   const isBusy = status === "loading" || status === "running";
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-10" role="status" aria-live="polite">
+    <div
+      className="pointer-events-none absolute inset-x-0 top-0 z-10"
+      role="status"
+      aria-live="polite"
+    >
       <div className="w-full overflow-hidden bg-background">
         {isBusy ? (
           <div className="playground-bar h-full w-1/3 rounded-full bg-background" />
         ) : (
-          <div className={`h-full w-full ${status === "error" ? "bg-red-500" : "bg-emerald-400"}`} />
+          <div
+            className={`h-full w-full ${status === "error" ? "bg-red-500" : "bg-emerald-400"}`}
+          />
         )}
       </div>
       <span

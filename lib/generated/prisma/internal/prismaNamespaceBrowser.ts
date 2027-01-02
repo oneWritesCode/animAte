@@ -92,6 +92,7 @@ export const ContributorScalarFieldEnum = {
   name: 'name',
   twitter: 'twitter',
   github: 'github',
+  tokenVersion: 'tokenVersion',
   createdAt: 'createdAt'
 } as const
 

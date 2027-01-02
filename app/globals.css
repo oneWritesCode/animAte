@@ -1,32 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FDF5F5;
+  --background: #fdf5f5;
   /* --background: #FDF0EE; */
-  --foreground: #2D1810;
+  --foreground: #2d1810;
 
   /* Warm & Cozy Palette */
-  --color-primary: #E8534A;
-  --color-primary-hover: #D94040;
-  --color-primary-light: #F47B7B;
+  --color-primary: #e8534a;
+  --color-primary-hover: #d94040;
+  --color-primary-light: #f47b7b;
 
   --color-pink: #ee4ca8;
   --color-dark-pink: #db3a95;
 
-  --color-blue:#faf6ff;
-  
-  --color-secondary: #F5A67A;
-  --color-secondary-light: #F0C097;
-  
-  --color-accent: #E8A09A;
-  --color-surface: #FFF5F3;
-  --color-surface-alt: #FDE8E4;
-  --color-border: #F0D5D0;
-  --color-muted: #C47870;
-  --color-ring: #F5A67A;
+  --color-blue: #faf6ff;
+
+  --color-secondary: #f5a67a;
+  --color-secondary-light: #f0c097;
+
+  --color-accent: #e8a09a;
+  --color-surface: #fff5f3;
+  --color-surface-alt: #fde8e4;
+  --color-border: #f0d5d0;
+  --color-muted: #c47870;
+  --color-ring: #f5a67a;
+
+  /* Cards, toggles and the community page */
+  --line: #f3e1dd;
+  --muted-ink: #8c7a76;
+  --ease-smooth: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.1);
 }
 
-.sjhshdkj{
+.sjhshdkj {
   color: #4e4e4e88;
 }
 
@@ -79,7 +85,6 @@ body {
 
 /* ── Floating Blob Gradient Animations ── */
 @keyframes blob-float-1 {
-
   0%,
   100% {
     transform: translate(0px, 0px) scale(1);
@@ -95,7 +100,6 @@ body {
 }
 
 @keyframes blob-float-2 {
-
   0%,
   100% {
     transform: translate(0px, 0px) scale(1);
@@ -111,7 +115,6 @@ body {
 }
 
 @keyframes blob-float-3 {
-
   0%,
   100% {
     transform: translate(0px, 0px) scale(1);
@@ -127,7 +130,6 @@ body {
 }
 
 @keyframes blob-float-4 {
-
   0%,
   100% {
     transform: translate(0px, 0px) scale(1);
@@ -171,9 +173,21 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60% 45% at 15% 0%, rgba(255, 214, 206, 0.42) 0%, transparent 70%),
-    radial-gradient(50% 40% at 88% 8%, rgba(245, 166, 122, 0.22) 0%, transparent 70%),
-    radial-gradient(45% 40% at 50% 100%, rgba(255, 226, 220, 0.35) 0%, transparent 75%);
+    radial-gradient(
+      60% 45% at 15% 0%,
+      rgba(255, 214, 206, 0.42) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 40% at 88% 8%,
+      rgba(245, 166, 122, 0.22) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 50% 100%,
+      rgba(255, 226, 220, 0.35) 0%,
+      transparent 75%
+    );
 }
 
 .library-code-scroll::-webkit-scrollbar {
@@ -193,4 +207,10 @@ body {
 
 .library-code-scroll::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+/* A card's description fades in when its version changes. */
+@keyframes card-text-in {
+  from {
+    opacity: 0;
+  }
 }

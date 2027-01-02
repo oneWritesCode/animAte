@@ -20,8 +20,18 @@ export type ContributorModel = runtime.Types.Result.DefaultSelection<Prisma.$Con
 
 export type AggregateContributor = {
   _count: ContributorCountAggregateOutputType | null
+  _avg: ContributorAvgAggregateOutputType | null
+  _sum: ContributorSumAggregateOutputType | null
   _min: ContributorMinAggregateOutputType | null
   _max: ContributorMaxAggregateOutputType | null
+}
+
+export type ContributorAvgAggregateOutputType = {
+  tokenVersion: number | null
+}
+
+export type ContributorSumAggregateOutputType = {
+  tokenVersion: number | null
 }
 
 export type ContributorMinAggregateOutputType = {
@@ -30,6 +40,7 @@ export type ContributorMinAggregateOutputType = {
   name: string | null
   twitter: string | null
   github: string | null
+  tokenVersion: number | null
   createdAt: Date | null
 }
 
@@ -39,6 +50,7 @@ export type ContributorMaxAggregateOutputType = {
   name: string | null
   twitter: string | null
   github: string | null
+  tokenVersion: number | null
   createdAt: Date | null
 }
 
@@ -48,10 +60,19 @@ export type ContributorCountAggregateOutputType = {
   name: number
   twitter: number
   github: number
+  tokenVersion: number
   createdAt: number
   _all: number
 }
 
+
+export type ContributorAvgAggregateInputType = {
+  tokenVersion?: true
+}
+
+export type ContributorSumAggregateInputType = {
+  tokenVersion?: true
+}
 
 export type ContributorMinAggregateInputType = {
   id?: true
@@ -59,6 +80,7 @@ export type ContributorMinAggregateInputType = {
   name?: true
   twitter?: true
   github?: true
+  tokenVersion?: true
   createdAt?: true
 }
 
@@ -68,6 +90,7 @@ export type ContributorMaxAggregateInputType = {
   name?: true
   twitter?: true
   github?: true
+  tokenVersion?: true
   createdAt?: true
 }
 
@@ -77,6 +100,7 @@ export type ContributorCountAggregateInputType = {
   name?: true
   twitter?: true
   github?: true
+  tokenVersion?: true
   createdAt?: true
   _all?: true
 }
@@ -119,6 +143,18 @@ export type ContributorAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ContributorAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ContributorSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ContributorMinAggregateInputType
@@ -149,6 +185,8 @@ export type ContributorGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: ContributorCountAggregateInputType | true
+  _avg?: ContributorAvgAggregateInputType
+  _sum?: ContributorSumAggregateInputType
   _min?: ContributorMinAggregateInputType
   _max?: ContributorMaxAggregateInputType
 }
@@ -159,8 +197,11 @@ export type ContributorGroupByOutputType = {
   name: string | null
   twitter: string | null
   github: string | null
+  tokenVersion: number
   createdAt: Date
   _count: ContributorCountAggregateOutputType | null
+  _avg: ContributorAvgAggregateOutputType | null
+  _sum: ContributorSumAggregateOutputType | null
   _min: ContributorMinAggregateOutputType | null
   _max: ContributorMaxAggregateOutputType | null
 }
@@ -189,6 +230,7 @@ export type ContributorWhereInput = {
   name?: Prisma.StringNullableFilter<"Contributor"> | string | null
   twitter?: Prisma.StringNullableFilter<"Contributor"> | string | null
   github?: Prisma.StringNullableFilter<"Contributor"> | string | null
+  tokenVersion?: Prisma.IntFilter<"Contributor"> | number
   createdAt?: Prisma.DateTimeFilter<"Contributor"> | Date | string
   animations?: Prisma.CommunityAnimationListRelationFilter
   versions?: Prisma.AnimationVersionListRelationFilter
@@ -200,6 +242,7 @@ export type ContributorOrderByWithRelationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   twitter?: Prisma.SortOrderInput | Prisma.SortOrder
   github?: Prisma.SortOrderInput | Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   animations?: Prisma.CommunityAnimationOrderByRelationAggregateInput
   versions?: Prisma.AnimationVersionOrderByRelationAggregateInput
@@ -214,6 +257,7 @@ export type ContributorWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringNullableFilter<"Contributor"> | string | null
   twitter?: Prisma.StringNullableFilter<"Contributor"> | string | null
   github?: Prisma.StringNullableFilter<"Contributor"> | string | null
+  tokenVersion?: Prisma.IntFilter<"Contributor"> | number
   createdAt?: Prisma.DateTimeFilter<"Contributor"> | Date | string
   animations?: Prisma.CommunityAnimationListRelationFilter
   versions?: Prisma.AnimationVersionListRelationFilter
@@ -225,10 +269,13 @@ export type ContributorOrderByWithAggregationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   twitter?: Prisma.SortOrderInput | Prisma.SortOrder
   github?: Prisma.SortOrderInput | Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ContributorCountOrderByAggregateInput
+  _avg?: Prisma.ContributorAvgOrderByAggregateInput
   _max?: Prisma.ContributorMaxOrderByAggregateInput
   _min?: Prisma.ContributorMinOrderByAggregateInput
+  _sum?: Prisma.ContributorSumOrderByAggregateInput
 }
 
 export type ContributorScalarWhereWithAggregatesInput = {
@@ -240,6 +287,7 @@ export type ContributorScalarWhereWithAggregatesInput = {
   name?: Prisma.StringNullableWithAggregatesFilter<"Contributor"> | string | null
   twitter?: Prisma.StringNullableWithAggregatesFilter<"Contributor"> | string | null
   github?: Prisma.StringNullableWithAggregatesFilter<"Contributor"> | string | null
+  tokenVersion?: Prisma.IntWithAggregatesFilter<"Contributor"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Contributor"> | Date | string
 }
 
@@ -249,6 +297,7 @@ export type ContributorCreateInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   animations?: Prisma.CommunityAnimationCreateNestedManyWithoutCreatedByInput
   versions?: Prisma.AnimationVersionCreateNestedManyWithoutAuthorInput
@@ -260,6 +309,7 @@ export type ContributorUncheckedCreateInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   animations?: Prisma.CommunityAnimationUncheckedCreateNestedManyWithoutCreatedByInput
   versions?: Prisma.AnimationVersionUncheckedCreateNestedManyWithoutAuthorInput
@@ -271,6 +321,7 @@ export type ContributorUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   animations?: Prisma.CommunityAnimationUpdateManyWithoutCreatedByNestedInput
   versions?: Prisma.AnimationVersionUpdateManyWithoutAuthorNestedInput
@@ -282,6 +333,7 @@ export type ContributorUncheckedUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   animations?: Prisma.CommunityAnimationUncheckedUpdateManyWithoutCreatedByNestedInput
   versions?: Prisma.AnimationVersionUncheckedUpdateManyWithoutAuthorNestedInput
@@ -293,6 +345,7 @@ export type ContributorCreateManyInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
 }
 
@@ -302,6 +355,7 @@ export type ContributorUpdateManyMutationInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -311,6 +365,7 @@ export type ContributorUncheckedUpdateManyInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -320,7 +375,12 @@ export type ContributorCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   twitter?: Prisma.SortOrder
   github?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type ContributorAvgOrderByAggregateInput = {
+  tokenVersion?: Prisma.SortOrder
 }
 
 export type ContributorMaxOrderByAggregateInput = {
@@ -329,6 +389,7 @@ export type ContributorMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   twitter?: Prisma.SortOrder
   github?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -338,7 +399,12 @@ export type ContributorMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   twitter?: Prisma.SortOrder
   github?: Prisma.SortOrder
+  tokenVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type ContributorSumOrderByAggregateInput = {
+  tokenVersion?: Prisma.SortOrder
 }
 
 export type ContributorScalarRelationFilter = {
@@ -384,6 +450,7 @@ export type ContributorCreateWithoutAnimationsInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   versions?: Prisma.AnimationVersionCreateNestedManyWithoutAuthorInput
 }
@@ -394,6 +461,7 @@ export type ContributorUncheckedCreateWithoutAnimationsInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   versions?: Prisma.AnimationVersionUncheckedCreateNestedManyWithoutAuthorInput
 }
@@ -420,6 +488,7 @@ export type ContributorUpdateWithoutAnimationsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.AnimationVersionUpdateManyWithoutAuthorNestedInput
 }
@@ -430,6 +499,7 @@ export type ContributorUncheckedUpdateWithoutAnimationsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.AnimationVersionUncheckedUpdateManyWithoutAuthorNestedInput
 }
@@ -440,6 +510,7 @@ export type ContributorCreateWithoutVersionsInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   animations?: Prisma.CommunityAnimationCreateNestedManyWithoutCreatedByInput
 }
@@ -450,6 +521,7 @@ export type ContributorUncheckedCreateWithoutVersionsInput = {
   name?: string | null
   twitter?: string | null
   github?: string | null
+  tokenVersion?: number
   createdAt?: Date | string
   animations?: Prisma.CommunityAnimationUncheckedCreateNestedManyWithoutCreatedByInput
 }
@@ -476,6 +548,7 @@ export type ContributorUpdateWithoutVersionsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   animations?: Prisma.CommunityAnimationUpdateManyWithoutCreatedByNestedInput
 }
@@ -486,6 +559,7 @@ export type ContributorUncheckedUpdateWithoutVersionsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   twitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   github?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   animations?: Prisma.CommunityAnimationUncheckedUpdateManyWithoutCreatedByNestedInput
 }
@@ -536,6 +610,7 @@ export type ContributorSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   name?: boolean
   twitter?: boolean
   github?: boolean
+  tokenVersion?: boolean
   createdAt?: boolean
   animations?: boolean | Prisma.Contributor$animationsArgs<ExtArgs>
   versions?: boolean | Prisma.Contributor$versionsArgs<ExtArgs>
@@ -548,6 +623,7 @@ export type ContributorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   name?: boolean
   twitter?: boolean
   github?: boolean
+  tokenVersion?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["contributor"]>
 
@@ -557,6 +633,7 @@ export type ContributorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   name?: boolean
   twitter?: boolean
   github?: boolean
+  tokenVersion?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["contributor"]>
 
@@ -566,10 +643,11 @@ export type ContributorSelectScalar = {
   name?: boolean
   twitter?: boolean
   github?: boolean
+  tokenVersion?: boolean
   createdAt?: boolean
 }
 
-export type ContributorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "twitter" | "github" | "createdAt", ExtArgs["result"]["contributor"]>
+export type ContributorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "twitter" | "github" | "tokenVersion" | "createdAt", ExtArgs["result"]["contributor"]>
 export type ContributorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   animations?: boolean | Prisma.Contributor$animationsArgs<ExtArgs>
   versions?: boolean | Prisma.Contributor$versionsArgs<ExtArgs>
@@ -590,6 +668,7 @@ export type $ContributorPayload<ExtArgs extends runtime.Types.Extensions.Interna
     name: string | null
     twitter: string | null
     github: string | null
+    tokenVersion: number
     createdAt: Date
   }, ExtArgs["result"]["contributor"]>
   composites: {}
@@ -1021,6 +1100,7 @@ export interface ContributorFieldRefs {
   readonly name: Prisma.FieldRef<"Contributor", 'String'>
   readonly twitter: Prisma.FieldRef<"Contributor", 'String'>
   readonly github: Prisma.FieldRef<"Contributor", 'String'>
+  readonly tokenVersion: Prisma.FieldRef<"Contributor", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Contributor", 'DateTime'>
 }
     

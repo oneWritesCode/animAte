@@ -22,7 +22,7 @@ export function Hero() {
           <Link
             href="#library"
             data-magnetic="block"
-            className="mb-4 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 sm:py-1.5 text-xs sm:text-sm shadow-md"
+            className="mb-4 sm:mb-8 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 sm:py-1.5 text-xs sm:text-sm shadow-md"
           >
             <span className="inline-flex items-center gap-1 font-medium ">
               <span className="h-1 w-1 mt-0.5 sm:mt-0 sm:w-1.5 sm:h-1.5 animate-pulse rounded-full bg-emerald-500" />
